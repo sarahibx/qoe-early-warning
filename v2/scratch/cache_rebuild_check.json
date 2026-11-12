@@ -1,0 +1,28 @@
+{
+  "received": {
+    "calls": 889,
+    "exactly_equal": 789,
+    "differ": 100,
+    "missing_in_new": 0,
+    "columns_differing": [
+      "len_std"
+    ],
+    "max_abs_diff": 2.2737367544323206e-13,
+    "labels_differ": 0,
+    "onset_counts_differ": 0,
+    "new_files": 889
+  },
+  "decoded": {
+    "calls": 889,
+    "exactly_equal": 789,
+    "differ": 100,
+    "missing_in_new": 0,
+    "columns_differing": [
+      "len_std"
+    ],
+    "max_abs_diff": 2.2737367544323206e-13,
+    "labels_differ": 0,
+    "onset_counts_differ": 0,
+    "new_files": 889
+  }
+}

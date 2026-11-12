@@ -1,0 +1,12 @@
+100/893 (0 failed)
+200/893 (0 failed)
+300/893 (1 failed)
+400/893 (1 failed)
+500/893 (2 failed)
+600/893 (2 failed)
+700/893 (2 failed)
+800/893 (2 failed)
+done: 893 calls, 4 failed
+error
+ValueError: C:\Users\SarahIbrahim\Downloads\vcaml_data\in_lab_data\in_lab_data\2023-05-16_    3
+ValueError: C:\Users\SarahIbrahim\Downloads\vcaml_data\in_lab_data\in_lab_data\2023-05-15_    1

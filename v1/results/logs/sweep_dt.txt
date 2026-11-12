@@ -1,0 +1,26 @@
+!! 4 calls failed to load; first: ('in_lab_webex_webex-chrome-92_65_27_0_0_49_106-1684200367', 'ValueError: C:\\Users\\SarahIbrahim\\Downloads\\vcaml_data\\in_lab_data\\in_lab_data\\2023-05-15_webex_92_65_27_0_0_49_106\\chrome-92_65_27_0_0_49_106-1684200476.json: framesDecoded too short')
+          variant   app  calls  calls_with_event  events  events_per_hour
+rel drop>=30%, 2s  meet    299                53      70        22.285108
+rel drop>=30%, 2s teams    291                86     141        31.643912
+rel drop>=30%, 2s webex    299                23      29         7.023681
+rel drop>=30%, 3s  meet    299                46      55        17.509728
+rel drop>=30%, 3s teams    291                71     102        22.891341
+rel drop>=30%, 3s webex    299                17      20         4.843918
+rel drop>=40%, 2s  meet    299                38      48        15.281217
+rel drop>=40%, 2s teams    291                81     125        28.053114
+rel drop>=40%, 2s webex    299                21      27         6.539290
+rel drop>=40%, 3s  meet    299                35      38        12.097630
+rel drop>=40%, 3s teams    291                61      84        18.851693
+rel drop>=40%, 3s webex    299                17      20         4.843918
+rel drop>=50%, 2s  meet    299                28      37        11.779271
+rel drop>=50%, 2s teams    291                67      99        22.218066
+rel drop>=50%, 2s webex    299                21      29         7.023681
+rel drop>=50%, 3s  meet    299                22      25         7.958967
+rel drop>=50%, 3s teams    291                52      71        15.934169
+rel drop>=50%, 3s webex    299                17      20         4.843918
+fixed <15 fps, 2s  meet    299                49      78        24.831977
+fixed <15 fps, 2s teams    291                77     222        49.822330
+fixed <15 fps, 2s webex    299                12      23         5.570506
+fixed <15 fps, 3s  meet    299                43      60        19.101521
+fixed <15 fps, 3s teams    291                64     123        27.604264
+fixed <15 fps, 3s webex    299                11      15         3.632939

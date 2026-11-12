@@ -1,0 +1,13 @@
+app,label,calls,calls_with_series,hours,onsets,calls_with_onset,onsets_per_hour,onsets_within3s_of_an_fps_onset
+meet,fps,299,299.0,3.05,60.0,46,19.64708022557759,
+meet,frame_height,299,299.0,3.05,2.0,2,0.6549026741859196,0.0
+meet,bitrate_kbps,299,299.0,3.05,46.0,40,15.06276150627615,34.0
+meet,any of the three,299,,3.05,,55,,
+teams,fps,291,291.0,4.12,69.0,52,16.73854447439353,
+teams,frame_height,291,291.0,4.12,88.0,86,21.347708894878707,8.0
+teams,bitrate_kbps,291,291.0,4.12,192.0,119,46.57681940700809,33.0
+teams,any of the three,291,,4.12,,135,,
+webex,fps,280,280.0,3.57,2.0,2,0.5603548914312397,
+webex,frame_height,280,280.0,3.57,1.0,1,0.28017744571561987,0.0
+webex,bitrate_kbps,280,280.0,3.57,11.0,8,3.0819519028718187,0.0
+webex,any of the three,280,,3.57,,11,,

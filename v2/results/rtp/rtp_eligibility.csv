@@ -1,0 +1,4 @@
+app,calls_manifest,calls_built,eligible,excluded,onsets_all_built,calls_with_onset_all_built,onsets_eligible,calls_with_onset_eligible,byte_share_median,byte_share_min,video_pt,video_ssrcs
+meet,300,299,299,1,45,37,45,37,0.9898477519512578,0.9133874567633586,98:291 99:8,1:299
+teams,293,291,289,4,132,87,132,87,0.9952775914599348,0.9196966092504603,102:289,1:285 2:2 3:2
+webex,300,299,298,2,21,14,21,14,0.9988673305910174,0.0,102:298,1:282 2:16

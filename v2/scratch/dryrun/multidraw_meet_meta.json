@@ -1,0 +1,15 @@
+{
+  "app": "meet",
+  "draws": 1,
+  "seeds": [
+    2000
+  ],
+  "bootstrap_seed": 12345,
+  "n_onsets": [
+    45
+  ],
+  "n_calls": [
+    299
+  ],
+  "ci": "call-level bootstrap, same resampled calls in every draw, statistic averaged over draws"
+}

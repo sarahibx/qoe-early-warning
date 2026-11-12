@@ -1,0 +1,31 @@
+!! 1 calls failed to load (skipped)
+in_lab_meet_shift1: 299 calls, 299 groups, 48 onsets, 1 repeats x 5-fold
+  repeat 0: calls/fold [60, 60, 60, 60, 59], onsets/fold [10, 10, 10, 9, 9]
+  repeat 0: fold 1/5 done
+  repeat 0: fold 2/5 done
+  repeat 0: fold 3/5 done
+  repeat 0: fold 4/5 done
+  repeat 0: fold 5/5 done
+
+== valF1 rule (threshold = max event-F1 on validation fold) ==
+           method  h  events  warned  false_alarms  precision  recall  recall_lo  recall_hi   f1  f1_lo  f1_hi  fa_per_hour  median_lead_s
+         majority  1      48       0             0        NaN    0.00       0.00       0.00 0.00   0.00   0.00         0.00            NaN
+           random  1      48      14           277       0.05    0.29       0.16       0.44 0.08   0.04   0.13       135.43            5.0
+    random_forest  1      48      36            41       0.47    0.75       0.64       0.87 0.58   0.47   0.67        20.05            3.0
+ rm_random_forest  1      48       4            77       0.05    0.08       0.02       0.18 0.06   0.01   0.12        37.65            3.5
+rm_traffic_change  1      48      16           223       0.07    0.33       0.20       0.50 0.11   0.06   0.17       109.03            4.5
+   traffic_change  1      48      33           177       0.16    0.69       0.55       0.83 0.26   0.18   0.33        86.54            5.0
+
+== recall at FA/h budgets: threshold on validation (recall, fa_per_hour_test) and oracle (pooled OOF curve) ==
+ h         method  fa_budget  recall  recall_lo  recall_hi  fa_per_hour_test  fa_per_hour_test_lo  fa_per_hour_test_hi  fa_per_hour_strict_test  diff_vs_random  diff_lo  diff_hi  oracle_recall  oracle_recall_lo  oracle_recall_hi  oracle_diff_vs_random  oracle_diff_lo  oracle_diff_hi
+ 1         random          5    0.00       0.00       0.00              5.38                 2.88                 8.34                     5.19            0.00     0.00     0.00           0.02              0.00              0.09                   0.00            0.00            0.00
+ 1         random         10    0.00       0.00       0.00              5.38                 2.88                 8.34                     5.19            0.00     0.00     0.00           0.06              0.00              0.14                   0.00            0.00            0.00
+ 1         random         20    0.04       0.00       0.11              9.29                 5.41                13.51                     9.52            0.00     0.00     0.00           0.08              0.02              0.18                   0.00            0.00            0.00
+ 1 traffic_change          5    0.00       0.00       0.00              2.44                 0.49                 4.88                     2.16            0.00     0.00     0.00           0.00              0.00              0.00                  -0.02           -0.09            0.00
+ 1 traffic_change         10    0.00       0.00       0.00              2.44                 0.49                 4.88                     2.16            0.00     0.00     0.00           0.00              0.00              0.00                  -0.06           -0.14            0.00
+ 1 traffic_change         20    0.00       0.00       0.00              5.38                 2.44                 8.68                     5.19           -0.04    -0.11     0.00           0.00              0.00              0.00                  -0.08           -0.18           -0.02
+ 1  random_forest          5    0.31       0.17       0.47              7.33                 3.88                11.26                     9.52            0.31     0.17     0.47           0.31              0.03              0.46                   0.29            0.00            0.44
+ 1  random_forest         10    0.42       0.26       0.59             10.27                 6.24                14.68                    12.55            0.42     0.26     0.59           0.44              0.22              0.59                   0.38            0.16            0.54
+ 1  random_forest         20    0.48       0.32       0.64             12.71                 8.28                17.86                    14.72            0.44     0.27     0.61           0.69              0.37              0.81                   0.60            0.27            0.74
+
+NOTE: CIs are call-level bootstrap over pooled test calls; onsets within a call are not independent.

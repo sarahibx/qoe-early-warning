@@ -1,0 +1,50 @@
+naive overlap (target calls whose profile appears in the source app): {'meet->teams': 290, 'teams->meet': 290}
+meet {'fold0': {'target_calls': 60, 'target_onsets': 12}, 'fold1': {'target_calls': 60, 'target_onsets': 12}, 'fold2': {'target_calls': 59, 'target_onsets': 12}, 'fold3': {'target_calls': 60, 'target_onsets': 12}, 'fold4': {'target_calls': 60, 'target_onsets': 12}}
+  meet fold 1/5 done
+  meet fold 2/5 done
+  meet fold 3/5 done
+  meet fold 4/5 done
+  meet fold 5/5 done
+teams {'fold0': {'target_calls': 57, 'target_onsets': 14}, 'fold1': {'target_calls': 58, 'target_onsets': 14}, 'fold2': {'target_calls': 60, 'target_onsets': 14}, 'fold3': {'target_calls': 57, 'target_onsets': 14}, 'fold4': {'target_calls': 59, 'target_onsets': 13}}
+  teams fold 1/5 done
+  teams fold 2/5 done
+  teams fold 3/5 done
+  teams fold 4/5 done
+  teams fold 5/5 done
+target condition         model  h  events  warned  false_alarms  recall   f1  f1_lo  f1_hi  fa_per_hour  recall_at20  recall_at20_lo  recall_at20_hi  f1_vs_inapp  f1_vs_inapp_lo  f1_vs_inapp_hi  r20_vs_inapp  r20_vs_inapp_lo  r20_vs_inapp_hi
+  meet    in-app random_forest  1      60      30            22    0.50 0.54   0.43   0.64        10.65         0.60            0.42            0.71         0.00            0.00            0.00          0.00             0.00             0.00
+  meet    in-app random_forest  3      60      26            36    0.43 0.43   0.32   0.53        17.43         0.35            0.25            0.53         0.00            0.00            0.00          0.00             0.00             0.00
+  meet    in-app random_forest  5      60      16            44    0.27 0.27   0.16   0.37        21.31         0.20            0.11            0.30         0.00            0.00            0.00          0.00             0.00             0.00
+  meet    in-app           hgb  1      60      27            16    0.45 0.52   0.41   0.63         7.75         0.60            0.41            0.71         0.00            0.00            0.00          0.00             0.00             0.00
+  meet    in-app           hgb  3      60      26            66    0.43 0.34   0.25   0.43        31.96         0.33            0.23            0.43         0.00            0.00            0.00          0.00             0.00             0.00
+  meet    in-app           hgb  5      60      14            59    0.23 0.21   0.12   0.30        28.57         0.18            0.09            0.28         0.00            0.00            0.00          0.00             0.00             0.00
+  meet  transfer random_forest  1      60      31            49    0.52 0.44   0.34   0.53        23.73         0.42            0.30            0.57        -0.09           -0.21            0.02         -0.18            -0.30             0.02
+  meet  transfer random_forest  3      60      26           221    0.43 0.17   0.11   0.23       107.02         0.22            0.12            0.33        -0.26           -0.35           -0.15         -0.13            -0.33             0.02
+  meet  transfer random_forest  5      60      21           341    0.35 0.10   0.06   0.15       165.13         0.12            0.05            0.20        -0.17           -0.27           -0.05         -0.08            -0.22             0.05
+  meet  transfer           hgb  1      60      24            88    0.40 0.28   0.19   0.36        42.62         0.23            0.13            0.37        -0.25           -0.38           -0.11         -0.37            -0.47            -0.15
+  meet  transfer           hgb  3      60      25           186    0.42 0.18   0.12   0.24        90.07         0.12            0.05            0.21        -0.16           -0.25           -0.06         -0.22            -0.34            -0.09
+  meet  transfer           hgb  5      60      27           383    0.45 0.11   0.08   0.16       185.47         0.10            0.03            0.19        -0.10           -0.18           -0.00         -0.08            -0.20             0.04
+  meet    pooled random_forest  1      60      37            32    0.62 0.57   0.49   0.66        15.50         0.67            0.41            0.78         0.04           -0.04            0.12          0.07            -0.14             0.19
+  meet    pooled random_forest  3      60      29            60    0.48 0.39   0.30   0.48        29.06         0.33            0.24            0.55        -0.04           -0.11            0.05         -0.02            -0.17             0.14
+  meet    pooled random_forest  5      60      15            74    0.25 0.20   0.13   0.27        35.84         0.25            0.16            0.33        -0.07           -0.16            0.03          0.05            -0.01             0.11
+  meet    pooled           hgb  1      60      34            26    0.57 0.57   0.48   0.65        12.59         0.52            0.42            0.70         0.04           -0.04            0.14         -0.08            -0.16             0.12
+  meet    pooled           hgb  3      60      22            42    0.37 0.35   0.26   0.44        20.34         0.33            0.22            0.45         0.01           -0.10            0.12          0.00            -0.11             0.11
+  meet    pooled           hgb  5      60      20           129    0.33 0.19   0.13   0.26        62.47         0.25            0.12            0.32        -0.02           -0.10            0.07          0.07            -0.07             0.16
+ teams    in-app random_forest  1      69      30           148    0.43 0.24   0.18   0.31        47.13         0.22            0.13            0.33         0.00            0.00            0.00          0.00             0.00             0.00
+ teams    in-app random_forest  3      69      31           181    0.45 0.22   0.16   0.28        57.64         0.10            0.04            0.19         0.00            0.00            0.00          0.00             0.00             0.00
+ teams    in-app random_forest  5      69      22           267    0.32 0.12   0.08   0.16        85.02         0.09            0.03            0.17         0.00            0.00            0.00          0.00             0.00             0.00
+ teams    in-app           hgb  1      69      25           116    0.36 0.24   0.17   0.30        36.94         0.20            0.11            0.30         0.00            0.00            0.00          0.00             0.00             0.00
+ teams    in-app           hgb  3      69      27           181    0.39 0.19   0.13   0.25        57.64         0.17            0.09            0.27         0.00            0.00            0.00          0.00             0.00             0.00
+ teams    in-app           hgb  5      69      22           294    0.32 0.11   0.07   0.16        93.62         0.07            0.02            0.14         0.00            0.00            0.00          0.00             0.00             0.00
+ teams  transfer random_forest  1      69      16            44    0.23 0.25   0.16   0.34        14.01         0.25            0.16            0.37         0.01           -0.08            0.09          0.03            -0.09             0.16
+ teams  transfer random_forest  3      69      19           117    0.28 0.19   0.11   0.25        37.26         0.17            0.09            0.27        -0.04           -0.10            0.03          0.07            -0.04             0.19
+ teams  transfer random_forest  5      69      10           114    0.14 0.10   0.05   0.17        36.30         0.12            0.05            0.20        -0.02           -0.09            0.06          0.03            -0.06             0.12
+ teams  transfer           hgb  1      69      17            76    0.25 0.21   0.13   0.29        24.20         0.23            0.13            0.33        -0.03           -0.12            0.06          0.03            -0.09             0.15
+ teams  transfer           hgb  3      69      21           202    0.30 0.14   0.09   0.20        64.33         0.12            0.04            0.19        -0.05           -0.12            0.01         -0.06            -0.17             0.04
+ teams  transfer           hgb  5      69      12           122    0.17 0.12   0.06   0.18        38.85         0.13            0.06            0.23         0.00           -0.06            0.07          0.06            -0.03             0.15
+ teams    pooled random_forest  1      69      32           121    0.46 0.29   0.22   0.36        38.53         0.26            0.16            0.38         0.05           -0.00            0.09          0.04            -0.06             0.14
+ teams    pooled random_forest  3      69      20           112    0.29 0.20   0.13   0.26        35.67         0.16            0.08            0.26        -0.02           -0.08            0.04          0.06            -0.01             0.14
+ teams    pooled random_forest  5      69      22           189    0.32 0.16   0.10   0.21        60.19         0.10            0.04            0.19         0.03           -0.00            0.07          0.01            -0.04             0.08
+ teams    pooled           hgb  1      69      18            62    0.26 0.24   0.16   0.33        19.74         0.22            0.12            0.31         0.00           -0.06            0.07          0.01            -0.08             0.12
+ teams    pooled           hgb  3      69      23           131    0.33 0.21   0.14   0.27        41.72         0.25            0.11            0.34         0.01           -0.05            0.06          0.07            -0.06             0.14
+ teams    pooled           hgb  5      69      14           100    0.20 0.15   0.08   0.22        31.84         0.16            0.05            0.27         0.04           -0.03            0.11          0.09            -0.02             0.17

@@ -1,0 +1,23 @@
+23 calls without a readable inbound video track (skipped)
+  app            label  calls  calls_with_series  hours  onsets  calls_with_onset  onsets_per_hour  onsets_within3s_of_an_fps_onset
+ meet              fps    299              299.0   3.16    79.0                68            25.02                              NaN
+ meet     frame_height    299              299.0   3.16     2.0                 2             0.63                              0.0
+ meet     bitrate_kbps    299              299.0   3.16    46.0                40            14.57                             35.0
+ meet any of the three    299                NaN   3.16     NaN                76              NaN                              NaN
+teams              fps    291              291.0   4.42   138.0                87            31.20                              NaN
+teams     frame_height    291              291.0   4.42    88.0                86            19.90                             17.0
+teams     bitrate_kbps    291              291.0   4.42   192.0               119            43.41                             60.0
+teams any of the three    291                NaN   4.42     NaN               145              NaN                              NaN
+webex              fps    280              280.0   3.80    47.0                38            12.35                              NaN
+webex     frame_height    280              280.0   3.80     1.0                 1             0.26                              0.0
+webex     bitrate_kbps    280              280.0   3.80    11.0                 8             2.89                              1.0
+webex any of the three    280                NaN   3.80     NaN                45              NaN                              NaN
+field  min  median   max  n_unique  frac_zero  rho_n_sec  rho_down_kbps_mean  rho_down_kbps_p95  rho_up_kbps_mean  rho_silent_frac  rho_iat_max_med  rho_fps_median  rho_onsets
+   f1   12  1285.0 12590       282       0.00       0.04                0.62               0.43              0.20            -0.33            -0.56            0.70       -0.06
+   f2    8   345.0  9904       254       0.00       0.03                0.57               0.39              0.19            -0.30            -0.51            0.65       -0.04
+   f3    0    62.0  1038       168       0.01      -0.03               -0.03               0.04             -0.08            -0.02             0.13           -0.10        0.23
+   f4    0     7.0   909       103       0.12      -0.04               -0.02               0.04             -0.07            -0.02             0.12           -0.10        0.25
+   f5    0     0.0     6         5       0.89      -0.05               -0.11              -0.07              0.11             0.08             0.09           -0.15        0.05
+   f6   21    43.0    58        31       0.00       0.36               -0.07              -0.06             -0.01             0.05             0.06           -0.06       -0.03
+   f7    1   149.0   300       300       0.00      -0.08               -0.08              -0.06              0.03             0.06             0.08           -0.08        0.06
+f1 most common values: {77: 9, 3973: 6, 1269: 6, 31: 6, 829: 6, 89: 6, 172: 6, 23: 6}

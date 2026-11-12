@@ -1,0 +1,14 @@
+  webex: fold 1/5 done
+  webex: fold 2/5 done
+  webex: fold 3/5 done
+  webex: fold 4/5 done
+  webex: fold 5/5 done
+ rule         method  onsets  alarms  alarms_random  fa_per_hour  ge1  ge1_random  ge2  ge2_random  ge3  ge3_random  ge5  ge5_random
+ fa20            hgb      27      56             56        13.13 0.59        0.07 0.56        0.07 0.48        0.07 0.44        0.04
+ fa20         logreg      27      74             74        18.05 0.70        0.04 0.67        0.04 0.63        0.04 0.48        0.00
+ fa20  random_forest      27      51             51        12.80 0.44        0.07 0.41        0.07 0.37        0.07 0.33        0.04
+ fa20 traffic_change      27       9             10         2.95 0.00        0.00 0.00        0.00 0.00        0.00 0.00        0.00
+valF1            hgb      27      63             63        15.43 0.59        0.07 0.52        0.07 0.48        0.07 0.44        0.04
+valF1         logreg      27      64             64        16.74 0.48        0.04 0.48        0.04 0.37        0.04 0.26        0.00
+valF1  random_forest      27      68             68        17.07 0.59        0.07 0.56        0.07 0.56        0.07 0.48        0.04
+valF1 traffic_change      27     263            263        81.73 0.52        0.22 0.52        0.22 0.48        0.22 0.33        0.19

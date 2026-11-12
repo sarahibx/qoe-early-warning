@@ -1,0 +1,6 @@
+  teams: fold 1/5 done
+  teams: fold 2/5 done
+  teams: fold 3/5 done
+  teams: fold 4/5 done
+  teams: fold 5/5 done
+teams draw 0: 132 onsets, RF h=1 valF1 F1 0.354

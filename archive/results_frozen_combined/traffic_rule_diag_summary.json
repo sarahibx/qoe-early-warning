@@ -1,0 +1,24 @@
+{
+  "meet": {
+    "valid_seconds": 7434,
+    "valid_hours": 2.06,
+    "distinct_scores": 3356,
+    "seconds_at_0": 4077,
+    "seconds_at_1": 0,
+    "max_score": 0.8821693815140882,
+    "top40_followed_by_onset_1_10s": 0,
+    "top40_in_calls_without_onset": 39,
+    "top40_distinct_calls": 27
+  },
+  "teams": {
+    "valid_seconds": 11305,
+    "valid_hours": 3.14,
+    "distinct_scores": 5263,
+    "seconds_at_0": 6043,
+    "seconds_at_1": 0,
+    "max_score": 0.9945151811949073,
+    "top40_followed_by_onset_1_10s": 9,
+    "top40_in_calls_without_onset": 29,
+    "top40_distinct_calls": 29
+  }
+}

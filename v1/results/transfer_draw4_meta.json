@@ -1,0 +1,102 @@
+{
+  "created": "2026-10-16T22:25:09",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "11_transfer.py",
+    "--manifest",
+    "manifest.csv",
+    "--cache",
+    "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "--variant",
+    "down",
+    "--shift-meet",
+    "1",
+    "--shift-teams",
+    "1",
+    "--draw",
+    "4"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "manifest.csv",
+    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "variant": "down",
+    "shift_meet": 1,
+    "shift_teams": 1,
+    "boot": 1000,
+    "out": "results",
+    "draw": 4
+  },
+  "naive_overlap_removed": {
+    "meet->teams": 290,
+    "teams->meet": 290
+  },
+  "removed_with_union_folds": 0,
+  "folds": {
+    "meet": {
+      "fold0": {
+        "target_calls": 60,
+        "target_onsets": 10
+      },
+      "fold1": {
+        "target_calls": 60,
+        "target_onsets": 10
+      },
+      "fold2": {
+        "target_calls": 59,
+        "target_onsets": 10
+      },
+      "fold3": {
+        "target_calls": 60,
+        "target_onsets": 9
+      },
+      "fold4": {
+        "target_calls": 60,
+        "target_onsets": 9
+      }
+    },
+    "teams": {
+      "fold0": {
+        "target_calls": 59,
+        "target_onsets": 25
+      },
+      "fold1": {
+        "target_calls": 57,
+        "target_onsets": 25
+      },
+      "fold2": {
+        "target_calls": 58,
+        "target_onsets": 25
+      },
+      "fold3": {
+        "target_calls": 59,
+        "target_onsets": 25
+      },
+      "fold4": {
+        "target_calls": 58,
+        "target_onsets": 25
+      }
+    }
+  },
+  "fold_seed": 2004
+}

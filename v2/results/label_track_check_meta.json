@@ -1,0 +1,61 @@
+{
+  "created": "2026-10-21T18:43:16",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "28_label_track_check.py",
+    "--manifest",
+    "../manifest.csv",
+    "--cache",
+    "C:/Users/SarahIbrahim/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "out": "results"
+  },
+  "mismatch_ratio": 1.5,
+  "switch_window_s": 2,
+  "calls": 24,
+  "track_switch": 0,
+  "onsets_in_switch_calls": 0,
+  "onsets_all": 16,
+  "label_ssrc_matches_packet_video": 24,
+  "by_app": {
+    "meet": {
+      "calls": 1,
+      "switch": 0,
+      "onsets": 0
+    },
+    "teams": {
+      "calls": 13,
+      "switch": 0,
+      "onsets": 11
+    },
+    "webex": {
+      "calls": 10,
+      "switch": 0,
+      "onsets": 5
+    }
+  }
+}

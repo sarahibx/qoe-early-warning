@@ -1,0 +1,15 @@
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+  app          method  h  events  warned  false_alarms  precision  recall  recall_lo  recall_hi   f1  f1_lo  f1_hi  fa_per_hour  median_lead_s  recall_at20  recall_at20_lo  recall_at20_hi  f1_minus_rf  f1_minus_rf_lo  f1_minus_rf_hi  regressor_mae_fps
+teams  estimator_rule  1     136      27            66       0.29    0.20       0.13       0.27 0.24   0.16   0.31        20.39            2.0          NaN             NaN             NaN        -0.08           -0.17            0.01               2.29
+teams  estimator_rule  3     136      16            77       0.17    0.12       0.06       0.18 0.14   0.08   0.20        23.79            6.0          NaN             NaN             NaN        -0.11           -0.18           -0.03               2.29
+teams  estimator_rule  5     136      14            79       0.15    0.10       0.05       0.16 0.12   0.06   0.18        24.41            7.0          NaN             NaN             NaN        -0.08           -0.15           -0.02               2.29
+teams estimator_score  1     136      49           171       0.22    0.36       0.28       0.44 0.28   0.21   0.33        52.83            4.0         0.13            0.08            0.26        -0.04           -0.11            0.02               2.29
+teams estimator_score  3     136      28           152       0.16    0.21       0.14       0.27 0.18   0.12   0.23        46.96            6.0         0.07            0.02            0.14        -0.07           -0.13           -0.01               2.29
+teams estimator_score  5     136      19           142       0.12    0.14       0.08       0.20 0.13   0.08   0.18        43.87            8.0         0.06            0.01            0.11        -0.08           -0.13           -0.03               2.29
+teams   random_forest  1     136      62           196       0.24    0.46       0.37       0.55 0.31   0.26   0.37        60.55            6.0         0.14            0.08            0.22         0.00            0.00            0.00               2.29
+teams   random_forest  3     136      63           315       0.17    0.46       0.38       0.55 0.25   0.20   0.29        97.31            6.0         0.10            0.05            0.20         0.00            0.00            0.00               2.29
+teams   random_forest  5     136      50           301       0.14    0.37       0.29       0.45 0.21   0.16   0.25        92.99            7.5         0.07            0.03            0.12         0.00            0.00            0.00               2.29

@@ -1,0 +1,50 @@
+{
+  "created": "2026-10-19T21:00:15",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "25_processing_time.py",
+    "--manifest",
+    "manifest.csv",
+    "--cache",
+    "C:/Users/SarahIbrahim/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "manifest.csv",
+    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "calls_per_app": 5,
+    "out": "results/audit"
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.5",
+    "logical_cpus": 16,
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12650H",
+    "ram_gb": 31.7
+  },
+  "window_rows": 13,
+  "timer": "time.perf_counter",
+  "model": "RandomForestClassifier(200, min_samples_leaf=5, balanced_subsample, random_state=0), h=1",
+  "not_timed": "packet loading from CSV"
+}

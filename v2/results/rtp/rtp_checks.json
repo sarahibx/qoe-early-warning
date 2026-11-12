@@ -1,0 +1,109 @@
+{
+  "created": "2026-10-21T19:12:21",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "27_rtp_feature_check.py",
+    "--manifest",
+    "../manifest.csv",
+    "--cache",
+    "C:/Users/SarahIbrahim/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "out": "results/rtp"
+  },
+  "shift": 1,
+  "rules": {
+    "min_pkts": 50,
+    "min_step1": 0.9,
+    "eligible_byte_share": 0.9,
+    "overdue_s": 0.2,
+    "max_dropout": 3000,
+    "max_misorder": 100,
+    "jump_min_step": 100,
+    "jump_rate_factor": 2.0,
+    "jump_rate_window_s": 5.0
+  },
+  "ipudp_columns_identical_to_ipudp_cache": 889,
+  "ipudp_differs_n": 0,
+  "ipudp_differs_columns": [],
+  "ipudp_differs_max_abs": 0.0,
+  "ipudp_differs_labels": 0,
+  "ipudp_differs": [],
+  "ipudp_cache_missing": 0,
+  "task2_audit_check": {
+    "compared": 889,
+    "valid_ssrcs_equal": 889,
+    "video_pt_equal": 889
+  },
+  "build_failures": [
+    "in_lab_webex_webex-chrome-92_65_27_0_0_49_106-1684200367",
+    "in_lab_meet_meet-chrome-5077_1279_36_5_0_38_1-1684283743",
+    "in_lab_teams_teams-chrome-85_19_7_1_0_47_233-1684276863",
+    "in_lab_teams_teams-chrome-9253_1453_42_5_0_41_232-1684276773"
+  ],
+  "example_calls": {
+    "meet": "in_lab_meet_meet-chrome-10519_4001_507_307_0_42_104-1684291883",
+    "teams": "in_lab_teams_teams-chrome-1005_150_744_435_0_42_259-1684279274",
+    "webex": "in_lab_webex_webex-chrome-10519_4001_507_307_0_42_104-1684199852"
+  },
+  "seq_jumps_gt_max_dropout": {
+    "calls": 8,
+    "steps": 8,
+    "by_app": {
+      "webex": 8
+    }
+  },
+  "lost_total": {
+    "meet": 986.0,
+    "teams": 7440.0,
+    "webex": 1080.0
+  },
+  "lost_in_seconds_with_more_than_1000": {
+    "meet": 0.0,
+    "teams": 0.0,
+    "webex": 0.0
+  },
+  "restarts_total": {
+    "meet": 2.0,
+    "teams": 26.0,
+    "webex": 214.0
+  },
+  "calls_with_restart": {
+    "meet": 2,
+    "teams": 26,
+    "webex": 109
+  },
+  "no_video_rows": {
+    "meet": 255,
+    "teams": 495,
+    "webex": 711
+  },
+  "no_video_rows_after_startup": {
+    "meet": 0,
+    "teams": 0,
+    "webex": 143
+  }
+}

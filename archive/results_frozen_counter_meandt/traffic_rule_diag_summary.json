@@ -1,0 +1,35 @@
+{
+  "meet": {
+    "valid_seconds": 7473,
+    "valid_hours": 2.08,
+    "distinct_scores": 3342,
+    "seconds_at_0": 4132,
+    "seconds_at_1": 1,
+    "max_score": 1.0,
+    "top40_followed_by_onset_1_10s": 0,
+    "top40_in_calls_without_onset": 38,
+    "top40_distinct_calls": 26
+  },
+  "teams": {
+    "valid_seconds": 11653,
+    "valid_hours": 3.24,
+    "distinct_scores": 5530,
+    "seconds_at_0": 6114,
+    "seconds_at_1": 11,
+    "max_score": 1.0,
+    "top40_followed_by_onset_1_10s": 3,
+    "top40_in_calls_without_onset": 27,
+    "top40_distinct_calls": 26
+  },
+  "webex": {
+    "valid_seconds": 11028,
+    "valid_hours": 3.06,
+    "distinct_scores": 4960,
+    "seconds_at_0": 6057,
+    "seconds_at_1": 10,
+    "max_score": 1.0,
+    "top40_followed_by_onset_1_10s": 0,
+    "top40_in_calls_without_onset": 40,
+    "top40_distinct_calls": 16
+  }
+}

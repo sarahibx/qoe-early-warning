@@ -1,0 +1,140 @@
+# QoE early warning from encrypted video-call traffic
+
+Can someone who sees only the **size and timing** of encrypted video-call packets warn **1, 3 or 5 seconds
+ahead** that the received frame rate is about to drop sharply?
+
+This repository is a careful, reproducible experiment on that question, using the public
+[vcaml](https://github.com/noise-lab/vcaml) in-lab dataset (Google Meet, Microsoft Teams, Webex). It began as a
+course project (CMPS 342, Advanced Computer Networks). The contribution is the **experiment design and an honest
+account of what works**, not a new model: it uses logistic regression, random forests and gradient boosting.
+
+> **Status.** Protocol **v1** is finished and frozen; its results are in [`v1/results/`](v1/results) and written up
+> in [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md). Protocol **v2** (a received-frame label, a corrected warning
+> window, extra controls, RTP features) is implemented and tested, but its final five-draw run has **not been done
+> yet**, so no v2 headline numbers exist. See [`v2/README.md`](v2/README.md).
+
+## What is measured
+
+* **Onset:** fps <= 0.6 x baseline for at least 2 consecutive seconds (baseline = median of the previous 10
+  non-degraded seconds; first 10 s ignored; baselines under 10 fps excluded).
+* **Valid warning:** an alarm at second *s* counts for an onset at *t* if *h* <= *t* - *s* <= 10, with a 5 s
+  cooldown and one-to-one matching of alarms to onsets.
+* **Metrics:** event F1, recall, false alarms per monitored hour, share of onsets warned at least *x* seconds ahead.
+* **Rules the project kept:** no tuning on test data, splits by impairment profile (so the same network condition
+  never appears in both train and test), counts reported next to every number, every change logged in
+  [`docs/CHANGELOG.md`](docs/CHANGELOG.md).
+
+## Headline results (protocol v1, downlink features, h = 1)
+
+Mean over five fold draws, with the range across draws and a 95% bootstrap CI of the mean.
+
+| App | Best model | Event F1 | False alarms / h | Onsets (calls) |
+|---|---|---|---|---|
+| Meet | random forest | 0.45 (0.36-0.50) [0.35, 0.54] | 20.3 | 48 (38) |
+| Teams | random forest | 0.32 (0.29-0.33) [0.27, 0.37] | 53.6 | 125 (81) |
+| Webex | gradient boosting | 0.34 (0.29-0.36) [0.25, 0.43] | 17.9 | 27 (21) |
+
+Meet shows a clear signal, Teams a weak one, and Webex rests on very few onsets. Longer horizons are harder,
+and a model trained on Teams does not transfer to Meet. Read the limitations in
+[`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) and [`docs/PROJECT_RECAP.md`](docs/PROJECT_RECAP.md) before
+quoting any number: the project corrected its own scoring and labels several times
+(history in [`docs/TIMELINE.md`](docs/TIMELINE.md)).
+
+## Repository layout
+
+```
+.
+├── v1/                 Protocol v1: pipeline (numbered scripts 00-25), tests, report template, current results
+│   ├── results/          outputs behind docs/FINAL_REPORT.md
+│   ├── report_src/       template that 07_build_report.py fills in
+│   ├── tests/            unit tests (25)
+│   └── scratch/          smoke runs of the label-free alarm policy; not results
+├── v2/                 Protocol v2: a copy of the pipeline changed for v2, plus RTP features and findings
+│   ├── results/          audits and checks (label, RTP, checksums); no final v2 results yet
+│   ├── scratch/          dry runs and diagnostic grids; not results
+│   └── tests/            unit tests (85)
+├── archive/            Frozen result snapshots of earlier stages (see docs/TIMELINE.md)
+├── docs/               Report, story, recap, timeline, changelog, audit findings
+├── requirements.txt
+└── manifest.csv        (not in git) list of calls and where their files are on your disk
+```
+
+`v1/` and `v2/` each hold a complete, self-contained pipeline (`qoe_common.py` and `cv_helpers.py` differ between
+them). They are run from inside their own folder. v1 is not edited any more.
+
+## Where to start reading
+
+| If you want | Read |
+|---|---|
+| The story in plain English | [`docs/PROJECT_STORY_SIMPLE.md`](docs/PROJECT_STORY_SIMPLE.md) |
+| The full results and limits | [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md) |
+| A short account of what was done and found | [`docs/PROJECT_RECAP.md`](docs/PROJECT_RECAP.md) |
+| Which result version is which, and why each was replaced | [`docs/TIMELINE.md`](docs/TIMELINE.md) |
+| Every change to a definition, parser, split or metric | [`docs/CHANGELOG.md`](docs/CHANGELOG.md) |
+| What was audited and what was found | [`docs/AUDIT_FINDINGS.md`](docs/AUDIT_FINDINGS.md), [`docs/AUDIT_FINDINGS_2.md`](docs/AUDIT_FINDINGS_2.md) |
+| What protocol v2 changes | [`v2/README.md`](v2/README.md), [`v2/FEATURE_DICTIONARY.md`](v2/FEATURE_DICTIONARY.md) |
+
+## Setup
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### Data
+
+The data are **not** in this repository (about 850 MB compressed). Download the vcaml release
+(`make download-data` in <https://github.com/noise-lab/vcaml>), extract it outside the repo, then build the
+manifest that pairs each packet CSV with its WebRTC stats JSON:
+
+```bash
+python v1/00_make_manifest.py --data-root <folder containing in_lab_data and real_world_data> --out manifest.csv
+```
+
+Open `manifest.csv` and check it. It stores absolute paths, so it stays out of git. Feature caches are large;
+point `--cache` at a directory outside the repo.
+
+### Run
+
+Every script is run from inside `v1/` or `v2/`, so the manifest is `../manifest.csv`:
+
+```bash
+cd v1
+python 16_build_caches.py --manifest ../manifest.csv --cache <cache-dir>
+python 05_cv_eval.py --manifest ../manifest.csv --app meet --dataset in_lab --variant down --label-shift 1 \
+       --repeats 2 --boot 1000 --out results/ --cache <cache-dir>
+```
+
+The complete, ordered recipe (direction check, caches, five fold draws, secondary analyses, report) is section 12
+of [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md). It was written when the manifest sat next to the scripts, so
+replace `manifest.csv` with `../manifest.csv`. Script-level notes and the defaults the authors chose are in
+[`v1/README.md`](v1/README.md).
+
+### Tests
+
+```bash
+cd v1 && python -m unittest discover -s tests      # 25 tests
+cd v2 && python -m unittest discover -s tests      # 85 tests
+```
+
+Most tests use synthetic traces and need no data. A few check real calls (for example that dropping RTP columns
+changes nothing); they are **skipped** unless `manifest.csv` exists and points at files on your machine (or set
+`QOE_MANIFEST`).
+
+### Rebuild the report without any data
+
+`v1/07_build_report.py` builds `docs/FINAL_REPORT.md` from the result files committed in `v1/results/` and
+`archive/`, so it runs without the dataset:
+
+```bash
+cd v1 && python 07_build_report.py
+```
+
+Expect a few last-digit differences in some rounded table cells across numpy/pandas versions.
+
+## Notes on provenance
+
+Each result file has a `*_meta.json` recording the library versions, constants and command line used.
+`v2/results/data_checksums.csv` holds SHA-256 checksums of the released data files, and
+`archive/results_frozen_counter_dt_primary/SHA256SUMS` covers one frozen snapshot (except `code/manifest.csv`,
+which is not published because it holds local paths).

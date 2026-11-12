@@ -1,0 +1,2 @@
+{'rate (pkts/bytes)': 13, 'packet size': 5, 'inter-arrival': 8, 'bursts': 6}
+fold 1/5 done

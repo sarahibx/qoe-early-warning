@@ -1,0 +1,96 @@
+{
+  "created": "2026-10-16T19:29:58",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "09_feature_importance.py",
+    "--manifest",
+    "manifest.csv",
+    "--cache",
+    "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache",
+    "--app",
+    "meet",
+    "--h",
+    "1",
+    "--variant",
+    "down",
+    "--label-shift",
+    "1"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "manifest.csv",
+    "cache": "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache",
+    "app": "meet",
+    "h": 1,
+    "variant": "down",
+    "label_shift": 1,
+    "boot": 1000,
+    "out": "results"
+  },
+  "families": {
+    "rate (pkts/bytes)": [
+      "pkts",
+      "bytes",
+      "silent",
+      "pkts_rel10",
+      "pkts_m3",
+      "pkts_m5",
+      "pkts_std5",
+      "pkts_slope5",
+      "bytes_rel10",
+      "bytes_m3",
+      "bytes_m5",
+      "bytes_std5",
+      "bytes_slope5"
+    ],
+    "packet size": [
+      "len_mean",
+      "len_std",
+      "len_min",
+      "len_max",
+      "len_med"
+    ],
+    "inter-arrival": [
+      "iat_mean",
+      "iat_std",
+      "iat_max",
+      "iat_mean_rel10",
+      "iat_mean_m3",
+      "iat_mean_m5",
+      "iat_mean_std5",
+      "iat_mean_slope5"
+    ],
+    "bursts": [
+      "bursts",
+      "bursts_rel10",
+      "bursts_m3",
+      "bursts_m5",
+      "bursts_std5",
+      "bursts_slope5"
+    ]
+  },
+  "fold_seed": 2000,
+  "permutation_seed": 7,
+  "n_calls": 299,
+  "n_onsets": 48
+}

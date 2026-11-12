@@ -1,0 +1,6 @@
+  webex: fold 1/5 done
+  webex: fold 2/5 done
+  webex: fold 3/5 done
+  webex: fold 4/5 done
+  webex: fold 5/5 done
+webex draw 3: 24 onsets, RF h=1 valF1 F1 0.338

@@ -1,0 +1,23 @@
+# --- data and caches live outside the repo ---------------------------------
+# (the vcaml release and the per-call feature caches are large; see README.md)
+cache/
+data/
+*.pkl
+
+# --- the manifest holds absolute paths on the author's disk ------------------
+# Generate your own:  python v1/00_make_manifest.py --data-root <vcaml folder> --out manifest.csv
+manifest.csv
+
+# --- python / tooling --------------------------------------------------------
+__pycache__/
+*.pyc
+.venv/
+venv/
+.claude/
+
+# --- large per-call dumps from scratch runs (regenerable, "not results") ------
+v2/scratch/**/lead_calls_*.csv
+
+# --- course report: contains author names and student ID numbers --------------
+# Redact docs/report/main.tex and main.pdf (or get consent), then delete this line.
+docs/report/

@@ -1,0 +1,63 @@
+{
+  "meet": {
+    "valid_seconds": 7473,
+    "valid_hours": 2.08,
+    "distinct_scores": 3342,
+    "seconds_at_0": 4132,
+    "seconds_at_1": 1,
+    "max_score": 1.0,
+    "top40_followed_by_onset_1_10s": 0,
+    "top40_in_calls_without_onset": 38,
+    "top40_distinct_calls": 26
+  },
+  "teams": {
+    "valid_seconds": 11653,
+    "valid_hours": 3.24,
+    "distinct_scores": 5530,
+    "seconds_at_0": 6114,
+    "seconds_at_1": 11,
+    "max_score": 1.0,
+    "top40_followed_by_onset_1_10s": 3,
+    "top40_in_calls_without_onset": 27,
+    "top40_distinct_calls": 26
+  },
+  "webex": {
+    "valid_seconds": 11028,
+    "valid_hours": 3.06,
+    "distinct_scores": 4960,
+    "seconds_at_0": 6057,
+    "seconds_at_1": 10,
+    "max_score": 1.0,
+    "top40_followed_by_onset_1_10s": 0,
+    "top40_in_calls_without_onset": 40,
+    "top40_distinct_calls": 16
+  }
+}
+  app  quantile  threshold  alarms  warned  onsets  fa_per_hour
+ meet     1.000      0.884       4       0      74        1.927
+ meet     0.999      0.861       7       0      74        3.372
+ meet     0.998      0.838      13       0      74        6.263
+ meet     0.995      0.795      25       0      74       12.043
+ meet     0.990      0.729      42       0      74       20.233
+ meet     0.980      0.635      61       1      74       28.904
+ meet     0.970      0.529      84       5      74       38.057
+ meet     0.950      0.406     126      15      74       53.473
+ meet     0.900      0.206     238      30      74      100.201
+teams     1.000      1.000      11       1     136        3.089
+teams     0.999      0.998      12       1     136        3.398
+teams     0.998      0.985      16       2     136        4.325
+teams     0.995      0.798      42       6     136       11.122
+teams     0.990      0.696      76      16     136       18.536
+teams     0.980      0.586     128      23     136       32.438
+teams     0.970      0.511     173      30     136       44.177
+teams     0.950      0.410     234      43     136       59.006
+teams     0.900      0.229     396      69     136      101.021
+webex     1.000      1.000       6       0      44        1.959
+webex     0.999      0.987       7       0      44        2.285
+webex     0.998      0.809      13       0      44        4.244
+webex     0.995      0.573      37       0      44       12.078
+webex     0.990      0.440      79       0      44       25.789
+webex     0.980      0.324     143       5      44       45.049
+webex     0.970      0.227     195       9      44       60.718
+webex     0.950      0.129     275      20      44       83.243
+webex     0.900      0.064     529      27      44      163.874

@@ -1,0 +1,14 @@
+  teams: fold 1/5 done
+  teams: fold 2/5 done
+  teams: fold 3/5 done
+  teams: fold 4/5 done
+  teams: fold 5/5 done
+ rule         method  onsets  alarms  alarms_random  fa_per_hour  ge1  ge1_random  ge2  ge2_random  ge3  ge3_random  ge5  ge5_random
+ fa20            hgb     125      73             73        15.24 0.19        0.02 0.16        0.02 0.11        0.01 0.07        0.01
+ fa20         logreg     125      38             38         9.64 0.06        0.02 0.04        0.02 0.04        0.01 0.02        0.01
+ fa20  random_forest     125      74             74        15.55 0.19        0.02 0.16        0.02 0.14        0.02 0.06        0.01
+ fa20 traffic_change     125      41             41        10.89 0.05        0.01 0.05        0.01 0.04        0.01 0.03        0.01
+valF1            hgb     125     146            146        32.04 0.34        0.09 0.34        0.09 0.28        0.08 0.22        0.04
+valF1         logreg     125     330            330        83.37 0.50        0.22 0.43        0.21 0.38        0.18 0.29        0.12
+valF1  random_forest     125     187            187        43.86 0.37        0.10 0.34        0.10 0.30        0.08 0.19        0.04
+valF1 traffic_change     125     320            320        81.81 0.46        0.19 0.40        0.18 0.34        0.16 0.22        0.09

@@ -1,0 +1,4 @@
+app,calls,onsets_received,onsets_decoded,calls_with_onset_received,calls_with_onset_decoded,matched_within_1s,share_decoded_matched,share_received_matched,only_decoded,only_received,corr_per_second_pooled,corr_per_second_call_median,calls_with_corr,missing_status_agree_median,grid_same_as_decoded,bitrate_on_label_grid
+meet,299,45,48,37,38,35,0.7291666666666666,0.7777777777777778,13,10,0.9894477968685439,0.8390909210128615,299,1.0,299,299
+teams,291,132,125,87,81,80,0.64,0.6060606060606061,45,52,0.9149823104936478,0.6060877118441529,288,1.0,291,291
+webex,299,21,27,14,21,16,0.5925925925925926,0.7619047619047619,11,5,0.8706620282103903,0.35170866562744274,280,1.0,299,299

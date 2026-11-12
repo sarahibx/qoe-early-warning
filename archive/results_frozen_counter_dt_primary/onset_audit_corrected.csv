@@ -1,0 +1,16 @@
+app,labels,label_shift_s,calls,hours,onsets,calls_with_onset,onsets_per_hour
+meet,framesPerSecond series (original),0,299,3.05,60,46,19.65
+meet,counter / mean spacing (superseded),0,299,3.16,79,68,25.02
+meet,counter / real spacing (current),0,299,3.14,54,41,17.19
+meet,counter / real spacing (current),1,299,3.14,48,38,15.28
+meet,counter / real spacing (current),2,299,3.14,42,35,13.37
+teams,framesPerSecond series (original),0,291,4.12,69,52,16.74
+teams,counter / mean spacing (superseded),0,291,4.42,138,87,31.2
+teams,counter / real spacing (current),0,291,4.46,127,81,28.5
+teams,counter / real spacing (current),1,291,4.46,125,81,28.05
+teams,counter / real spacing (current),2,291,4.46,124,79,27.83
+webex,framesPerSecond series (original),0,300,3.83,2,2,0.52
+webex,counter / mean spacing (superseded),0,299,4.06,47,38,11.57
+webex,counter / real spacing (current),0,299,4.13,30,21,7.27
+webex,counter / real spacing (current),1,299,4.13,27,21,6.54
+webex,counter / real spacing (current),2,299,4.13,24,20,5.81

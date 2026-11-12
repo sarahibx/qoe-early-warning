@@ -1,0 +1,39 @@
+meet 299 calls; 299 with a lag; {-3.0: 38, -2.0: 98, -1.0: 73, 0.0: 21, 1.0: 34, 2.0: 19, 3.0: 16}
+teams 291 calls; 288 with a lag; {-2.0: 8, -1.0: 146, 0.0: 24, 1.0: 18, 2.0: 17, 3.0: 75}
+webex 299 calls; 280 with a lag; {-3.0: 67, -2.0: 4, -1.0: 117, 0.0: 22, 1.0: 29, 2.0: 23, 3.0: 18}
+meet 299 calls; 299 with a lag; {-10.0: 3, -9.0: 3, -8.0: 6, -7.0: 7, -6.0: 5, -5.0: 2, -4.0: 6, -3.0: 25, -2.0: 75, -1.0: 60, 0.0: 9, 1.0: 20, 2.0: 6, 3.0: 2, 4.0: 7, 5.0: 14, 6.0: 5, 7.0: 4, 8.0: 14, 9.0: 12, 10.0: 14}
+teams 291 calls; 288 with a lag; {-10.0: 3, -8.0: 1, -6.0: 1, -2.0: 8, -1.0: 136, 0.0: 22, 1.0: 17, 2.0: 9, 3.0: 5, 4.0: 6, 5.0: 37, 6.0: 18, 7.0: 12, 8.0: 7, 9.0: 2, 10.0: 4}
+webex 299 calls; 280 with a lag; {-10.0: 1, -9.0: 1, -8.0: 3, -7.0: 14, -6.0: 5, -5.0: 7, -4.0: 32, -3.0: 26, -2.0: 2, -1.0: 86, 0.0: 13, 1.0: 22, 2.0: 8, 3.0: 3, 4.0: 12, 5.0: 8, 6.0: 13, 7.0: 7, 8.0: 5, 9.0: 6, 10.0: 6}
+{
+  "meet": {
+    "valid_seconds": 7473,
+    "valid_hours": 2.08,
+    "distinct_scores": 3342,
+    "seconds_at_0": 4132,
+    "seconds_at_1": 1,
+    "max_score": 1.0,
+    "top40_followed_by_onset_1_10s": 0,
+    "top40_in_calls_without_onset": 38,
+    "top40_distinct_calls": 26
+  },
+  "teams": {
+    "valid_seconds": 11653,
+    "valid_hours": 3.24,
+    "distinct_scores": 5530,
+    "seconds_at_0": 6114,
+    "seconds_at_1": 11,
+    "max_score": 1.0,
+    "top40_followed_by_onset_1_10s": 3,
+    "top40_in_calls_without_onset": 27,
+    "top40_distinct_calls": 26
+  }
+}
+meet: controls from 72 calls (70 with no onset); 85 requested controls unavailable; 63 calls have an onset
+meet: 34 event windows, 85 control windows
+wrote precursors_meet.pdf/.png and _means.csv
+teams: controls from 177 calls (152 with no onset); 2 requested controls unavailable; 87 calls have an onset
+teams: 82 event windows, 408 control windows
+wrote precursors_teams.pdf/.png and _means.csv
+webex: controls from 116 calls (113 with no onset); 5 requested controls unavailable; 38 calls have an onset
+webex: 33 event windows, 160 control windows
+wrote precursors_webex.pdf/.png and _means.csv

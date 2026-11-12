@@ -1,0 +1,4 @@
+app,calls,onsets_old_labels,onsets_counter,onsets_counter_real_dt,counter_onsets_matching_an_old_onset,new_onsets,new_in_calls_with_missing_fps_samples,survive_real_dt,new_survive_real_dt,onset_second_zero_frames,new_zero_frames,median_pkt_ratio_all,median_pkt_ratio_new,share_pkt_ratio_below_0_6
+meet,299,60,79,54,52,27,11,52,3,0,0,0.85,0.975609756097561,0.189873417721519
+teams,291,69,138,129,49,89,70,127,79,25,24,0.9249122807017545,0.9722222222222222,0.17391304347826086
+webex,280,2,47,30,0,47,47,30,30,15,15,1.0,1.0,0.0

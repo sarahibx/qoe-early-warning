@@ -1,0 +1,314 @@
+{
+  "created": "2026-10-21T19:32:58",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "20_lead_impairment.py",
+    "--manifest",
+    "../manifest.csv",
+    "--app",
+    "meet",
+    "--cache",
+    "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "--variant",
+    "down",
+    "--label-shift",
+    "1",
+    "--draw",
+    "0",
+    "--out",
+    "scratch/dryrun"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "app": "meet",
+    "dataset": "in_lab",
+    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "variant": "down",
+    "label_shift": 1,
+    "boot": 1000,
+    "out": "scratch/dryrun",
+    "repeat": 0,
+    "models": null,
+    "horizons": null,
+    "label": "received",
+    "window": "corrected",
+    "wmax": 10,
+    "setting": "ipudp",
+    "protocol": {
+      "label": "received",
+      "label_mode": "received_dt",
+      "window": "corrected",
+      "wmax": 10,
+      "processing_s": 0.083,
+      "setting": "ipudp"
+    }
+  },
+  "reproduces": "05_cv_eval.py repeat 0 (fold/random seed 2000)",
+  "reproduction_check": {
+    "random_h1": {
+      "f1_here": 0.07766990291262135,
+      "f1_05": 0.0776699029126213,
+      "fa_here": 351,
+      "fa_05": 351
+    },
+    "traffic_change_h1": {
+      "f1_here": 0.1589958158995816,
+      "f1_05": 0.1589958158995816,
+      "fa_here": 175,
+      "fa_05": 175
+    },
+    "rm_traffic_change_h1": {
+      "f1_here": 0.09022556390977443,
+      "f1_05": 0.0902255639097744,
+      "fa_here": 209,
+      "fa_05": 209
+    },
+    "vr_traffic_change_h1": {
+      "f1_here": 0.06986485418477831,
+      "f1_05": 0.0698648541847783,
+      "fa_here": 199,
+      "fa_05": 199
+    },
+    "logreg_h1": {
+      "f1_here": 0.3333333333333333,
+      "f1_05": 0.3333333333333333,
+      "fa_here": 95,
+      "fa_05": 95
+    },
+    "rm_logreg_h1": {
+      "f1_here": 0.06857142857142857,
+      "f1_05": 0.0685714285714285,
+      "fa_here": 124,
+      "fa_05": 124
+    },
+    "vr_logreg_h1": {
+      "f1_here": 0.06602312000953402,
+      "f1_05": 0.066023120009534,
+      "fa_here": 117,
+      "fa_05": 117
+    },
+    "random_forest_h1": {
+      "f1_here": 0.46774193548387094,
+      "f1_05": 0.4677419354838709,
+      "fa_here": 50,
+      "fa_05": 50
+    },
+    "rm_random_forest_h1": {
+      "f1_here": 0.061068702290076333,
+      "f1_05": 0.0610687022900763,
+      "fa_here": 82,
+      "fa_05": 82
+    },
+    "vr_random_forest_h1": {
+      "f1_here": 0.060360290103719884,
+      "f1_05": 0.0603602901037198,
+      "fa_here": 79,
+      "fa_05": 79
+    },
+    "hgb_h1": {
+      "f1_here": 0.3870967741935484,
+      "f1_05": 0.3870967741935484,
+      "fa_here": 55,
+      "fa_05": 55
+    },
+    "rm_hgb_h1": {
+      "f1_here": 0.08823529411764706,
+      "f1_05": 0.088235294117647,
+      "fa_here": 85,
+      "fa_05": 85
+    },
+    "vr_hgb_h1": {
+      "f1_here": 0.0610097645901143,
+      "f1_05": 0.0610097645901143,
+      "fa_here": 83,
+      "fa_05": 83
+    },
+    "random_h3": {
+      "f1_here": 0.06319702602230483,
+      "f1_05": 0.0631970260223048,
+      "fa_here": 476,
+      "fa_05": 476
+    },
+    "traffic_change_h3": {
+      "f1_here": 0.14107883817427386,
+      "f1_05": 0.1410788381742738,
+      "fa_here": 179,
+      "fa_05": 179
+    },
+    "rm_traffic_change_h3": {
+      "f1_here": 0.0749063670411985,
+      "f1_05": 0.0749063670411985,
+      "fa_here": 212,
+      "fa_05": 212
+    },
+    "vr_traffic_change_h3": {
+      "f1_here": 0.055453443353799224,
+      "f1_05": 0.0554534433537992,
+      "fa_here": 203,
+      "fa_05": 203
+    },
+    "logreg_h3": {
+      "f1_here": 0.24390243902439024,
+      "f1_05": 0.2439024390243902,
+      "fa_here": 99,
+      "fa_05": 99
+    },
+    "rm_logreg_h3": {
+      "f1_here": 0.047619047619047616,
+      "f1_05": 0.0476190476190476,
+      "fa_here": 119,
+      "fa_05": 119
+    },
+    "vr_logreg_h3": {
+      "f1_here": 0.049532654640709654,
+      "f1_05": 0.0495326546407096,
+      "fa_here": 118,
+      "fa_05": 118
+    },
+    "random_forest_h3": {
+      "f1_here": 0.3609022556390977,
+      "f1_05": 0.3609022556390977,
+      "fa_here": 64,
+      "fa_05": 64
+    },
+    "rm_random_forest_h3": {
+      "f1_here": 0.04285714285714286,
+      "f1_05": 0.0428571428571428,
+      "fa_here": 92,
+      "fa_05": 92
+    },
+    "vr_random_forest_h3": {
+      "f1_here": 0.05161640858462374,
+      "f1_05": 0.0516164085846237,
+      "fa_here": 98,
+      "fa_05": 98
+    },
+    "hgb_h3": {
+      "f1_here": 0.2702702702702703,
+      "f1_05": 0.2702702702702703,
+      "fa_here": 51,
+      "fa_05": 51
+    },
+    "rm_hgb_h3": {
+      "f1_here": 0.032520325203252036,
+      "f1_05": 0.032520325203252,
+      "fa_here": 76,
+      "fa_05": 76
+    },
+    "vr_hgb_h3": {
+      "f1_here": 0.04653386454183267,
+      "f1_05": 0.0465338645418326,
+      "fa_here": 77,
+      "fa_05": 77
+    },
+    "random_h5": {
+      "f1_here": 0.05071315372424723,
+      "f1_05": 0.0507131537242472,
+      "fa_here": 570,
+      "fa_05": 570
+    },
+    "traffic_change_h5": {
+      "f1_here": 0.13584905660377358,
+      "f1_05": 0.1358490566037735,
+      "fa_here": 202,
+      "fa_05": 202
+    },
+    "rm_traffic_change_h5": {
+      "f1_here": 0.041666666666666664,
+      "f1_05": 0.0416666666666666,
+      "fa_here": 237,
+      "fa_05": 237
+    },
+    "vr_traffic_change_h5": {
+      "f1_here": 0.04299492012073916,
+      "f1_05": 0.0429949201207391,
+      "fa_here": 220,
+      "fa_05": 220
+    },
+    "logreg_h5": {
+      "f1_here": 0.14606741573033707,
+      "f1_05": 0.146067415730337,
+      "fa_here": 120,
+      "fa_05": 120
+    },
+    "rm_logreg_h5": {
+      "f1_here": 0.031914893617021274,
+      "f1_05": 0.0319148936170212,
+      "fa_here": 140,
+      "fa_05": 140
+    },
+    "vr_logreg_h5": {
+      "f1_here": 0.0363166179446818,
+      "f1_05": 0.0363166179446818,
+      "fa_here": 129,
+      "fa_05": 129
+    },
+    "random_forest_h5": {
+      "f1_here": 0.1566265060240964,
+      "f1_05": 0.1566265060240964,
+      "fa_here": 108,
+      "fa_05": 108
+    },
+    "rm_random_forest_h5": {
+      "f1_here": 0.023668639053254437,
+      "f1_05": 0.0236686390532544,
+      "fa_here": 122,
+      "fa_05": 122
+    },
+    "vr_random_forest_h5": {
+      "f1_here": 0.03592351767205305,
+      "f1_05": 0.035923517672053,
+      "fa_here": 107,
+      "fa_05": 107
+    },
+    "hgb_h5": {
+      "f1_here": 0.12195121951219512,
+      "f1_05": 0.1219512195121951,
+      "fa_here": 109,
+      "fa_05": 109
+    },
+    "rm_hgb_h5": {
+      "f1_here": 0.011834319526627219,
+      "f1_05": 0.0118343195266272,
+      "fa_here": 123,
+      "fa_05": 123
+    },
+    "vr_hgb_h5": {
+      "f1_here": 0.034140969162995596,
+      "f1_05": 0.0341409691629955,
+      "fa_here": 115,
+      "fa_05": 115
+    }
+  },
+  "delivered_thresholds_s": [
+    0,
+    3,
+    5
+  ],
+  "processing_s": 0.083,
+  "min_onsets_for_ci": 10,
+  "fps_shape_rule": "gradual if min fps in [t-5,t-1] <= 0.85 x baseline",
+  "traffic_shape_rule": "gradual if median pkts [t-3,t-1] / median [t-13,t-4] < 0.9",
+  "profile_fields": "f1/f2 throughput mean/spread, f3/f4 latency mean/spread, f5 loss (inferred)"
+}

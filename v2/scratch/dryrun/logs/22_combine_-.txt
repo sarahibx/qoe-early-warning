@@ -1,0 +1,113 @@
+meet          method  h  f1_mean  f1_min  f1_max  f1_minus_rf_mean  f1_minus_rf_ci_lo  f1_minus_rf_ci_hi
+ estimator_rule  1    0.340   0.340   0.340            -0.127             -0.273              0.012
+ estimator_rule  3    0.217   0.217   0.217            -0.144             -0.278             -0.015
+ estimator_rule  5    0.154   0.154   0.154            -0.003             -0.099              0.088
+estimator_score  1    0.314   0.314   0.314            -0.154             -0.304             -0.015
+estimator_score  3    0.172   0.172   0.172            -0.189             -0.301             -0.076
+estimator_score  5    0.126   0.126   0.126            -0.031             -0.112              0.046
+  random_forest  1    0.468   0.468   0.468               NaN                NaN                NaN
+  random_forest  3    0.361   0.361   0.361               NaN                NaN                NaN
+  random_forest  5    0.157   0.157   0.157               NaN                NaN                NaN
+teams          method  h  f1_mean  f1_min  f1_max  f1_minus_rf_mean  f1_minus_rf_ci_lo  f1_minus_rf_ci_hi
+ estimator_rule  1    0.365   0.365   0.365             0.011             -0.075              0.100
+ estimator_rule  3    0.305   0.305   0.305             0.008             -0.083              0.095
+ estimator_rule  5    0.233   0.233   0.233            -0.009             -0.093              0.078
+estimator_score  1    0.361   0.361   0.361             0.007             -0.084              0.094
+estimator_score  3    0.287   0.287   0.287            -0.010             -0.103              0.081
+estimator_score  5    0.224   0.224   0.224            -0.019             -0.093              0.053
+  random_forest  1    0.354   0.354   0.354               NaN                NaN                NaN
+  random_forest  3    0.297   0.297   0.297               NaN                NaN                NaN
+  random_forest  5    0.243   0.243   0.243               NaN                NaN                NaN
+webex          method  h  f1_mean  f1_min  f1_max  f1_minus_rf_mean  f1_minus_rf_ci_lo  f1_minus_rf_ci_hi
+ estimator_rule  1    0.048   0.048   0.048            -0.219             -0.368             -0.077
+ estimator_rule  3    0.048   0.048   0.048            -0.134             -0.246             -0.024
+ estimator_rule  5    0.048   0.048   0.048            -0.018             -0.089              0.082
+estimator_score  1    0.037   0.037   0.037            -0.230             -0.362             -0.105
+estimator_score  3    0.032   0.032   0.032            -0.149             -0.261             -0.051
+estimator_score  5    0.032   0.032   0.032            -0.034             -0.078              0.012
+  random_forest  1    0.267   0.267   0.267               NaN                NaN                NaN
+  random_forest  3    0.182   0.182   0.182               NaN                NaN                NaN
+  random_forest  5    0.066   0.066   0.066               NaN                NaN                NaN
+target condition         model  f1_mean  f1_min  f1_max  f1_vs_inapp_mean  f1_vs_inapp_ci_lo  f1_vs_inapp_ci_hi
+  meet    in-app random_forest    0.446   0.446   0.446               NaN                NaN                NaN
+  meet    in-app           hgb    0.362   0.362   0.362               NaN                NaN                NaN
+  meet  transfer random_forest    0.157   0.157   0.157            -0.289             -0.397             -0.180
+  meet  transfer           hgb    0.100   0.100   0.100            -0.262             -0.363             -0.164
+  meet    pooled random_forest    0.453   0.453   0.453             0.006             -0.089              0.100
+  meet    pooled           hgb    0.420   0.420   0.420             0.058             -0.033              0.149
+ teams    in-app random_forest    0.407   0.407   0.407               NaN                NaN                NaN
+ teams    in-app           hgb    0.344   0.344   0.344               NaN                NaN                NaN
+ teams  transfer random_forest    0.132   0.132   0.132            -0.275             -0.364             -0.180
+ teams  transfer           hgb    0.257   0.257   0.257            -0.087             -0.169             -0.006
+ teams    pooled random_forest    0.367   0.367   0.367            -0.039             -0.083              0.008
+ teams    pooled           hgb    0.339   0.339   0.339            -0.005             -0.048              0.039
+        model                variant  f1_mean  f1_loss_mean  f1_loss_ci_lo  f1_loss_ci_hi  f1_loss_min  f1_loss_max
+random_forest                   full    0.468           NaN            NaN            NaN          NaN          NaN
+random_forest perm:rate (pkts/bytes)    0.094         0.374          0.234          0.500        0.374        0.374
+random_forest       perm:packet size    0.448         0.019         -0.043          0.082        0.019        0.019
+random_forest     perm:inter-arrival    0.257         0.211          0.065          0.358        0.211        0.211
+random_forest            perm:bursts    0.353         0.115          0.016          0.212        0.115        0.115
+random_forest drop:rate (pkts/bytes)    0.298         0.170          0.066          0.276        0.170        0.170
+random_forest       drop:packet size    0.409         0.058         -0.013          0.128        0.058        0.058
+random_forest     drop:inter-arrival    0.403         0.065          0.020          0.121        0.065        0.065
+random_forest            drop:bursts    0.397         0.071          0.027          0.129        0.071        0.071
+          hgb                   full    0.387           NaN            NaN            NaN          NaN          NaN
+          hgb perm:rate (pkts/bytes)    0.174         0.213          0.100          0.318        0.213        0.213
+          hgb       perm:packet size    0.364         0.023         -0.051          0.098        0.023        0.023
+          hgb     perm:inter-arrival    0.178         0.209          0.100          0.331        0.209        0.209
+          hgb            perm:bursts    0.291         0.096          0.001          0.191        0.096        0.096
+          hgb drop:rate (pkts/bytes)    0.306         0.082          0.006          0.172        0.082        0.082
+          hgb       drop:packet size    0.377         0.010         -0.057          0.078        0.010        0.010
+          hgb     drop:inter-arrival    0.319         0.068         -0.000          0.145        0.068        0.068
+          hgb            drop:bursts    0.356         0.031         -0.034          0.094        0.031        0.031
+meet                   family             level  onsets  ge3_mean  ge3_min  ge3_max
+                     all               all      45      0.42     0.42     0.42
+           throughput f1      low (<= 539)       7      0.29     0.29     0.29
+           throughput f1               mid      19      0.47     0.47     0.47
+           throughput f1 high (> 2.73e+03)      19      0.42     0.42     0.42
+ throughput spread f2/f1    low (<= 0.207)      15      0.60     0.60     0.60
+ throughput spread f2/f1               mid      16      0.44     0.44     0.44
+ throughput spread f2/f1    high (> 0.359)      14      0.21     0.21     0.21
+              latency f3       low (<= 32)       1      0.00     0.00     0.00
+              latency f3               mid       8      0.12     0.12     0.12
+              latency f3      high (> 101)      36      0.50     0.50     0.50
+                 loss f5                 0      42      0.45     0.45     0.45
+                 loss f5               > 0       3      0.00     0.00     0.00
+               fps shape              step       2      0.50     0.50     0.50
+               fps shape           gradual      43      0.42     0.42     0.42
+traffic shape (circular)              step      18      0.22     0.22     0.22
+traffic shape (circular)           gradual      27      0.56     0.56     0.56
+teams                   family             level  onsets  ge3_mean  ge3_min  ge3_max
+                     all               all     132      0.39     0.39     0.39
+           throughput f1      low (<= 545)      89      0.47     0.47     0.47
+           throughput f1               mid      23      0.22     0.22     0.22
+           throughput f1 high (> 2.72e+03)      20      0.25     0.25     0.25
+ throughput spread f2/f1    low (<= 0.207)      33      0.42     0.42     0.42
+ throughput spread f2/f1               mid      28      0.32     0.32     0.32
+ throughput spread f2/f1    high (> 0.362)      71      0.41     0.41     0.41
+              latency f3       low (<= 32)      35      0.60     0.60     0.60
+              latency f3               mid      29      0.34     0.34     0.34
+              latency f3      high (> 100)      68      0.31     0.31     0.31
+                 loss f5                 0     115      0.42     0.42     0.42
+                 loss f5               > 0      17      0.24     0.24     0.24
+               fps shape              step      42      0.40     0.40     0.40
+               fps shape           gradual      90      0.39     0.39     0.39
+traffic shape (circular)              step      83      0.41     0.41     0.41
+traffic shape (circular)           gradual      49      0.37     0.37     0.37
+webex                   family             level  onsets  ge3_mean  ge3_min  ge3_max
+                     all               all      21      0.29     0.29     0.29
+           throughput f1      low (<= 559)      16      0.38     0.38     0.38
+           throughput f1               mid       4      0.00     0.00     0.00
+           throughput f1 high (> 2.78e+03)       1      0.00     0.00     0.00
+ throughput spread f2/f1    low (<= 0.207)       8      0.25     0.25     0.25
+ throughput spread f2/f1               mid       2      0.50     0.50     0.50
+ throughput spread f2/f1    high (> 0.354)      11      0.27     0.27     0.27
+              latency f3       low (<= 32)       3      0.67     0.67     0.67
+              latency f3               mid      13      0.15     0.15     0.15
+              latency f3      high (> 101)       5      0.40     0.40     0.40
+                 loss f5                 0      13      0.31     0.31     0.31
+                 loss f5               > 0       8      0.25     0.25     0.25
+               fps shape              step       9      0.11     0.11     0.11
+               fps shape           gradual      12      0.42     0.42     0.42
+traffic shape (circular)              step      15      0.13     0.13     0.13
+traffic shape (circular)           gradual       6      0.67     0.67     0.67

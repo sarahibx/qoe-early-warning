@@ -1,0 +1,138 @@
+{
+  "created": "2026-10-21T18:25:45",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "05_cv_eval.py",
+    "--manifest",
+    "../manifest.csv",
+    "--app",
+    "meet",
+    "--dataset",
+    "in_lab",
+    "--variant",
+    "down",
+    "--label-shift",
+    "1",
+    "--label",
+    "received",
+    "--window",
+    "v1",
+    "--repeats",
+    "1",
+    "--boot",
+    "1000",
+    "--models",
+    "random_forest",
+    "--horizons",
+    "1",
+    "3",
+    "5",
+    "--out",
+    "scratch/grid_rebuilt/received_v1",
+    "--cache",
+    "C:/Users/SarahIbrahim/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "app": "meet",
+    "dataset": "in_lab",
+    "group_by": "profile",
+    "variant": "down",
+    "label_shift": 1,
+    "mask": "recover",
+    "drop_tail_onsets": false,
+    "repeats": 1,
+    "boot": 1000,
+    "out": "scratch/grid_rebuilt/received_v1",
+    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "models": [
+      "random_forest"
+    ],
+    "horizons": [
+      1,
+      3,
+      5
+    ],
+    "label": "received",
+    "window": "v1",
+    "wmax": 10,
+    "setting": "ipudp"
+  },
+  "n_calls": 299,
+  "n_groups": 299,
+  "n_onsets": 45,
+  "calls_with_onset": 37,
+  "descriptive": false,
+  "descriptive_rule": "< 20 calls with an onset: counts and point estimates only",
+  "seeds": {
+    "folds_and_random_scores": [
+      2000
+    ],
+    "bootstrap": 12345
+  },
+  "horizons": [
+    1,
+    3,
+    5
+  ],
+  "folds": 5,
+  "fa_budgets": [
+    null,
+    5,
+    10,
+    20
+  ],
+  "curve_budgets": [
+    5,
+    10,
+    20
+  ],
+  "threshold_rule": "valF1: max event-F1 on validation fold, ties -> fewer false alarms (Q.pick_threshold)",
+  "alarm_policy": "label-free: Q.alarm_list (threshold, 5 s cooldown, every second after the first 10 s)",
+  "protocol": {
+    "label": "received",
+    "label_mode": "received_dt",
+    "window": "v1",
+    "wmax": 10,
+    "processing_s": 0.083,
+    "setting": "ipudp"
+  },
+  "matching": "one-to-one, earliest unused alarm per onset; window v1: rows [t-10, t-h]; any alarm (also in masked seconds); unmatched alarms in masked seconds = deg_alarms (not false); duplicates counted false (variant b) with *_ignoredup columns for variant a; fa_per_hour_strict = all unmatched / all monitored hours; delivered warning = lead - 1 - 0.083 s",
+  "degraded_mask": "recover",
+  "recover_frac": 0.8,
+  "onsets_inside_previous_episode_tail": 7,
+  "tail_onsets_dropped": false,
+  "bootstrap_groups": {
+    "groups": 299,
+    "calls": 299,
+    "calls_per_group_median": 1.0,
+    "calls_per_group_max": 1,
+    "all_singletons": true
+  },
+  "bootstrap": "group-level: impairment-profile groups resampled (E5), the same groups for every method",
+  "random_control_primary": "vr_<method>: random scores fired at the model's valF1 alarm count on the VALIDATION fold (same calls, same cooldown), averaged over 100 seeds (E8)",
+  "rate_matched_random": "rm_<method> (second control): random scores fired at the method's valF1 alarm count on the TEST fold (label-free)",
+  "label_shift_s": 1,
+  "variant": "down"
+}

@@ -1,0 +1,41 @@
+0/893
+100/893
+200/893
+300/893
+400/893
+500/893
+600/893
+700/893
+800/893
+  app                                  series  calls  mode  share_at_mode  share_at_plus1  median                                                                                            distribution
+ meet bitrate vs downlink bytes (calibration)    299     1          0.538           0.538     1.0     {"-5": 6, "-4": 2, "-3": 6, "-2": 1, "-1": 3, "0": 5, "1": 161, "2": 62, "3": 21, "4": 16, "5": 16}
+ meet         packet rate vs downlink packets    299     1          0.458           0.458     1.0      {"-5": 2, "-4": 4, "-3": 5, "-2": 4, "-1": 9, "0": 5, "1": 137, "2": 69, "3": 38, "4": 18, "5": 8}
+ meet        received fps vs downlink packets    299     1          0.391           0.391     1.0  {"-5": 10, "-4": 8, "-3": 9, "-2": 16, "-1": 11, "0": 9, "1": 117, "2": 71, "3": 22, "4": 13, "5": 13}
+ meet         decoded fps vs downlink packets    299     2          0.294           0.278     1.0 {"-5": 14, "-4": 11, "-3": 6, "-2": 12, "-1": 12, "0": 12, "1": 83, "2": 88, "3": 31, "4": 16, "5": 14}
+teams bitrate vs downlink bytes (calibration)    289     1          0.920           0.920     1.0                                                                             {"0": 9, "1": 266, "2": 14}
+teams         packet rate vs downlink packets    289     1          0.907           0.907     1.0                                                                     {"0": 8, "1": 262, "2": 18, "3": 1}
+teams        received fps vs downlink packets    289     1          0.567           0.567     1.0           {"-5": 42, "-4": 19, "-3": 12, "-2": 10, "-1": 7, "0": 11, "1": 164, "2": 21, "3": 2, "5": 1}
+teams         decoded fps vs downlink packets    289     1          0.543           0.543     1.0    {"-5": 45, "-4": 17, "-3": 9, "-2": 11, "-1": 6, "0": 12, "1": 157, "2": 29, "3": 1, "4": 1, "5": 1}
+webex bitrate vs downlink bytes (calibration)    280     1          0.964           0.964     1.0                                                             {"-1": 1, "0": 3, "1": 270, "2": 5, "5": 1}
+webex         packet rate vs downlink packets    280     1          0.900           0.900     1.0                          {"-4": 1, "-2": 2, "-1": 1, "0": 12, "1": 252, "2": 5, "3": 4, "4": 1, "5": 2}
+webex        received fps vs downlink packets    280     1          0.725           0.725     1.0       {"-5": 7, "-4": 8, "-3": 7, "-2": 4, "-1": 19, "0": 4, "1": 203, "2": 15, "3": 4, "4": 4, "5": 5}
+webex         decoded fps vs downlink packets    280     1          0.379           0.379     1.0  {"-5": 14, "-4": 5, "-3": 8, "-2": 5, "-1": 27, "0": 14, "1": 106, "2": 19, "3": 46, "4": 26, "5": 10}
+                                 0      1      2
+app                           meet  teams  webex
+calls                          299    291    299
+onsets_received                 45    132     21
+onsets_decoded                  48    125     27
+calls_with_onset_received       37     87     14
+calls_with_onset_decoded        38     81     21
+matched_within_1s               35     80     16
+share_decoded_matched        0.729   0.64  0.593
+share_received_matched       0.778  0.606  0.762
+only_decoded                    13     45     11
+only_received                   10     52      5
+corr_per_second_pooled       0.989  0.915  0.871
+corr_per_second_call_median  0.839  0.606  0.352
+calls_with_corr                299    288    280
+missing_status_agree_median    1.0    1.0    1.0
+grid_same_as_decoded           299    291    299
+bitrate_on_label_grid          299    291    299
+failures: 4 ['92_65_27_0_0_49_106-1684200367', '77_1279_36_5_0_38_1-1684283743', '-85_19_7_1_0_47_233-1684276863', '_1453_42_5_0_41_232-1684276773']

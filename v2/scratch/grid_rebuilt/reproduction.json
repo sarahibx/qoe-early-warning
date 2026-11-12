@@ -1,0 +1,550 @@
+{
+ "summary": {
+  "files": 90,
+  "exact": 90,
+  "max_abs_diff": 0.0,
+  "not_exact": []
+ },
+ "files": {
+  "decoded_corrected/cv_in_lab_meet_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_meet_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_meet_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_meet_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_meet_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_teams_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_teams_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_teams_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_teams_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_teams_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_webex_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_webex_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_webex_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_webex_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_corrected/cv_in_lab_webex_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_meet_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_meet_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_meet_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_meet_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_meet_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_teams_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_teams_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_teams_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_teams_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_teams_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_webex_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_webex_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_webex_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_webex_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_exact/cv_in_lab_webex_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_meet_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_meet_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_meet_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_meet_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_meet_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_teams_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_teams_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_teams_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_teams_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_teams_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_webex_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_webex_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_webex_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_webex_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "decoded_v1/cv_in_lab_webex_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_meet_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_meet_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_meet_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_meet_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_meet_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_teams_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_teams_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_teams_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_teams_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_teams_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_webex_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_webex_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_webex_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_webex_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_corrected/cv_in_lab_webex_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_meet_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_meet_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_meet_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_meet_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_meet_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_teams_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_teams_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_teams_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_teams_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_teams_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_webex_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_webex_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_webex_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_webex_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_exact/cv_in_lab_webex_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_meet_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_meet_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_meet_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_meet_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_meet_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_teams_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_teams_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_teams_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_teams_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_teams_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_webex_shift1_delivered.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_webex_shift1_fa_matched.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_webex_shift1_headline.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_webex_shift1_pairwise.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  },
+  "received_v1/cv_in_lab_webex_shift1_vr_seeds.csv": {
+   "exact": true,
+   "max_abs_diff": 0.0,
+   "text_equal": true,
+   "nan_pattern_equal": true
+  }
+ }
+}

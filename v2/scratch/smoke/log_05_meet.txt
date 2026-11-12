@@ -1,0 +1,68 @@
+!! 1 calls failed to load (skipped)
+in_lab_meet_shift1: 299 calls, 299 groups, 45 onsets, 1 repeats x 5-fold
+bootstrap groups (impairment profiles): {'groups': 299, 'calls': 299, 'calls_per_group_median': 1.0, 'calls_per_group_max': 1, 'all_singletons': True}
+  repeat 0: calls/fold [60, 60, 60, 60, 59], onsets/fold [9, 9, 9, 9, 9]
+  repeat 0: fold 1/5 done
+  repeat 0: fold 2/5 done
+  repeat 0: fold 3/5 done
+  repeat 0: fold 4/5 done
+  repeat 0: fold 5/5 done
+
+== valF1 rule (threshold = max event-F1 on validation fold) ==
+           method  h  events  warned  false_alarms  precision  recall  recall_lo  recall_hi   f1  f1_lo  f1_hi  fa_per_hour  median_lead_s
+         majority  1      45       0             0        NaN    0.00       0.00       0.00 0.00   0.00   0.00         0.00            NaN
+           random  1      45       5           583       0.01    0.11       0.03       0.20 0.02   0.00   0.03       282.90            2.0
+    random_forest  1      45       4           251       0.02    0.09       0.02       0.18 0.03   0.01   0.05       121.80            2.0
+ rm_random_forest  1      45       2           267       0.01    0.04       0.00       0.10 0.01   0.00   0.03       129.56            2.0
+rm_traffic_change  1      45       1           263       0.00    0.02       0.00       0.07 0.01   0.00   0.02       127.62            2.0
+   traffic_change  1      45       3           225       0.01    0.07       0.00       0.15 0.02   0.00   0.05       109.18            2.0
+ vr_random_forest  1      45       1           274       0.01    0.04       0.03       0.05 0.01   0.01   0.02       133.03            NaN
+vr_traffic_change  1      45       1           261       0.01    0.04       0.03       0.04 0.01   0.01   0.02       126.73            NaN
+         majority  3      45       0             0        NaN    0.00       0.00       0.00 0.00   0.00   0.00         0.00            NaN
+           random  3      45       1           412       0.00    0.02       0.00       0.08 0.00   0.00   0.01       199.92            4.0
+    random_forest  3      45       4           443       0.01    0.09       0.02       0.19 0.02   0.00   0.03       214.96            4.0
+ rm_random_forest  3      45       1           445       0.00    0.02       0.00       0.08 0.00   0.00   0.01       215.93            4.0
+rm_traffic_change  3      45       2           427       0.00    0.04       0.00       0.12 0.01   0.00   0.02       207.20            4.0
+   traffic_change  3      45       2           401       0.00    0.04       0.00       0.10 0.01   0.00   0.02       194.58            4.0
+ vr_random_forest  3      45       2           469       0.01    0.06       0.05       0.07 0.01   0.01   0.02       227.89            NaN
+vr_traffic_change  3      45       2           396       0.01    0.05       0.04       0.08 0.01   0.01   0.02       192.18            NaN
+         majority  5      45       0             0        NaN    0.00       0.00       0.00 0.00   0.00   0.00         0.00            NaN
+           random  5      45       3           498       0.01    0.07       0.00       0.15 0.01   0.00   0.02       241.65            6.0
+    random_forest  5      45       3           309       0.01    0.07       0.00       0.15 0.02   0.00   0.04       149.94            6.0
+ rm_random_forest  5      45       1           306       0.00    0.02       0.00       0.07 0.01   0.00   0.02       148.48            6.0
+rm_traffic_change  5      45       1           183       0.01    0.02       0.00       0.08 0.01   0.00   0.03        88.80            6.0
+   traffic_change  5      45       2           152       0.01    0.04       0.00       0.12 0.02   0.00   0.05        73.76            6.0
+ vr_random_forest  5      45       1           302       0.01    0.04       0.02       0.05 0.01   0.00   0.01       146.67            NaN
+vr_traffic_change  5      45       0           162       0.00    0.02       0.01       0.02 0.01   0.00   0.01        78.96            NaN
+
+== recall at FA/h budgets: threshold on validation (recall, fa_per_hour_test) and oracle (pooled OOF curve) ==
+ h         method  fa_budget  recall  recall_lo  recall_hi  fa_per_hour_test  fa_per_hour_test_lo  fa_per_hour_test_hi  fa_per_hour_strict_test  diff_vs_random  diff_lo  diff_hi  oracle_recall  oracle_recall_lo  oracle_recall_hi  oracle_diff_vs_random  oracle_diff_lo  oracle_diff_hi
+ 1         random          5     0.0        0.0        0.0              5.34                 2.41                 8.69                     5.19             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 1         random         10     0.0        0.0        0.0              5.34                 2.41                 8.69                     5.19             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 1         random         20     0.0        0.0        0.0              5.34                 2.41                 8.69                     5.19             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 1 traffic_change          5     0.0        0.0        0.0              4.37                 1.92                 7.28                     3.90             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 1 traffic_change         10     0.0        0.0        0.0              4.37                 1.92                 7.28                     3.90             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 1 traffic_change         20     0.0        0.0        0.0              4.37                 1.92                 7.28                     3.90             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 1  random_forest          5     0.0        0.0        0.0              4.85                 1.94                 8.27                     7.36             0.0      0.0      0.0           0.00               0.0              0.06                   0.00             0.0            0.06
+ 1  random_forest         10     0.0        0.0        0.0              4.85                 1.94                 8.27                     7.36             0.0      0.0      0.0           0.02               0.0              0.10                   0.02             0.0            0.10
+ 1  random_forest         20     0.0        0.0        0.0              4.85                 1.94                 8.27                     7.36             0.0      0.0      0.0           0.07               0.0              0.15                   0.07             0.0            0.15
+ 3         random          5     0.0        0.0        0.0              5.34                 2.41                 8.69                     5.19             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 3         random         10     0.0        0.0        0.0              5.34                 2.41                 8.69                     5.19             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 3         random         20     0.0        0.0        0.0              5.34                 2.41                 8.69                     5.19             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 3 traffic_change          5     0.0        0.0        0.0              4.37                 1.92                 7.28                     3.90             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 3 traffic_change         10     0.0        0.0        0.0              4.37                 1.92                 7.28                     3.90             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 3 traffic_change         20     0.0        0.0        0.0              4.37                 1.92                 7.28                     3.90             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 3  random_forest          5     0.0        0.0        0.0              3.40                 0.97                 6.31                     4.33             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 3  random_forest         10     0.0        0.0        0.0              3.40                 0.97                 6.31                     4.33             0.0      0.0      0.0           0.02               0.0              0.06                   0.02             0.0            0.06
+ 3  random_forest         20     0.0        0.0        0.0              3.40                 0.97                 6.31                     4.33             0.0      0.0      0.0           0.02               0.0              0.08                   0.02             0.0            0.08
+ 5         random          5     0.0        0.0        0.0              5.34                 2.41                 8.69                     5.19             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 5         random         10     0.0        0.0        0.0              5.34                 2.41                 8.69                     5.19             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 5         random         20     0.0        0.0        0.0              5.34                 2.41                 8.69                     5.19             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 5 traffic_change          5     0.0        0.0        0.0              4.37                 1.92                 7.28                     3.90             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 5 traffic_change         10     0.0        0.0        0.0              4.37                 1.92                 7.28                     3.90             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 5 traffic_change         20     0.0        0.0        0.0              4.37                 1.92                 7.28                     3.90             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 5  random_forest          5     0.0        0.0        0.0              5.34                 2.44                 8.77                     6.49             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 5  random_forest         10     0.0        0.0        0.0              5.34                 2.44                 8.77                     6.49             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+ 5  random_forest         20     0.0        0.0        0.0              5.34                 2.44                 8.77                     6.49             0.0      0.0      0.0           0.00               0.0              0.00                   0.00             0.0            0.00
+
+NOTE: CIs are a group-level bootstrap over impairment-profile groups of the pooled test calls.

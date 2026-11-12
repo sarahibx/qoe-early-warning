@@ -1,0 +1,37 @@
+meet e-10037_2835_58_5_0_41_79-1684289798: 28 rows
+meet -10055_1984_18_0_2_43_114-1684292624: 28 rows
+meet 1005_150_744_435_0_42_259-1684304052: 28 rows
+meet hrome-100_68_17_6_0_50_93-1684291067: 28 rows
+meet hrome-101_24_66_1_0_41_49-1684287575: 28 rows
+teams e-10037_2835_58_5_0_41_79-1684262453: 43 rows
+teams -10055_1984_18_0_2_43_114-1684265667: 46 rows
+teams 1005_150_744_435_0_42_259-1684279274: 44 rows
+teams hrome-100_68_17_6_0_50_93-1684263736: 53 rows
+teams hrome-101_24_66_1_0_41_49-1684258502: 43 rows
+webex e-10037_2835_58_5_0_41_79-1684196839: 37 rows
+webex -10055_1984_18_0_2_43_114-1684201222: 41 rows
+webex 1005_150_744_435_0_42_259-1684220258: 40 rows
+webex hrome-100_68_17_6_0_50_93-1684198642: 48 rows
+webex hrome-101_24_66_1_0_41_49-1684193301: 36 rows
+{"platform": "Windows-11-10.0.26300-SP0", "python": "3.13.5", "logical_cpus": 16, "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel", "cpu": "12th Gen Intel(R) Core(TM) i7-12650H", "ram_gb": 31.7}
+                                0      1      2      3
+app                          meet  teams  webex    all
+calls                           5      5      5     15
+rows                          140    229    202    571
+rows_identical_to_pipeline    140    226    202    568
+max_abs_diff_vs_pipeline      0.0    0.0    0.0    0.0
+feature_ms_median           15.32  15.93  15.35  15.56
+feature_ms_p99              20.77  20.89  22.21  21.99
+feature_ms_max              26.08  24.72  24.32  26.08
+infer_ms_median             31.29  31.14  31.29   31.2
+infer_ms_p99                 46.0  48.33  55.23  49.69
+infer_ms_max                48.23  51.22  64.88  64.88
+total_ms_median             46.78  47.08  47.07  47.03
+total_ms_p99                67.99  66.83  75.35  69.33
+total_ms_max                70.01  69.32  83.04  83.04
+infer_1thread_ms_median      9.37    9.3   9.32   9.32
+infer_1thread_ms_p99        13.18  12.54  13.56   13.3
+infer_1thread_ms_max        20.94  15.71  14.97  20.94
+total_1thread_ms_median     24.87  25.25  24.95  25.11
+total_1thread_ms_p99        33.53  32.61  32.47  33.07
+total_1thread_ms_max        37.89  34.76  33.32  37.89

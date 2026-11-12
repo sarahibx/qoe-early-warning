@@ -1,0 +1,314 @@
+{
+  "created": "2026-10-21T19:45:41",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "20_lead_impairment.py",
+    "--manifest",
+    "../manifest.csv",
+    "--app",
+    "webex",
+    "--cache",
+    "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "--variant",
+    "down",
+    "--label-shift",
+    "1",
+    "--draw",
+    "0",
+    "--out",
+    "scratch/dryrun"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "app": "webex",
+    "dataset": "in_lab",
+    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "variant": "down",
+    "label_shift": 1,
+    "boot": 1000,
+    "out": "scratch/dryrun",
+    "repeat": 0,
+    "models": null,
+    "horizons": null,
+    "label": "received",
+    "window": "corrected",
+    "wmax": 10,
+    "setting": "ipudp",
+    "protocol": {
+      "label": "received",
+      "label_mode": "received_dt",
+      "window": "corrected",
+      "wmax": 10,
+      "processing_s": 0.083,
+      "setting": "ipudp"
+    }
+  },
+  "reproduces": "05_cv_eval.py repeat 0 (fold/random seed 2000)",
+  "reproduction_check": {
+    "random_h1": {
+      "f1_here": 0.027303754266211604,
+      "f1_05": 0.0273037542662116,
+      "fa_here": 557,
+      "fa_05": 557
+    },
+    "traffic_change_h1": {
+      "f1_here": 0.07782101167315175,
+      "f1_05": 0.0778210116731517,
+      "fa_here": 226,
+      "fa_05": 226
+    },
+    "rm_traffic_change_h1": {
+      "f1_here": 0.046511627906976744,
+      "f1_05": 0.0465116279069767,
+      "fa_here": 231,
+      "fa_05": 231
+    },
+    "vr_traffic_change_h1": {
+      "f1_here": 0.02864613823517933,
+      "f1_05": 0.0286461382351793,
+      "fa_here": 231,
+      "fa_05": 231
+    },
+    "logreg_h1": {
+      "f1_here": 0.14754098360655737,
+      "f1_05": 0.1475409836065573,
+      "fa_here": 92,
+      "fa_05": 92
+    },
+    "rm_logreg_h1": {
+      "f1_here": 0.015151515151515152,
+      "f1_05": 0.0151515151515151,
+      "fa_here": 110,
+      "fa_05": 110
+    },
+    "vr_logreg_h1": {
+      "f1_here": 0.02921810699588477,
+      "f1_05": 0.0292181069958847,
+      "fa_here": 122,
+      "fa_05": 122
+    },
+    "random_forest_h1": {
+      "f1_here": 0.26666666666666666,
+      "f1_05": 0.2666666666666666,
+      "fa_here": 31,
+      "fa_05": 31
+    },
+    "rm_random_forest_h1": {
+      "f1_here": 0.0,
+      "f1_05": 0.0,
+      "fa_here": 53,
+      "fa_05": 53
+    },
+    "vr_random_forest_h1": {
+      "f1_here": 0.02554433767181608,
+      "f1_05": 0.025544337671816,
+      "fa_here": 60,
+      "fa_05": 60
+    },
+    "hgb_h1": {
+      "f1_here": 0.1694915254237288,
+      "f1_05": 0.1694915254237288,
+      "fa_here": 33,
+      "fa_05": 33
+    },
+    "rm_hgb_h1": {
+      "f1_here": 0.0,
+      "f1_05": 0.0,
+      "fa_here": 42,
+      "fa_05": 42
+    },
+    "vr_hgb_h1": {
+      "f1_here": 0.02718868950516585,
+      "f1_05": 0.0271886895051658,
+      "fa_here": 51,
+      "fa_05": 51
+    },
+    "random_h3": {
+      "f1_here": 0.022566995768688293,
+      "f1_05": 0.0225669957686882,
+      "fa_here": 680,
+      "fa_05": 680
+    },
+    "traffic_change_h3": {
+      "f1_here": 0.07168458781362007,
+      "f1_05": 0.07168458781362,
+      "fa_here": 248,
+      "fa_05": 248
+    },
+    "rm_traffic_change_h3": {
+      "f1_here": 0.028169014084507043,
+      "f1_05": 0.028169014084507,
+      "fa_here": 259,
+      "fa_05": 259
+    },
+    "vr_traffic_change_h3": {
+      "f1_here": 0.022342443616946532,
+      "f1_05": 0.0223424436169465,
+      "fa_here": 260,
+      "fa_05": 260
+    },
+    "logreg_h3": {
+      "f1_here": 0.10084033613445378,
+      "f1_05": 0.1008403361344537,
+      "fa_here": 92,
+      "fa_05": 92
+    },
+    "rm_logreg_h3": {
+      "f1_here": 0.016129032258064516,
+      "f1_05": 0.0161290322580645,
+      "fa_here": 102,
+      "fa_05": 102
+    },
+    "vr_logreg_h3": {
+      "f1_here": 0.020585786725194885,
+      "f1_05": 0.0205857867251948,
+      "fa_here": 109,
+      "fa_05": 109
+    },
+    "random_forest_h3": {
+      "f1_here": 0.18181818181818182,
+      "f1_05": 0.1818181818181818,
+      "fa_here": 59,
+      "fa_05": 59
+    },
+    "rm_random_forest_h3": {
+      "f1_here": 0.019230769230769232,
+      "f1_05": 0.0192307692307692,
+      "fa_here": 82,
+      "fa_05": 82
+    },
+    "vr_random_forest_h3": {
+      "f1_here": 0.021753460777851022,
+      "f1_05": 0.021753460777851,
+      "fa_here": 99,
+      "fa_05": 99
+    },
+    "hgb_h3": {
+      "f1_here": 0.14285714285714285,
+      "f1_05": 0.1428571428571428,
+      "fa_here": 83,
+      "fa_05": 83
+    },
+    "rm_hgb_h3": {
+      "f1_here": 0.0,
+      "f1_05": 0.0,
+      "fa_here": 99,
+      "fa_05": 99
+    },
+    "vr_hgb_h3": {
+      "f1_here": 0.020813784867354773,
+      "f1_05": 0.0208137848673547,
+      "fa_here": 95,
+      "fa_05": 95
+    },
+    "random_h5": {
+      "f1_here": 0.016548463356973995,
+      "f1_05": 0.0165484633569739,
+      "fa_here": 818,
+      "fa_05": 818
+    },
+    "traffic_change_h5": {
+      "f1_here": 0.07168458781362007,
+      "f1_05": 0.07168458781362,
+      "fa_here": 248,
+      "fa_05": 248
+    },
+    "rm_traffic_change_h5": {
+      "f1_here": 0.02112676056338028,
+      "f1_05": 0.0211267605633802,
+      "fa_here": 260,
+      "fa_05": 260
+    },
+    "vr_traffic_change_h5": {
+      "f1_here": 0.01685894917312569,
+      "f1_05": 0.0168589491731256,
+      "fa_here": 256,
+      "fa_05": 256
+    },
+    "logreg_h5": {
+      "f1_here": 0.04697986577181208,
+      "f1_05": 0.046979865771812,
+      "fa_here": 270,
+      "fa_05": 270
+    },
+    "rm_logreg_h5": {
+      "f1_here": 0.025974025974025976,
+      "f1_05": 0.0259740259740259,
+      "fa_here": 283,
+      "fa_05": 283
+    },
+    "vr_logreg_h5": {
+      "f1_here": 0.017026303902150878,
+      "f1_05": 0.0170263039021508,
+      "fa_here": 264,
+      "fa_05": 264
+    },
+    "random_forest_h5": {
+      "f1_here": 0.06584362139917696,
+      "f1_05": 0.0658436213991769,
+      "fa_here": 214,
+      "fa_05": 214
+    },
+    "rm_random_forest_h5": {
+      "f1_here": 0.015209125475285171,
+      "f1_05": 0.0152091254752851,
+      "fa_here": 240,
+      "fa_05": 240
+    },
+    "vr_random_forest_h5": {
+      "f1_here": 0.017231569535885557,
+      "f1_05": 0.0172315695358855,
+      "fa_here": 222,
+      "fa_05": 222
+    },
+    "hgb_h5": {
+      "f1_here": 0.04460966542750929,
+      "f1_05": 0.0446096654275092,
+      "fa_here": 242,
+      "fa_05": 242
+    },
+    "rm_hgb_h5": {
+      "f1_here": 0.027874564459930314,
+      "f1_05": 0.0278745644599303,
+      "fa_here": 262,
+      "fa_05": 262
+    },
+    "vr_hgb_h5": {
+      "f1_here": 0.015984703632887187,
+      "f1_05": 0.0159847036328871,
+      "fa_here": 238,
+      "fa_05": 238
+    }
+  },
+  "delivered_thresholds_s": [
+    0,
+    3,
+    5
+  ],
+  "processing_s": 0.083,
+  "min_onsets_for_ci": 10,
+  "fps_shape_rule": "gradual if min fps in [t-5,t-1] <= 0.85 x baseline",
+  "traffic_shape_rule": "gradual if median pkts [t-3,t-1] / median [t-13,t-4] < 0.9",
+  "profile_fields": "f1/f2 throughput mean/spread, f3/f4 latency mean/spread, f5 loss (inferred)"
+}

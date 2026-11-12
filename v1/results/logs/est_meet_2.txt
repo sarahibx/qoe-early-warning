@@ -1,0 +1,15 @@
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+ app          method  h  events  warned  false_alarms  precision  recall  recall_lo  recall_hi   f1  f1_lo  f1_hi  fa_per_hour  median_lead_s  recall_at20  recall_at20_lo  recall_at20_hi  f1_minus_rf  f1_minus_rf_lo  f1_minus_rf_hi  regressor_mae_fps
+meet  estimator_rule  1      48      11            30       0.27    0.23       0.12       0.38 0.25   0.13   0.37        14.67            3.0          NaN             NaN             NaN        -0.24           -0.38           -0.09               1.07
+meet  estimator_rule  3      48       7            34       0.17    0.15       0.05       0.26 0.16   0.06   0.27        16.62            5.0          NaN             NaN             NaN        -0.08           -0.20            0.04               1.07
+meet  estimator_rule  5      48       4            37       0.10    0.08       0.02       0.18 0.09   0.02   0.18        18.09            7.5          NaN             NaN             NaN        -0.12           -0.22           -0.02               1.07
+meet estimator_score  1      48      21           107       0.16    0.44       0.31       0.60 0.24   0.17   0.32        52.32            3.0         0.12            0.05            0.42        -0.25           -0.36           -0.14               1.07
+meet estimator_score  3      48      16           118       0.12    0.33       0.21       0.47 0.18   0.11   0.25        57.69            5.5         0.00            0.00            0.20        -0.07           -0.15            0.01               1.07
+meet estimator_score  5      48       8           107       0.07    0.17       0.07       0.27 0.10   0.04   0.16        52.32            7.0         0.00            0.00            0.06        -0.12           -0.21           -0.02               1.07
+meet   random_forest  1      48      24            26       0.48    0.50       0.36       0.66 0.49   0.36   0.59        12.71            3.0         0.48            0.35            0.68         0.00            0.00            0.00               1.07
+meet   random_forest  3      48      25           134       0.16    0.52       0.39       0.67 0.24   0.17   0.32        65.52            7.0         0.21            0.09            0.42         0.00            0.00            0.00               1.07
+meet   random_forest  5      48      13            60       0.18    0.27       0.16       0.39 0.21   0.12   0.30        29.34            8.0         0.19            0.08            0.30         0.00            0.00            0.00               1.07

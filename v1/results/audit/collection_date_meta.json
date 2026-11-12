@@ -1,0 +1,59 @@
+{
+  "created": "2026-10-19T21:01:47",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "24_collection_date.py",
+    "--manifest",
+    "manifest.csv",
+    "--cache",
+    "C:/Users/SarahIbrahim/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "manifest.csv",
+    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "out": "results/audit"
+  },
+  "label_shift_s": 1,
+  "permutations": 2000,
+  "permutation_seed": 0,
+  "build_failures": [
+    [
+      "in_lab_webex_webex-chrome-92_65_27_0_0_49_106-1684200367",
+      "ValueError: C:\\Users\\SarahIbrahim\\Downloads\\vcaml_data\\in_lab_data\\in_lab_data\\2023-05-15_webex_92_65_27_0_0_49_106\\chrome-92_65_27_0_0_49_106-1684200476.json: framesDecoded too short"
+    ],
+    [
+      "in_lab_meet_meet-chrome-5077_1279_36_5_0_38_1-1684283743",
+      "ValueError: C:\\Users\\SarahIbrahim\\Downloads\\vcaml_data\\in_lab_data\\in_lab_data\\2023-05-16_meet_5077_1279_36_5_0_38_1\\chrome-5077_1279_36_5_0_38_1-1684283812.json: no inbound video frame-rate stat found; first keys: ['AP-kind', 'AP-synthesizedSamplesDuration', 'AP-synthesizedSamplesEvents', 'AP-totalSamplesDuration', 'AP-totalPlayoutDelay', 'AP-totalSamplesCount', 'CF9E:3B:25:D1:01:79:06:81:5E:1D:10:E4:3E:2D:26:8D:05:E8:E4:6F:5A:DC:7F:09:C1:5F:F4:03:AD:7C:BB:C7-fingerprint', 'CF9E:3B:25:D1:01:79:06:81:5E:1D:10:E4:3E:2D:26:8D:05:E8:E4:6F:5A:DC:7F:09:C1:5F:F4:03:AD:7C:BB:C7-fingerprintAlgorithm']"
+    ],
+    [
+      "in_lab_teams_teams-chrome-85_19_7_1_0_47_233-1684276863",
+      "ValueError: C:\\Users\\SarahIbrahim\\Downloads\\vcaml_data\\in_lab_data\\in_lab_data\\2023-05-16_teams_85_19_7_1_0_47_233\\chrome-85_19_7_1_0_47_233-1684276953.json: no inbound video frame-rate stat found; first keys: []"
+    ],
+    [
+      "in_lab_teams_teams-chrome-9253_1453_42_5_0_41_232-1684276773",
+      "ValueError: C:\\Users\\SarahIbrahim\\Downloads\\vcaml_data\\in_lab_data\\in_lab_data\\2023-05-16_teams_9253_1453_42_5_0_41_232\\chrome-9253_1453_42_5_0_41_232-1684276857.json: no inbound video frame-rate stat found; first keys: []"
+    ]
+  ],
+  "median_fps": "counter_dt labels, seconds after the 10 s startup with a label"
+}

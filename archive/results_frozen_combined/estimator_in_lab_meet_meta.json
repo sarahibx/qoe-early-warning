@@ -1,0 +1,45 @@
+{
+  "created": "2026-10-16T17:20:10",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "10_estimator_baseline.py",
+    "--manifest",
+    "manifest.csv",
+    "--cache",
+    "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache",
+    "--app",
+    "meet"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "manifest.csv",
+    "cache": "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache",
+    "app": "meet",
+    "boot": 1000,
+    "out": "results"
+  },
+  "fold_seed": 2000,
+  "regressor": "HistGradientBoostingRegressor(max_iter=200, lr=0.1)",
+  "estimate_event_def": "EventDef(name='estimate: drop>=40%, 1s', mode='relative', drop=0.4, fixed_fps=15.0, persist=1, base_win=10, base_min=5, min_base_fps=10.0, startup=10)",
+  "regressor_mae_fps": 1.6849817508912601
+}

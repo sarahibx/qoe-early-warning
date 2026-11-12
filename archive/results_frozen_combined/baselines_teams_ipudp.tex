@@ -1,0 +1,22 @@
+\begin{table}[h]\centering\fontsize{8.5}{10}\selectfont
+\begin{tabular}{llrrrrr}
+\hline
+h\_s & method & precision & recall & F1 & FA\_per\_h & med\_lead\_s \\ \hline
+1 & logreg & 0.23$\pm$0.13 & 0.35$\pm$0.22 & 0.25$\pm$0.15 & 27.85 & 4.10 \\
+1 & majority & -- & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00 & -- \\
+1 & random\_forest & 0.24$\pm$0.10 & 0.35$\pm$0.12 & 0.26$\pm$0.06 & 27.65 & 5.50 \\
+1 & random\_matched & 0.05$\pm$0.02 & 0.35$\pm$0.03 & 0.09$\pm$0.04 & 141.59 & 5.77 \\
+1 & traffic\_change & 0.27$\pm$0.17 & 0.43$\pm$0.22 & 0.31$\pm$0.17 & 32.37 & 4.00 \\
+3 & logreg & 0.17$\pm$0.14 & 0.29$\pm$0.28 & 0.18$\pm$0.17 & 34.70 & 6.67 \\
+3 & majority & -- & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00 & -- \\
+3 & random\_forest & 0.17$\pm$0.08 & 0.30$\pm$0.15 & 0.20$\pm$0.09 & 39.99 & 6.40 \\
+3 & random\_matched & 0.04$\pm$0.01 & 0.22$\pm$0.04 & 0.07$\pm$0.02 & 117.20 & 6.65 \\
+3 & traffic\_change & 0.20$\pm$0.14 & 0.42$\pm$0.30 & 0.24$\pm$0.16 & 47.03 & 5.38 \\
+5 & logreg & 0.07$\pm$0.07 & 0.20$\pm$0.22 & 0.09$\pm$0.08 & 56.16 & 7.83 \\
+5 & majority & -- & 0.00$\pm$0.00 & 0.00$\pm$0.00 & 0.00 & -- \\
+5 & random\_forest & 0.11$\pm$0.09 & 0.25$\pm$0.24 & 0.13$\pm$0.09 & 45.24 & 7.62 \\
+5 & random\_matched & 0.03$\pm$0.01 & 0.14$\pm$0.02 & 0.05$\pm$0.02 & 94.00 & 7.12 \\
+5 & traffic\_change & 0.11$\pm$0.07 & 0.38$\pm$0.31 & 0.16$\pm$0.10 & 71.55 & 6.88 \\
+\hline\end{tabular}
+\caption{First results, teams, IPUDP features; mean$\pm$sd over 5 call-level splits.}\label{tab:first}
+\end{table}

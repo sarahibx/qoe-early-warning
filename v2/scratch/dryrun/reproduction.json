@@ -1,0 +1,576 @@
+{
+ "summary": {
+  "files": 39,
+  "exact": 39,
+  "not_exact": {}
+ },
+ "files": {
+  "grid_rebuilt/received_corrected/cv_in_lab_meet_shift1_delivered.csv": {
+   "exact": true,
+   "grid_rows": 36,
+   "dry_rows": 72,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "delivered_distribution",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_meet_shift1_fa_matched.csv": {
+   "exact": true,
+   "grid_rows": 27,
+   "dry_rows": 45,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "method",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_meet_shift1_headline.csv": {
+   "exact": true,
+   "grid_rows": 60,
+   "dry_rows": 96,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_meet_shift1_leadcdf.csv": {
+   "exact": true,
+   "grid_rows": 33,
+   "dry_rows": 55,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "method"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_meet_shift1_pairwise.csv": {
+   "exact": true,
+   "grid_rows": 33,
+   "dry_rows": 150,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "kind",
+    "a",
+    "b",
+    "h",
+    "budget"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_meet_shift1_stability.csv": {
+   "exact": true,
+   "grid_rows": 24,
+   "dry_rows": 36,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_meet_shift1_vr_seeds.csv": {
+   "exact": true,
+   "grid_rows": 6,
+   "dry_rows": 12,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "method",
+    "h",
+    "seeds"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_teams_shift1_delivered.csv": {
+   "exact": true,
+   "grid_rows": 36,
+   "dry_rows": 72,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "delivered_distribution",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_teams_shift1_fa_matched.csv": {
+   "exact": true,
+   "grid_rows": 27,
+   "dry_rows": 45,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "method",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_teams_shift1_headline.csv": {
+   "exact": true,
+   "grid_rows": 60,
+   "dry_rows": 96,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_teams_shift1_leadcdf.csv": {
+   "exact": true,
+   "grid_rows": 33,
+   "dry_rows": 55,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "method"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_teams_shift1_pairwise.csv": {
+   "exact": true,
+   "grid_rows": 33,
+   "dry_rows": 150,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "kind",
+    "a",
+    "b",
+    "h",
+    "budget"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_teams_shift1_stability.csv": {
+   "exact": true,
+   "grid_rows": 24,
+   "dry_rows": 36,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_teams_shift1_vr_seeds.csv": {
+   "exact": true,
+   "grid_rows": 6,
+   "dry_rows": 12,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "method",
+    "h",
+    "seeds"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_webex_shift1_delivered.csv": {
+   "exact": true,
+   "grid_rows": 36,
+   "dry_rows": 72,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "delivered_distribution",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_webex_shift1_fa_matched.csv": {
+   "exact": true,
+   "grid_rows": 27,
+   "dry_rows": 45,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "method",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_webex_shift1_headline.csv": {
+   "exact": true,
+   "grid_rows": 60,
+   "dry_rows": 96,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_webex_shift1_leadcdf.csv": {
+   "exact": true,
+   "grid_rows": 33,
+   "dry_rows": 55,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "method"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_webex_shift1_pairwise.csv": {
+   "exact": true,
+   "grid_rows": 33,
+   "dry_rows": 150,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "kind",
+    "a",
+    "b",
+    "h",
+    "budget"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_webex_shift1_stability.csv": {
+   "exact": true,
+   "grid_rows": 24,
+   "dry_rows": 36,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "h"
+   ]
+  },
+  "grid_rebuilt/received_corrected/cv_in_lab_webex_shift1_vr_seeds.csv": {
+   "exact": true,
+   "grid_rows": 6,
+   "dry_rows": 12,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "method",
+    "h",
+    "seeds"
+   ]
+  },
+  "grid/received_corrected/delivered_shares_meet.csv": {
+   "exact": true,
+   "grid_rows": 48,
+   "dry_rows": 96,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "delivered_distribution",
+    "app",
+    "h"
+   ]
+  },
+  "grid/received_corrected/delivered_shares_teams.csv": {
+   "exact": true,
+   "grid_rows": 48,
+   "dry_rows": 96,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "delivered_distribution",
+    "app",
+    "h"
+   ]
+  },
+  "grid/received_corrected/delivered_shares_webex.csv": {
+   "exact": true,
+   "grid_rows": 48,
+   "dry_rows": 96,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "rule",
+    "method",
+    "delivered_distribution",
+    "app",
+    "h"
+   ]
+  },
+  "grid/received_corrected/impairment_split_meet.csv": {
+   "exact": true,
+   "grid_rows": 384,
+   "dry_rows": 768,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "rule",
+    "method",
+    "family",
+    "level",
+    "h"
+   ]
+  },
+  "grid/received_corrected/impairment_split_teams.csv": {
+   "exact": true,
+   "grid_rows": 384,
+   "dry_rows": 768,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "rule",
+    "method",
+    "family",
+    "level",
+    "h"
+   ]
+  },
+  "grid/received_corrected/impairment_split_webex.csv": {
+   "exact": true,
+   "grid_rows": 384,
+   "dry_rows": 768,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "rule",
+    "method",
+    "family",
+    "level",
+    "h"
+   ]
+  },
+  "grid/received_corrected/lead_calls_meet.csv": {
+   "exact": true,
+   "grid_rows": 25116,
+   "dry_rows": 46644,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "rule",
+    "method",
+    "call_id",
+    "h"
+   ]
+  },
+  "grid/received_corrected/lead_calls_teams.csv": {
+   "exact": true,
+   "grid_rows": 24444,
+   "dry_rows": 45396,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "rule",
+    "method",
+    "call_id",
+    "h"
+   ]
+  },
+  "grid/received_corrected/lead_calls_webex.csv": {
+   "exact": true,
+   "grid_rows": 25116,
+   "dry_rows": 46644,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "rule",
+    "method",
+    "call_id",
+    "h"
+   ]
+  },
+  "grid/received_corrected/lead_onsets_meet.csv": {
+   "exact": true,
+   "grid_rows": 2700,
+   "dry_rows": 4860,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "rule",
+    "method",
+    "call_id",
+    "fps_shape",
+    "traffic_shape",
+    "h"
+   ]
+  },
+  "grid/received_corrected/lead_onsets_teams.csv": {
+   "exact": true,
+   "grid_rows": 7920,
+   "dry_rows": 14256,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "rule",
+    "method",
+    "call_id",
+    "fps_shape",
+    "traffic_shape",
+    "h"
+   ]
+  },
+  "grid/received_corrected/lead_onsets_webex.csv": {
+   "exact": true,
+   "grid_rows": 1260,
+   "dry_rows": 2268,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "rule",
+    "method",
+    "call_id",
+    "fps_shape",
+    "traffic_shape",
+    "h"
+   ]
+  },
+  "grid/md_received_corrected/multidraw_meet.csv": {
+   "exact": true,
+   "grid_rows": 591,
+   "dry_rows": 1113,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "kind",
+    "rule",
+    "method",
+    "metric",
+    "per_draw",
+    "h"
+   ]
+  },
+  "grid/md_received_corrected/multidraw_pairwise_meet.csv": {
+   "exact": true,
+   "grid_rows": 48,
+   "dry_rows": 120,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "comparison",
+    "kind",
+    "rule",
+    "metric",
+    "a",
+    "b",
+    "h"
+   ]
+  },
+  "grid/md_received_corrected/multidraw_pairwise_teams.csv": {
+   "exact": true,
+   "grid_rows": 48,
+   "dry_rows": 120,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "comparison",
+    "kind",
+    "rule",
+    "metric",
+    "a",
+    "b",
+    "h"
+   ]
+  },
+  "grid/md_received_corrected/multidraw_pairwise_webex.csv": {
+   "exact": true,
+   "grid_rows": 48,
+   "dry_rows": 120,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "comparison",
+    "kind",
+    "rule",
+    "metric",
+    "a",
+    "b",
+    "h"
+   ]
+  },
+  "grid/md_received_corrected/multidraw_teams.csv": {
+   "exact": true,
+   "grid_rows": 591,
+   "dry_rows": 1113,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "kind",
+    "rule",
+    "method",
+    "metric",
+    "per_draw",
+    "h"
+   ]
+  },
+  "grid/md_received_corrected/multidraw_webex.csv": {
+   "exact": true,
+   "grid_rows": 591,
+   "dry_rows": 1113,
+   "grid_rows_missing": 0,
+   "max_abs_diff": 0.0,
+   "nan_pattern_equal": true,
+   "keys": [
+    "app",
+    "kind",
+    "rule",
+    "method",
+    "metric",
+    "per_draw",
+    "h"
+   ]
+  }
+ }
+}

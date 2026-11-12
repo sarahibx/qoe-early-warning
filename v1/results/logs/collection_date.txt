@@ -1,0 +1,92 @@
+    grouping   app      group  calls
+     id_date  meet 2023-05-16    300
+     id_date teams 2023-05-16    293
+     id_date webex 2023-05-15    300
+    utc_date  meet 2023-05-17    300
+    utc_date teams 2023-05-16    279
+    utc_date teams 2023-05-17     14
+    utc_date webex 2023-05-15     65
+    utc_date webex 2023-05-16    235
+chicago_date  meet 2023-05-16    201
+chicago_date  meet 2023-05-17     99
+chicago_date teams 2023-05-16    293
+chicago_date webex 2023-05-15    202
+chicago_date webex 2023-05-16     98
+  hour_block  meet          0     45
+  hour_block  meet          1     46
+  hour_block  meet          2     46
+  hour_block  meet          3     46
+  hour_block  meet          4     46
+  hour_block  meet          5     46
+  hour_block  meet          6     25
+  hour_block teams          0     39
+  hour_block teams          1     37
+  hour_block teams          2     29
+  hour_block teams          3     39
+  hour_block teams          4     36
+  hour_block teams          5     38
+  hour_block teams          6     35
+  hour_block teams          7     38
+  hour_block teams          8      2
+  hour_block webex          0     31
+  hour_block webex          1     14
+  hour_block webex         10     30
+  hour_block webex         11     28
+  hour_block webex         12      2
+  hour_block webex          3     29
+  hour_block webex          4     30
+  hour_block webex          5     28
+  hour_block webex          6     22
+  hour_block webex          7     28
+  hour_block webex          8     30
+  hour_block webex          9     28
+  app     grouping      value  calls  groups   icc1  perm_p  mean_abs_diff_same_group  mean_abs_diff_other_group  pairs_same_group  pairs_other_group  spearman_with_order  spearman_order_f1  spearman_order_f3
+ meet      id_date median_fps    299       1    NaN     NaN                     9.682                        NaN             44551                  0               -0.080             -0.070              0.076
+ meet      id_date     onsets    299       1    NaN     NaN                     0.289                        NaN             44551                  0                0.037             -0.070              0.076
+ meet     utc_date median_fps    299       1    NaN     NaN                     9.682                        NaN             44551                  0               -0.080             -0.070              0.076
+ meet     utc_date     onsets    299       1    NaN     NaN                     0.289                        NaN             44551                  0                0.037             -0.070              0.076
+ meet chicago_date median_fps    299       2  0.005   0.195                     9.550                      9.847             24751              19800               -0.080             -0.070              0.076
+ meet chicago_date     onsets    299       2  0.001   0.265                     0.275                      0.305             24751              19800                0.037             -0.070              0.076
+ meet   hour_block median_fps    299       7 -0.016   0.921                     9.724                      9.675              6421              38130               -0.080             -0.070              0.076
+ meet   hour_block     onsets    299       7 -0.001   0.456                     0.287                      0.289              6421              38130                0.037             -0.070              0.076
+teams      id_date median_fps    289       1    NaN     NaN                     8.874                        NaN             41616                  0               -0.090             -0.079              0.081
+teams      id_date     onsets    291       1    NaN     NaN                     0.679                        NaN             42195                  0                0.058             -0.090              0.083
+teams     utc_date median_fps    289       2  0.172   0.011                     8.663                     11.115             38028               3588               -0.090             -0.079              0.081
+teams     utc_date     onsets    291       2 -0.034   0.756                     0.686                      0.615             38317               3878                0.058             -0.090              0.083
+teams chicago_date median_fps    289       1    NaN     NaN                     8.874                        NaN             41616                  0               -0.090             -0.079              0.081
+teams chicago_date     onsets    291       1    NaN     NaN                     0.679                        NaN             42195                  0                0.058             -0.090              0.083
+teams   hour_block median_fps    289       9 -0.010   0.694                     8.900                      8.871              5050              36566               -0.090             -0.079              0.081
+teams   hour_block     onsets    291       9 -0.001   0.437                     0.676                      0.680              5119              37076                0.058             -0.090              0.083
+webex      id_date median_fps    299       1    NaN     NaN                     9.519                        NaN             44551                  0               -0.057             -0.078              0.077
+webex      id_date     onsets    299       1    NaN     NaN                     0.171                        NaN             44551                  0                0.028             -0.078              0.077
+webex     utc_date median_fps    299       2 -0.006   0.522                     9.398                      9.753             29341              15210               -0.057             -0.078              0.077
+webex     utc_date     onsets    299       2 -0.009   0.876                     0.176                      0.160             29341              15210                0.028             -0.078              0.077
+webex chicago_date median_fps    299       2 -0.003   0.430                     9.428                      9.634             24853              19698               -0.057             -0.078              0.077
+webex chicago_date     onsets    299       2 -0.008   1.000                     0.171                      0.171             24853              19698                0.028             -0.078              0.077
+webex   hour_block median_fps    299      12 -0.013   0.744                     9.606                      9.511              3984              40567               -0.057             -0.078              0.077
+webex   hour_block     onsets    299      12 -0.017   0.843                     0.173                      0.171              3984              40567                0.028             -0.078              0.077
+  app     grouping      value                                                                                                                                                 per_group_means
+ meet      id_date median_fps                                                                                                                                          {"2023-05-16": 17.106}
+ meet      id_date     onsets                                                                                                                                           {"2023-05-16": 0.161}
+ meet     utc_date median_fps                                                                                                                                          {"2023-05-17": 17.106}
+ meet     utc_date     onsets                                                                                                                                           {"2023-05-17": 0.161}
+ meet chicago_date median_fps                                                                                                                    {"2023-05-16": 17.582, "2023-05-17": 16.143}
+ meet chicago_date     onsets                                                                                                                       {"2023-05-16": 0.14, "2023-05-17": 0.202}
+ meet   hour_block median_fps                                                                     {"0": 18.046, "1": 17.456, "2": 16.999, "3": 17.054, "4": 17.348, "5": 16.938, "6": 14.959}
+ meet   hour_block     onsets                                                                              {"0": 0.25, "1": 0.043, "2": 0.109, "3": 0.196, "4": 0.217, "5": 0.152, "6": 0.16}
+teams      id_date median_fps                                                                                                                                          {"2023-05-16": 18.103}
+teams      id_date     onsets                                                                                                                                            {"2023-05-16": 0.43}
+teams     utc_date median_fps                                                                                                                     {"2023-05-16": 18.368, "2023-05-17": 12.46}
+teams     utc_date     onsets                                                                                                                      {"2023-05-16": 0.433, "2023-05-17": 0.357}
+teams chicago_date median_fps                                                                                                                                          {"2023-05-16": 18.103}
+teams chicago_date     onsets                                                                                                                                            {"2023-05-16": 0.43}
+teams   hour_block median_fps                                           {"0": 18.907, "1": 18.535, "2": 18.537, "3": 19.899, "4": 16.688, "5": 17.908, "6": 16.988, "7": 17.538, "8": 10.491}
+teams   hour_block     onsets                                                      {"0": 0.359, "1": 0.514, "2": 0.241, "3": 0.282, "4": 0.556, "5": 0.605, "6": 0.485, "7": 0.342, "8": 1.0}
+webex      id_date median_fps                                                                                                                                          {"2023-05-15": 18.284}
+webex      id_date     onsets                                                                                                                                            {"2023-05-15": 0.09}
+webex     utc_date median_fps                                                                                                                    {"2023-05-15": 17.593, "2023-05-16": 18.476}
+webex     utc_date     onsets                                                                                                                      {"2023-05-15": 0.077, "2023-05-16": 0.094}
+webex chicago_date median_fps                                                                                                                    {"2023-05-15": 18.596, "2023-05-16": 17.646}
+webex chicago_date     onsets                                                                                                                       {"2023-05-15": 0.09, "2023-05-16": 0.092}
+webex   hour_block median_fps {"0": 19.081, "1": 16.931, "10": 18.205, "11": 17.212, "12": 14.997, "3": 18.615, "4": 17.999, "5": 20.295, "6": 21.804, "7": 15.304, "8": 17.748, "9": 18.286}
+webex   hour_block     onsets                 {"0": 0.097, "1": 0.071, "10": 0.1, "11": 0.179, "12": 0.0, "3": 0.034, "4": 0.033, "5": 0.185, "6": 0.091, "7": 0.143, "8": 0.033, "9": 0.036}

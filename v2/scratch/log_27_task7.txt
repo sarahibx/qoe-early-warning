@@ -1,0 +1,123 @@
+C:\Users\SarahIbrahim\OneDrive - SirenAssociates\Desktop\sarah\uni\cmps342-networks\course project\project_code\v2\qoe_common.py:391: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+  df["rtp_marker"].replace({"True": 1, "False": 0, True: 1, False: 0}), errors="coerce")
+built 889 calls, 4 failures
+  app  calls_manifest  calls_built  eligible  excluded  onsets_all_built  calls_with_onset_all_built  onsets_eligible  calls_with_onset_eligible  byte_share_median  byte_share_min    video_pt   video_ssrcs
+ meet             300          299       299         1                45                          37               45                         37           0.989848        0.913387 98:291 99:8         1:299
+teams             293          291       289         4               132                          87              132                         87           0.995278        0.919697     102:289 1:285 2:2 3:2
+webex             300          299       298         2                21                          14               21                         14           0.998867        0.000000     102:298    1:282 2:16
+  app  calls  rows_after_startup  same_video_stream  share_same_video_stream  same_video_and_valid_set  share_same_video_and_valid_set  rows_without_video  calls_all_rows_same_video
+ meet    299                8318               8011                   0.9631                      6884                          0.8276                   0                        274
+teams    289               13145              13120                   0.9981                     11863                          0.9025                   0                        287
+webex    298               11839              11052                   0.9335                      9582                          0.8094                 143                        261
+  app  label_shift  calls  seconds  corr_pooled  corr_call_median  corr_call_p10  calls_with_corr  calls_corr_below_0_5  frames_per_label_frame
+ meet            0    299     8164        0.927             0.390         -0.464              281                   149                   0.989
+ meet            1    299     7865        0.964             0.949          0.552              281                    25                   0.980
+ meet            2    299     7580        0.931             0.347         -0.446              281                   153                   0.973
+teams            0    289    12830        0.848             0.191         -0.197              282                   213                   1.031
+teams            1    289    12541        0.904             0.554         -0.030              282                   132                   1.029
+teams            2    289    12268        0.854             0.258         -0.230              282                   191                   1.028
+webex            0    298    11442        0.857            -0.017         -0.463              268                   202                   1.034
+webex            1    298    11144        0.900             0.915          0.502              267                    27                   1.025
+webex            2    298    10870        0.869             0.004         -0.418              265                   193                   1.017
+  app                 feature  seconds  missing_rate     mean      p1      p10      p50       p90       p99        max  share_zero
+ meet              rtp_frames     8318         0.000   17.303   0.000    2.000   24.000    25.000    26.000     43.000       0.035
+ meet    rtp_frame_bytes_mean     8318         0.035  964.768 492.679  640.679  789.269  1527.917  3486.827  10606.000       0.000
+ meet     rtp_frame_bytes_max     8318         0.035 1973.143 811.260  992.000 1834.000  3515.800  5462.000  20710.000       0.000
+ meet   rtp_frame_gap_media_s     8318         0.035    0.168   0.040    0.040    0.040     0.418     1.182     30.272       0.000
+ meet rtp_frame_gap_arrival_s     8318         0.035    0.167   0.039    0.040    0.041     0.412     1.206     32.028       0.000
+ meet     rtp_frame_gap_ratio     8318         0.035    1.017   0.552    0.921    1.000     1.063     1.891     17.124       0.000
+ meet                rtp_lost     8318         0.000    0.119   0.000    0.000    0.000     0.000     3.000     42.000       0.948
+ meet        rtp_out_of_order     8318         0.000    0.000   0.000    0.000    0.000     0.000     0.000      0.000       1.000
+ meet          rtp_duplicates     8318         0.000    0.000   0.000    0.000    0.000     0.000     0.000      0.000       1.000
+ meet            rtp_restarts     8318         0.000    0.000   0.000    0.000    0.000     0.000     0.000      1.000       1.000
+ meet       rtp_other_pt_pkts     8318         0.000    6.927   0.000    0.000    0.000    14.000   134.660    345.000       0.657
+ meet      rtp_other_pt_bytes     8318         0.000 3204.332   0.000    0.000    0.000  4352.000 66400.660 136548.000       0.657
+ meet   rtp_jitter_rfc3550_ms     8318         0.032   37.007   4.790    5.531   12.337   102.551   274.306   1111.497       0.000
+teams              rtp_frames    13145         0.000   18.935   1.000    7.000   24.000    25.000    29.000     72.000       0.007
+teams    rtp_frame_bytes_mean    13145         0.007 5585.603 278.219  566.641 3803.913 12487.171 12663.163  20722.000       0.000
+teams     rtp_frame_bytes_max    13145         0.007 7914.223 390.460  808.000 5455.000 15739.400 29597.060  52433.000       0.000
+teams   rtp_frame_gap_media_s    13145         0.007    0.069   0.038    0.040    0.040     0.142     0.302      4.336       0.000
+teams rtp_frame_gap_arrival_s    13145         0.007    0.081   0.038    0.040    0.041     0.145     0.492      3.289       0.000
+teams     rtp_frame_gap_ratio    13145         0.007    1.395   0.485    0.910    1.000     1.298    11.174     81.042       0.000
+teams                rtp_lost    13145         0.000    0.566   0.000    0.000    0.000     0.000    16.000     92.000       0.940
+teams        rtp_out_of_order    13145         0.000    0.004   0.000    0.000    0.000     0.000     0.000      9.000       0.999
+teams          rtp_duplicates    13145         0.000    0.000   0.000    0.000    0.000     0.000     0.000      0.000       1.000
+teams            rtp_restarts    13145         0.000    0.002   0.000    0.000    0.000     0.000     0.000      1.000       0.998
+teams       rtp_other_pt_pkts    13145         0.000   17.500   0.000    4.000   16.000    29.000    41.000    101.000       0.060
+teams      rtp_other_pt_bytes    13145         0.000 5463.213   0.000 1127.400 4864.000  9364.800 19912.040  83368.000       0.060
+teams   rtp_jitter_rfc3550_ms    13145         0.006   24.309   0.062    1.387    8.484    67.127   185.919   1296.959       0.000
+webex              rtp_frames    11839         0.000   19.620   0.000    4.000   25.000    25.000    28.000     99.000       0.020
+webex    rtp_frame_bytes_mean    11839         0.008 2757.609   0.000 2712.172 2819.615  2868.082  3036.373  11812.000       0.012
+webex     rtp_frame_bytes_max    11839         0.008 3651.708   0.000 2914.000 3064.000  3315.600 11880.000  14266.000       0.012
+webex   rtp_frame_gap_media_s    11839         0.008    0.061   0.000    0.039    0.040     0.040     0.080      9.129       0.012
+webex rtp_frame_gap_arrival_s    11839         0.008    0.082   0.000    0.040    0.040     0.233     0.362      1.197       0.012
+webex     rtp_frame_gap_ratio    11839         0.008    2.030   0.000    0.992    1.002     5.765     9.008     37.282       0.012
+webex                rtp_lost    11839         0.000    0.091   0.000    0.000    0.000     0.000     1.000     63.000       0.985
+webex        rtp_out_of_order    11839         0.000    0.295   0.000    0.000    0.000     0.000     7.000     96.000       0.964
+webex          rtp_duplicates    11839         0.000    0.021   0.000    0.000    0.000     0.000     0.000     14.000       0.994
+webex            rtp_restarts    11839         0.000    0.018   0.000    0.000    0.000     0.000     1.000     19.000       0.989
+webex       rtp_other_pt_pkts    11839         0.000    6.511   0.000    0.000    0.000    27.000    50.000     54.000       0.601
+webex      rtp_other_pt_bytes    11839         0.000  791.367   0.000    0.000    0.000  3246.000  7150.000   7537.000       0.601
+webex   rtp_jitter_rfc3550_ms    11839         0.005   22.437   0.000    1.049    4.820    67.775   116.141   2300.309       0.012
+{
+ "ipudp_columns_identical_to_ipudp_cache": 889,
+ "ipudp_differs_n": 0,
+ "ipudp_differs_columns": [],
+ "ipudp_differs_max_abs": 0.0,
+ "ipudp_differs_labels": 0,
+ "ipudp_differs": [],
+ "ipudp_cache_missing": 0,
+ "task2_audit_check": {
+  "compared": 889,
+  "valid_ssrcs_equal": 889,
+  "video_pt_equal": 889
+ },
+ "build_failures": [
+  "in_lab_webex_webex-chrome-92_65_27_0_0_49_106-1684200367",
+  "in_lab_meet_meet-chrome-5077_1279_36_5_0_38_1-1684283743",
+  "in_lab_teams_teams-chrome-85_19_7_1_0_47_233-1684276863",
+  "in_lab_teams_teams-chrome-9253_1453_42_5_0_41_232-1684276773"
+ ],
+ "example_calls": {
+  "meet": "in_lab_meet_meet-chrome-10519_4001_507_307_0_42_104-1684291883",
+  "teams": "in_lab_teams_teams-chrome-1005_150_744_435_0_42_259-1684279274",
+  "webex": "in_lab_webex_webex-chrome-10519_4001_507_307_0_42_104-1684199852"
+ },
+ "seq_jumps_gt_max_dropout": {
+  "calls": 8,
+  "steps": 8,
+  "by_app": {
+   "webex": 8
+  }
+ },
+ "lost_total": {
+  "meet": 986.0,
+  "teams": 7440.0,
+  "webex": 1080.0
+ },
+ "lost_in_seconds_with_more_than_1000": {
+  "meet": 0.0,
+  "teams": 0.0,
+  "webex": 0.0
+ },
+ "restarts_total": {
+  "meet": 2.0,
+  "teams": 26.0,
+  "webex": 214.0
+ },
+ "calls_with_restart": {
+  "meet": 2,
+  "teams": 26,
+  "webex": 109
+ },
+ "no_video_rows": {
+  "meet": 255,
+  "teams": 495,
+  "webex": 711
+ },
+ "no_video_rows_after_startup": {
+  "meet": 0,
+  "teams": 0,
+  "webex": 143
+ }
+}

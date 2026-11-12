@@ -1,0 +1,13 @@
+!! 1 calls failed to load; first: ('in_lab_meet_meet-chrome-5077_1279_36_5_0_38_1-1684283743', "ValueError: C:\\Users\\SarahIbrahim\\Downloads\\vcaml_data\\in_lab_data\\in_lab_data\\2023-05-16_meet_5077_1279_36_5_0_38_1\\chrome-5077_1279_36_5_0_38_1-1684283812.json: no inbound video frame-rate stat found; first keys: ['AP-kind', 'AP-synthesizedSamplesDuration', 'AP-synthesizedSamplesEvents', 'AP-totalSamplesDuration', 'AP-totalPlayoutDelay', 'AP-totalSamplesCount', 'CF9E:3B:25:D1:01:79:06:81:5E:1D:10:E4:3E:2D:26:8D:05:E8:E4:6F:5A:DC:7F:09:C1:5F:F4:03:AD:7C:BB:C7-fingerprint', 'CF9E:3B:25:D1:01:79:06:81:5E:1D:10:E4:3E:2D:26:8D:05:E8:E4:6F:5A:DC:7F:09:C1:5F:F4:03:AD:7C:BB:C7-fingerprintAlgorithm']")
+meet: controls from 60 calls (60 with no onset); 20 requested controls unavailable; 38 calls have an onset
+meet: 18 event windows, 70 control windows
+wrote precursors_meet.pdf/.png and _means.csv
+!! 2 calls failed to load; first: ('in_lab_teams_teams-chrome-85_19_7_1_0_47_233-1684276863', 'ValueError: C:\\Users\\SarahIbrahim\\Downloads\\vcaml_data\\in_lab_data\\in_lab_data\\2023-05-16_teams_85_19_7_1_0_47_233\\chrome-85_19_7_1_0_47_233-1684276953.json: no inbound video frame-rate stat found; first keys: []')
+teams: controls from 168 calls (140 with no onset); 2 requested controls unavailable; 81 calls have an onset
+teams: 74 event windows, 368 control windows
+wrote precursors_teams.pdf/.png and _means.csv
+!! 1 calls failed to load; first: ('in_lab_webex_webex-chrome-92_65_27_0_0_49_106-1684200367', 'ValueError: C:\\Users\\SarahIbrahim\\Downloads\\vcaml_data\\in_lab_data\\in_lab_data\\2023-05-15_webex_92_65_27_0_0_49_106\\chrome-92_65_27_0_0_49_106-1684200476.json: framesDecoded too short')
+webex: controls from 61 calls (59 with no onset); 5 requested controls unavailable; 21 calls have an onset
+webex: 16 event windows, 75 control windows
+wrote precursors_webex.pdf/.png and _means.csv
+DIAG_DONE

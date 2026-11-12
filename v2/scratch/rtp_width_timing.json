@@ -1,0 +1,16 @@
+{
+ "train_rows": 6894,
+ "predict_rows": 6429,
+ "ipudp_cols": 32,
+ "rtp_width": 98,
+ "logreg_ipudp_s": 0.15,
+ "random_forest_ipudp_s": 1.81,
+ "hgb_ipudp_s": 9.32,
+ "logreg_rtp_width_s": 0.36,
+ "random_forest_rtp_width_s": 3.48,
+ "hgb_rtp_width_s": 25.09,
+ "logreg_ratio": 2.4,
+ "random_forest_ratio": 1.92,
+ "hgb_ratio": 2.69,
+ "all_models_ratio": 2.56
+}

@@ -1,0 +1,104 @@
+{
+  "created": "2026-10-19T20:52:05",
+  "git_commit": "no-commit",
+  "git_dirty": true,
+  "argv": [
+    "05_cv_eval.py",
+    "--manifest",
+    "manifest.csv",
+    "--app",
+    "teams",
+    "--dataset",
+    "in_lab",
+    "--variant",
+    "down",
+    "--label-shift",
+    "1",
+    "--repeats",
+    "1",
+    "--boot",
+    "1000",
+    "--models",
+    "random_forest",
+    "--horizons",
+    "1",
+    "--out",
+    "scratch/smoke_v2",
+    "--cache",
+    "C:/Users/SarahIbrahim/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.5",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "manifest.csv",
+    "app": "teams",
+    "dataset": "in_lab",
+    "group_by": "profile",
+    "variant": "down",
+    "label_shift": 1,
+    "mask": "recover",
+    "drop_tail_onsets": false,
+    "repeats": 1,
+    "boot": 1000,
+    "out": "scratch/smoke_v2",
+    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "models": [
+      "random_forest"
+    ],
+    "horizons": [
+      1
+    ]
+  },
+  "n_calls": 291,
+  "n_groups": 291,
+  "n_onsets": 125,
+  "seeds": {
+    "folds_and_random_scores": [
+      2000
+    ],
+    "bootstrap": 12345
+  },
+  "horizons": [
+    1
+  ],
+  "folds": 5,
+  "fa_budgets": [
+    null,
+    5,
+    10,
+    20
+  ],
+  "curve_budgets": [
+    5,
+    10,
+    20
+  ],
+  "threshold_rule": "valF1: max event-F1 on validation fold, ties -> fewer false alarms (Q.pick_threshold)",
+  "alarm_policy": "label-free: Q.alarm_list (threshold, 5 s cooldown, every second after the first 10 s)",
+  "matching": "one-to-one, earliest unused alarm in [t-10, t-h], any alarm (also in masked seconds); unmatched alarms in masked seconds = deg_alarms (not false); duplicates counted false (variant b) with *_ignoredup columns for variant a; fa_per_hour_strict = all unmatched / all monitored hours",
+  "degraded_mask": "recover",
+  "recover_frac": 0.8,
+  "onsets_inside_previous_episode_tail": 16,
+  "tail_onsets_dropped": false,
+  "rate_matched_random": "random scores fired at each method's valF1 alarm count per fold (label-free)",
+  "label_shift_s": 1,
+  "variant": "down"
+}

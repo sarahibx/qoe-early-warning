@@ -1,0 +1,15 @@
+  teams: fold 1/5 done
+  teams: fold 2/5 done
+  teams: fold 3/5 done
+  teams: fold 4/5 done
+  teams: fold 5/5 done
+reproduction check vs cv_in_lab_teams_shift1_headline.csv: 27 compared, 0 differ 
+ rule         method  onsets  alarms  alarms_random  fa_per_hour  ge1  ge1_random  ge2  ge2_random  ge3  ge3_random  ge5  ge5_random
+ fa20            hgb     125      56             56        10.89 0.17        0.02 0.14        0.02 0.11        0.02 0.09        0.02
+ fa20         logreg     125      52             52        13.06 0.08        0.01 0.06        0.01 0.06        0.01 0.05        0.00
+ fa20  random_forest     125      56             56        10.89 0.17        0.03 0.13        0.03 0.12        0.03 0.07        0.02
+ fa20 traffic_change     125      65             65        17.11 0.08        0.02 0.07        0.02 0.05        0.02 0.04        0.02
+valF1            hgb     125     171            171        38.88 0.37        0.11 0.33        0.11 0.29        0.10 0.19        0.07
+valF1         logreg     125     325            325        83.06 0.46        0.18 0.44        0.17 0.37        0.14 0.30        0.09
+valF1  random_forest     125     210            210        47.90 0.45        0.11 0.41        0.11 0.37        0.10 0.26        0.06
+valF1 traffic_change     125     406            406       105.76 0.53        0.22 0.42        0.21 0.39        0.18 0.27        0.13

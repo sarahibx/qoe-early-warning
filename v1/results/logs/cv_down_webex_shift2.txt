@@ -1,0 +1,97 @@
+!! 1 calls failed to load (skipped)
+in_lab_webex_shift2: 299 calls, 299 groups, 41 onsets, 2 repeats x 5-fold
+  repeat 0: calls/fold [60, 60, 60, 60, 59], onsets/fold [9, 8, 8, 8, 8]
+  repeat 0: fold 1/5 done
+  repeat 0: fold 2/5 done
+  repeat 0: fold 3/5 done
+  repeat 0: fold 4/5 done
+  repeat 0: fold 5/5 done
+  repeat 1: calls/fold [60, 60, 60, 60, 59], onsets/fold [9, 8, 8, 8, 8]
+  repeat 1: fold 1/5 done
+  repeat 1: fold 2/5 done
+  repeat 1: fold 3/5 done
+  repeat 1: fold 4/5 done
+  repeat 1: fold 5/5 done
+
+== valF1 rule (threshold = max event-F1 on validation fold) ==
+           method  h  events  warned  false_alarms  precision  recall  recall_lo  recall_hi   f1  f1_lo  f1_hi  fa_per_hour  median_lead_s
+              hgb  1      41      18            53       0.25    0.44       0.30       0.58 0.32   0.22   0.42        17.73            5.0
+           logreg  1      41      13            52       0.20    0.32       0.18       0.49 0.25   0.16   0.32        17.39            5.0
+         majority  1      41       0             0        NaN    0.00       0.00       0.00 0.00   0.00   0.00         0.00            NaN
+           random  1      41      12           363       0.03    0.29       0.16       0.44 0.06   0.03   0.09       121.42            6.5
+    random_forest  1      41      11            26       0.30    0.27       0.15       0.42 0.28   0.18   0.38         8.70            5.0
+           rm_hgb  1      41       2            69       0.03    0.05       0.00       0.12 0.04   0.00   0.09        23.08            9.5
+        rm_logreg  1      41       3            62       0.05    0.07       0.00       0.15 0.06   0.00   0.12        20.74            9.0
+ rm_random_forest  1      41       2            36       0.05    0.05       0.00       0.12 0.05   0.00   0.12        12.04            6.5
+rm_traffic_change  1      41      10           309       0.03    0.24       0.11       0.38 0.06   0.03   0.09       103.35            6.5
+   traffic_change  1      41      18           301       0.06    0.44       0.31       0.60 0.10   0.06   0.15       100.68            6.5
+              hgb  3      41      13            45       0.22    0.32       0.16       0.50 0.26   0.14   0.37        15.05            4.0
+           logreg  3      41      17            73       0.19    0.41       0.26       0.59 0.26   0.16   0.35        24.42            7.0
+         majority  3      41       0             0        NaN    0.00       0.00       0.00 0.00   0.00   0.00         0.00            NaN
+           random  3      41      13           497       0.03    0.32       0.18       0.47 0.05   0.03   0.07       166.24            7.0
+    random_forest  3      41      16            78       0.17    0.39       0.23       0.56 0.24   0.14   0.33        26.09            6.0
+           rm_hgb  3      41       1            57       0.02    0.02       0.00       0.08 0.02   0.00   0.06        19.07            9.0
+        rm_logreg  3      41       3            87       0.03    0.07       0.00       0.16 0.05   0.00   0.10        29.10            7.0
+ rm_random_forest  3      41       3            91       0.03    0.07       0.00       0.15 0.04   0.00   0.10        30.44            9.0
+rm_traffic_change  3      41       9           381       0.02    0.22       0.10       0.35 0.04   0.02   0.07       127.44            7.0
+   traffic_change  3      41      13           377       0.03    0.32       0.19       0.46 0.06   0.03   0.09       126.10            7.0
+              hgb  5      41      10           144       0.06    0.24       0.11       0.38 0.10   0.05   0.17        48.17            6.0
+           logreg  5      41      13            64       0.17    0.32       0.19       0.48 0.22   0.14   0.29        21.41            7.0
+         majority  5      41       0             0        NaN    0.00       0.00       0.00 0.00   0.00   0.00         0.00            NaN
+           random  5      41      11           557       0.02    0.27       0.14       0.41 0.04   0.02   0.06       186.30            9.0
+    random_forest  5      41      10            72       0.12    0.24       0.12       0.38 0.16   0.09   0.23        24.08            7.0
+           rm_hgb  5      41       2           152       0.01    0.05       0.00       0.12 0.02   0.00   0.05        50.84            9.5
+        rm_logreg  5      41       2            76       0.03    0.05       0.00       0.12 0.03   0.00   0.08        25.42            9.5
+ rm_random_forest  5      41       2            80       0.02    0.05       0.00       0.12 0.03   0.00   0.08        26.76            9.5
+rm_traffic_change  5      41       4           252       0.02    0.10       0.02       0.19 0.03   0.01   0.05        84.29            9.0
+   traffic_change  5      41       6           250       0.02    0.15       0.05       0.26 0.04   0.01   0.07        83.62            7.5
+
+== oracle recall at fixed FA/h (pooled OOF curve) ==
+ h         method  fa_budget  recall  recall_lo  recall_hi  diff_vs_random  diff_lo  diff_hi
+ 1         random          5    0.00       0.00       0.00            0.00     0.00     0.00
+ 1         random         10    0.02       0.00       0.08            0.00     0.00     0.00
+ 1         random         20    0.02       0.00       0.16            0.00     0.00     0.00
+ 1 traffic_change          5    0.00       0.00       0.00            0.00     0.00     0.00
+ 1 traffic_change         10    0.00       0.00       0.00           -0.02    -0.08     0.00
+ 1 traffic_change         20    0.00       0.00       0.00           -0.02    -0.16     0.00
+ 1         logreg          5    0.10       0.00       0.24            0.10     0.00     0.24
+ 1         logreg         10    0.22       0.09       0.35            0.20     0.05     0.33
+ 1         logreg         20    0.34       0.19       0.57            0.32     0.10     0.54
+ 1  random_forest          5    0.15       0.00       0.30            0.15     0.00     0.30
+ 1  random_forest         10    0.27       0.14       0.39            0.24     0.11     0.38
+ 1  random_forest         20    0.34       0.21       0.49            0.32     0.13     0.45
+ 1            hgb          5    0.17       0.05       0.32            0.17     0.05     0.32
+ 1            hgb         10    0.27       0.15       0.40            0.24     0.11     0.39
+ 1            hgb         20    0.32       0.20       0.58            0.29     0.11     0.54
+ 3         random          5    0.00       0.00       0.00            0.00     0.00     0.00
+ 3         random         10    0.02       0.00       0.08            0.00     0.00     0.00
+ 3         random         20    0.02       0.00       0.16            0.00     0.00     0.00
+ 3 traffic_change          5    0.00       0.00       0.00            0.00     0.00     0.00
+ 3 traffic_change         10    0.00       0.00       0.00           -0.02    -0.08     0.00
+ 3 traffic_change         20    0.00       0.00       0.00           -0.02    -0.16     0.00
+ 3         logreg          5    0.12       0.00       0.21            0.12     0.00     0.21
+ 3         logreg         10    0.17       0.09       0.31            0.15     0.06     0.30
+ 3         logreg         20    0.29       0.16       0.49            0.27     0.09     0.46
+ 3  random_forest          5    0.15       0.03       0.29            0.15     0.03     0.29
+ 3  random_forest         10    0.24       0.11       0.36            0.22     0.09     0.34
+ 3  random_forest         20    0.34       0.19       0.49            0.32     0.12     0.46
+ 3            hgb          5    0.10       0.00       0.27            0.10     0.00     0.27
+ 3            hgb         10    0.24       0.10       0.38            0.22     0.06     0.38
+ 3            hgb         20    0.27       0.13       0.44            0.24     0.03     0.42
+ 5         random          5    0.00       0.00       0.00            0.00     0.00     0.00
+ 5         random         10    0.00       0.00       0.00            0.00     0.00     0.00
+ 5         random         20    0.00       0.00       0.12            0.00     0.00     0.00
+ 5 traffic_change          5    0.00       0.00       0.00            0.00     0.00     0.00
+ 5 traffic_change         10    0.00       0.00       0.00            0.00     0.00     0.00
+ 5 traffic_change         20    0.00       0.00       0.00            0.00    -0.12     0.00
+ 5         logreg          5    0.05       0.00       0.15            0.05     0.00     0.15
+ 5         logreg         10    0.12       0.03       0.25            0.12     0.03     0.25
+ 5         logreg         20    0.27       0.11       0.40            0.27     0.07     0.39
+ 5  random_forest          5    0.07       0.00       0.17            0.07     0.00     0.17
+ 5  random_forest         10    0.10       0.04       0.27            0.10     0.04     0.27
+ 5  random_forest         20    0.32       0.12       0.45            0.32     0.06     0.44
+ 5            hgb          5    0.02       0.00       0.13            0.02     0.00     0.13
+ 5            hgb         10    0.10       0.02       0.19            0.10     0.02     0.19
+ 5            hgb         20    0.15       0.05       0.26            0.15    -0.00     0.25
+
+NOTE: CIs are call-level bootstrap over pooled test calls; onsets within a call are not independent.

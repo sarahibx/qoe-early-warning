@@ -1,0 +1,10 @@
+app,labels,label_shift_s,calls,hours,onsets,calls_with_onset,onsets_per_hour
+meet,framesPerSecond series (original),0,299,3.05,60,46,19.65
+meet,framesDecoded counter (corrected),0,299,3.16,79,68,25.02
+meet,framesDecoded counter (corrected),1,299,3.16,74,63,23.44
+teams,framesPerSecond series (original),0,291,4.12,69,52,16.74
+teams,framesDecoded counter (corrected),0,291,4.42,138,87,31.2
+teams,framesDecoded counter (corrected),1,291,4.42,136,87,30.75
+webex,framesPerSecond series (original),0,300,3.83,2,2,0.52
+webex,framesDecoded counter (corrected),0,299,4.06,47,38,11.57
+webex,framesDecoded counter (corrected),1,299,4.06,44,38,10.83

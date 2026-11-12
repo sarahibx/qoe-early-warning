@@ -1,0 +1,103 @@
+  webex: fold 1/5 done
+  webex: fold 2/5 done
+  webex: fold 3/5 done
+  webex: fold 4/5 done
+  webex: fold 5/5 done
+reproduction check vs cv_in_lab_webex_shift1_headline.csv: 39 compared, 0 differ 
+ rule            method  h  onsets  warned  n_zero_warning  n_ge3  share_ge3  n_ge5  share_ge5  share_ge3_minus_vr  share_ge5_minus_vr
+ fa10               hgb  1      21    4.00             0.0   2.00      0.095   1.00      0.048               0.084               0.039
+ fa10               hgb  3      21    1.00             0.0   0.00      0.000   0.00      0.000              -0.015              -0.009
+ fa10               hgb  5      21    2.00             0.0   2.00      0.095   2.00      0.095               0.080               0.082
+ fa10            logreg  1      21    4.00             0.0   3.00      0.143   3.00      0.143               0.131               0.133
+ fa10            logreg  3      21    4.00             0.0   4.00      0.190   4.00      0.190               0.174               0.180
+ fa10            logreg  5      21    2.00             0.0   2.00      0.095   2.00      0.095               0.080               0.082
+ fa10     random_forest  1      21    4.00             0.0   3.00      0.143   2.00      0.095               0.131               0.087
+ fa10     random_forest  3      21    4.00             0.0   4.00      0.190   2.00      0.095               0.173               0.086
+ fa10     random_forest  5      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.015              -0.013
+ fa10    traffic_change  1      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.007              -0.004
+ fa10    traffic_change  3      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.009              -0.005
+ fa10    traffic_change  5      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.008              -0.006
+ fa10            vr_hgb  1      21    0.38             0.0   0.24      0.011   0.19      0.009                 NaN                 NaN
+ fa10            vr_hgb  3      21    0.39             0.0   0.32      0.015   0.18      0.009                 NaN                 NaN
+ fa10            vr_hgb  5      21    0.32             0.0   0.32      0.015   0.27      0.013                 NaN                 NaN
+ fa10         vr_logreg  1      21    0.37             0.0   0.24      0.011   0.21      0.010                 NaN                 NaN
+ fa10         vr_logreg  3      21    0.42             0.0   0.35      0.017   0.21      0.010                 NaN                 NaN
+ fa10         vr_logreg  5      21    0.32             0.0   0.32      0.015   0.27      0.013                 NaN                 NaN
+ fa10  vr_random_forest  1      21    0.40             0.0   0.24      0.011   0.18      0.009                 NaN                 NaN
+ fa10  vr_random_forest  3      21    0.45             0.0   0.37      0.018   0.19      0.009                 NaN                 NaN
+ fa10  vr_random_forest  5      21    0.32             0.0   0.32      0.015   0.28      0.013                 NaN                 NaN
+ fa10 vr_traffic_change  1      21    0.23             0.0   0.15      0.007   0.09      0.004                 NaN                 NaN
+ fa10 vr_traffic_change  3      21    0.22             0.0   0.19      0.009   0.10      0.005                 NaN                 NaN
+ fa10 vr_traffic_change  5      21    0.17             0.0   0.17      0.008   0.13      0.006                 NaN                 NaN
+ fa20               hgb  1      21    5.00             0.0   3.00      0.143   1.00      0.048               0.120               0.032
+ fa20               hgb  3      21    2.00             0.0   1.00      0.048   1.00      0.048               0.030               0.037
+ fa20               hgb  5      21    2.00             0.0   2.00      0.095   2.00      0.095               0.080               0.082
+ fa20            logreg  1      21    7.00             0.0   5.00      0.238   5.00      0.238               0.213               0.220
+ fa20            logreg  3      21    6.00             0.0   6.00      0.286   6.00      0.286               0.260               0.272
+ fa20            logreg  5      21    2.00             0.0   2.00      0.095   2.00      0.095               0.073               0.077
+ fa20     random_forest  1      21    5.00             0.0   3.00      0.143   2.00      0.095               0.125               0.082
+ fa20     random_forest  3      21    4.00             0.0   4.00      0.190   2.00      0.095               0.163               0.079
+ fa20     random_forest  5      21    2.00             0.0   2.00      0.095   2.00      0.095               0.073               0.076
+ fa20    traffic_change  1      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.015              -0.010
+ fa20    traffic_change  3      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.009              -0.005
+ fa20    traffic_change  5      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.008              -0.006
+ fa20            vr_hgb  1      21    0.74             0.0   0.48      0.023   0.32      0.015                 NaN                 NaN
+ fa20            vr_hgb  3      21    0.45             0.0   0.38      0.018   0.22      0.010                 NaN                 NaN
+ fa20            vr_hgb  5      21    0.32             0.0   0.32      0.015   0.27      0.013                 NaN                 NaN
+ fa20         vr_logreg  1      21    0.76             0.0   0.52      0.025   0.38      0.018                 NaN                 NaN
+ fa20         vr_logreg  3      21    0.63             0.0   0.53      0.025   0.28      0.013                 NaN                 NaN
+ fa20         vr_logreg  5      21    0.46             0.0   0.46      0.022   0.39      0.019                 NaN                 NaN
+ fa20  vr_random_forest  1      21    0.57             0.0   0.37      0.018   0.27      0.013                 NaN                 NaN
+ fa20  vr_random_forest  3      21    0.67             0.0   0.58      0.028   0.34      0.016                 NaN                 NaN
+ fa20  vr_random_forest  5      21    0.46             0.0   0.46      0.022   0.40      0.019                 NaN                 NaN
+ fa20 vr_traffic_change  1      21    0.41             0.0   0.31      0.015   0.21      0.010                 NaN                 NaN
+ fa20 vr_traffic_change  3      21    0.22             0.0   0.19      0.009   0.10      0.005                 NaN                 NaN
+ fa20 vr_traffic_change  5      21    0.17             0.0   0.17      0.008   0.13      0.006                 NaN                 NaN
+  fa5               hgb  1      21    2.00             0.0   1.00      0.048   0.00      0.000               0.040              -0.006
+  fa5               hgb  3      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.010              -0.005
+  fa5               hgb  5      21    1.00             0.0   1.00      0.048   1.00      0.048               0.033               0.035
+  fa5            logreg  1      21    1.00             0.0   1.00      0.048   1.00      0.048               0.041               0.042
+  fa5            logreg  3      21    1.00             0.0   1.00      0.048   1.00      0.048               0.038               0.042
+  fa5            logreg  5      21    2.00             0.0   2.00      0.095   2.00      0.095               0.085               0.087
+  fa5     random_forest  1      21    4.00             0.0   3.00      0.143   2.00      0.095               0.133               0.089
+  fa5     random_forest  3      21    4.00             0.0   4.00      0.190   2.00      0.095               0.176               0.088
+  fa5     random_forest  5      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.010              -0.008
+  fa5    traffic_change  1      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.007              -0.004
+  fa5    traffic_change  3      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.009              -0.005
+  fa5    traffic_change  5      21    0.00             0.0   0.00      0.000   0.00      0.000              -0.008              -0.006
+  fa5            vr_hgb  1      21    0.28             0.0   0.15      0.007   0.12      0.006                 NaN                 NaN
+  fa5            vr_hgb  3      21    0.27             0.0   0.21      0.010   0.11      0.005                 NaN                 NaN
+  fa5            vr_hgb  5      21    0.31             0.0   0.31      0.015   0.26      0.012                 NaN                 NaN
+  fa5         vr_logreg  1      21    0.24             0.0   0.14      0.007   0.11      0.005                 NaN                 NaN
+  fa5         vr_logreg  3      21    0.27             0.0   0.21      0.010   0.11      0.005                 NaN                 NaN
+  fa5         vr_logreg  5      21    0.21             0.0   0.21      0.010   0.17      0.008                 NaN                 NaN
+  fa5  vr_random_forest  1      21    0.35             0.0   0.20      0.010   0.14      0.007                 NaN                 NaN
+  fa5  vr_random_forest  3      21    0.38             0.0   0.31      0.015   0.16      0.008                 NaN                 NaN
+  fa5  vr_random_forest  5      21    0.20             0.0   0.20      0.010   0.17      0.008                 NaN                 NaN
+  fa5 vr_traffic_change  1      21    0.23             0.0   0.15      0.007   0.09      0.004                 NaN                 NaN
+  fa5 vr_traffic_change  3      21    0.22             0.0   0.19      0.009   0.10      0.005                 NaN                 NaN
+  fa5 vr_traffic_change  5      21    0.17             0.0   0.17      0.008   0.13      0.006                 NaN                 NaN
+valF1               hgb  1      21    5.00             0.0   2.00      0.095   2.00      0.095               0.061               0.071
+valF1               hgb  3      21    8.00             0.0   7.00      0.333   4.00      0.190               0.281               0.157
+valF1               hgb  5      21    6.00             0.0   6.00      0.286   5.00      0.238               0.186               0.158
+valF1            logreg  1      21    9.00             0.0   5.00      0.238   5.00      0.238               0.163               0.185
+valF1            logreg  3      21    6.00             0.0   5.00      0.238   5.00      0.238               0.182               0.202
+valF1            logreg  5      21    7.00             0.0   7.00      0.333   7.00      0.333               0.217               0.240
+valF1     random_forest  1      21    8.00             0.0   6.00      0.286   2.00      0.095               0.250               0.070
+valF1     random_forest  3      21    8.00             0.0   7.00      0.333   3.00      0.143               0.282               0.112
+valF1     random_forest  5      21    8.00             0.0   8.00      0.381   7.00      0.333               0.280               0.251
+valF1    traffic_change  1      21   10.00             0.0   9.00      0.429   7.00      0.333               0.309               0.250
+valF1    traffic_change  3      21   10.00             0.0  10.00      0.476   8.00      0.381               0.349               0.297
+valF1    traffic_change  5      21   10.00             0.0  10.00      0.476   8.00      0.381               0.364               0.288
+valF1            vr_hgb  1      21    1.00             0.0   0.72      0.034   0.50      0.024                 NaN                 NaN
+valF1            vr_hgb  3      21    1.22             0.0   1.09      0.052   0.71      0.034                 NaN                 NaN
+valF1            vr_hgb  5      21    2.09             0.0   2.09      0.100   1.68      0.080                 NaN                 NaN
+valF1         vr_logreg  1      21    2.13             0.0   1.58      0.075   1.11      0.053                 NaN                 NaN
+valF1         vr_logreg  3      21    1.36             0.0   1.18      0.056   0.75      0.036                 NaN                 NaN
+valF1         vr_logreg  5      21    2.45             0.0   2.45      0.117   1.97      0.094                 NaN                 NaN
+valF1  vr_random_forest  1      21    1.05             0.0   0.75      0.036   0.53      0.025                 NaN                 NaN
+valF1  vr_random_forest  3      21    1.32             0.0   1.07      0.051   0.64      0.030                 NaN                 NaN
+valF1  vr_random_forest  5      21    2.12             0.0   2.12      0.101   1.73      0.082                 NaN                 NaN
+valF1 vr_traffic_change  1      21    3.67             0.0   2.51      0.120   1.74      0.083                 NaN                 NaN
+valF1 vr_traffic_change  3      21    3.18             0.0   2.67      0.127   1.77      0.084                 NaN                 NaN
+valF1 vr_traffic_change  5      21    2.36             0.0   2.36      0.112   1.95      0.093                 NaN                 NaN

@@ -1,0 +1,24 @@
+0/893
+100/893
+200/893
+300/893
+400/893
+500/893
+600/893
+700/893
+800/893
+  app  pt  calls    pkts        bytes  mean_len  ssrcs_per_call_median  byte_share_of_valid
+ meet  46    257   21708    5904576.0   272.000                    0.0                0.023
+ meet  98    300  318324  219958742.0   628.284                    1.0                0.844
+ meet  99    257   67582   34670241.0   501.433                    1.0                0.133
+teams  97      3     823     170592.0   209.342                    1.0                0.000
+teams 102    291 1868619 2089412823.0  1058.933                    1.0                0.956
+teams 103    291  266429   84485413.0   307.660                    1.0                0.039
+teams 111    100   46556   12274924.0   254.135                    1.0                0.006
+webex 102    299 1065453 1019480414.0   957.022                    1.0                0.985
+webex 111    167  127516   15651568.0   113.423                    1.0                0.015
+  app  calls  check_kept_matches_load_packets  pkt_share_median  pkt_share_p10  byte_share_median  byte_share_p10  calls_without_valid_rtp  ssrcs_seen_median  ssrcs_seen_max  ssrcs_valid_median  ssrcs_valid_min  ssrcs_valid_max largest_mean_size_pt
+ meet    300                              300             0.875          0.807              0.965           0.940                        0                3.0               3                 2.0                1                2          98:292 99:8
+teams    293                              293             0.934          0.761              0.991           0.945                        2                3.0               9                 2.0                0                9              102:291
+webex    300                              300             0.948          0.881              0.993           0.981                        1                3.0               5                 2.0                0                4              102:299
+failures: 0 []

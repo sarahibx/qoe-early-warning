@@ -1,0 +1,7 @@
+{
+  "label_shift_s": {"meet": 1, "teams": 1, "webex": 1},
+  "labels": "counter_dt (framesDecoded / real sample spacing, placed on the 1 Hz grid by real sample time)",
+  "method": "per call, lag L maximising corr(downlink bytes in bin k, label [bytesReceived_in_bits/s] placed by real sample time at k+L), L in -5..+5 (15_direction_check.py); per-app median and mode are +1 for all apps.",
+  "spread_file": "results/label_offset_calibration.csv",
+  "previous": "results/calibration_meandt.json (mean-spacing labels; also +1)"
+}

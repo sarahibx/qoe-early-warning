@@ -1,0 +1,6 @@
+{
+  "label_shift_s": {"meet": 1, "teams": 1, "webex": 1},
+  "method": "per call, lag L maximising corr(downlink bytes in bin k, label [bytesReceived_in_bits/s] at sample k+L), L in -5..+5 (15_direction_check.py); per-app median and mode are both +1; S = L.",
+  "spread_file": "results/label_offset_calibration.csv",
+  "interpretation": "the cumulative counters at sample k+1 count what arrived during feature bin k = [t0+k, t0+k+1), so +1 is the sampling convention"
+}
