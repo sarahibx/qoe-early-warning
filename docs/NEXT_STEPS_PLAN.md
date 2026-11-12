@@ -41,6 +41,53 @@ Every learned result so far passes two reproduction checks:
 - **Exploratory (onset state):** most model warnings fire while fps is still within 20% of baseline. On Teams, abrupt
   onsets are warned as often as gradual ones. The traffic rule warns almost only declines already under way.
 
+### Tier 1 supplementary analyses (added 2026-11-12, after the protocol; reported as supplementary or exploratory)
+
+| Item | Script → output | Finding |
+|---|---|---|
+| Matched-FA curves (oracle thresholds on test; partial AUC of share ≥ 3 s up to 20 FA/h) | `36_matched_fa.py` → `results/matched/` | see below |
+| Target recalibration of transferred models | `38_recalibration.py` → `results/transfer/recalibration.csv` | see below |
+| H3 bounds and Holm correction | `37_multiplicity.py` → `results/main/multiplicity.csv` | see below |
+| Onset predictability by impairment profile | `35_onset_predictability.py` → `results/main/onset_predictability*.csv` | see below |
+| Event study around onsets | `39_event_study.py` → `results/main/event_study.{csv,png}` | see below |
+
+**Matched-FA curves:**
+- **H3** stays null: pAUC Meet +1.9 pts [−5.3, +11.0], Teams +1.0 [−2.1, +4.6].
+- **H2** holds for Meet (+18.3 [9.5, 28.7]). It is still not established for Teams (+5.2 [−0.7, +11.6]).
+- **Model vs telemetry:** the model beats both telemetry baselines on Teams (+8.3 [4.0, 12.8] vs `telemetry_rf`). It
+  is **not** significant on Meet once FA is matched (+7.6 [−1.4, +15.9]), so the Meet claim depends on calibration.
+- **Transfer:** a ranking loss on Meet (−11.3 [−22.3, −1.1]); on Teams it is small and not significant
+  (−4.5 [−9.5, +0.2]).
+- **Pooled:** no difference on either app. The earlier pooled gain (Teams) and loss (Meet) were calibration effects.
+
+**Recalibration** (fa10 on the target's validation fold; share ≥ 3 s):
+- With labelled target calls, the target budget is met (Meet 10.1, Teams 9.2 FA/h).
+- Share warned recovers from 3.1% to 11.1% (Meet) and from 3.8% to 8.0% (Teams). The remaining loss vs in-app is
+  −9.3 [−20.4, +0.4] and −4.4 [−9.2, +0.2].
+- The label-free version (alarm rate on unlabelled target calls) under-shoots the budget (6–9 FA/h) and recovers
+  less (Meet 7–10%, Teams 6–8%). With only 10 Meet calls it fails, because 10 calls are ~7 min of traffic.
+- Conclusion: transfer failure is about half calibration, half ranking (more ranking on Meet).
+
+**Bounds and Holm correction:**
+- At the primary endpoint, RTP gains above +10.0 pts (Meet) and +2.3 pts (Teams) are excluded.
+- H3 secondary: 6 of 24 significant uncorrected, 1 after Holm (Teams, fa20, h = 5: +7.9 [3.2, 12.7]). All
+  significant H3 secondaries are Teams at fa20, h = 5 or valF1, and all are positive, so this is weak evidence that
+  RTP helps Teams at looser budgets and longer horizons.
+- H2 secondary: all 18 Meet budget-rule comparisons survive Holm; no Teams comparison does.
+
+**Onset predictability:**
+- Mostly null. The pooled regression has no term with a CI excluding OR = 1.
+- Teams onsets in low-latency calls are warned more often (21–23% vs 6–9%), but Meet tends the other way, so this is
+  exploratory only.
+- Loss is non-zero for only 3 onsets and cannot be analysed.
+
+**Event study:**
+- **Teams:** fps is flat at baseline until t − 1, but bytes/s depart from t − 6 s and inter-arrival std from t − 3 s
+  (sustained CI excluding 0). The network leads the video. Proposed key figure.
+- **Meet:** fps declines from about t − 4 s, with packets, bytes, bursts and inter-arrival std departing from t − 2
+  to t − 4 s.
+- Post-onset spikes come from a few calls with very stable control periods.
+
 ## 2. Remaining steps
 
 ### Step 4: Transfer Meet ↔ Teams (`v2/34_transfer.py`)
