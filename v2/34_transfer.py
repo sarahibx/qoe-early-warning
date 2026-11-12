@@ -96,6 +96,7 @@ def run(a):
         print(T, meta_folds[T], flush=True)
         src = {"in-app": ids[T], "transfer": ids[S], "pooled": ids[T] + ids[S]}
         parts = {(cond, r): {} for cond in CONDS for r in RULES}
+        scores = {cond: {} for cond in CONDS}           # test-call scores, for matched-FA curves (36_matched_fa.py)
         for k in range(cv.K):
             te = [c for c in ids[T] if fold_of[c] == k]
             leak = {base[c]["key"] for c in te}
@@ -109,6 +110,8 @@ def run(a):
                              np.concatenate([Y[c][base[c]["v"]] for c in tr]))
                 sc = dict(zip(vt, np.split(m.predict_proba(np.concatenate([base[c]["X"] for c in vt]))[:, 1], cuts)))
                 thr = H.fold_thresholds(sc, base, va, h, rules=RULES)
+                for c in te:
+                    scores[cond][c] = sc[c].astype(np.float32)
                 for r in RULES:
                     for c in te:
                         parts[(cond, r)][c] = Q.score_call(Q.alarm_list(sc[c], thr[r]), base[c]["on"], base[c]["v"], h)
@@ -123,12 +126,14 @@ def run(a):
             stats[(T,) + key]["counts"] = dict(events=int(A["ev"].sum()), warned=int(A["tp"].sum()),
                                                warned_dw3=int(A["dw3"].sum()), false_alarms=int(A["fp"].sum()))
         stats[(T, "order")] = srt
+        stats[(T, "scores")] = scores
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / f"transfer_draw{a.draw}.pkl", "wb") as fh:
         pickle.dump(dict(stats=stats, draw=a.draw), fh)
     (OUT / f"transfer_draw{a.draw}_meta.json").write_text(json.dumps(Q.provenance(dict(
         args=vars(a), naive_overlap=naive, folds=meta_folds, fold_seed=2000 + a.draw,
-        counts={f"{k[0]}|{k[1]}|{k[2]}": v["counts"] for k, v in stats.items() if len(k) == 3})), indent=2, default=str))
+        counts={f"{k[0]}|{k[1]}|{k[2]}": v["counts"] for k, v in stats.items() if len(k) == 3 and "counts" in v})),
+        indent=2, default=str))
     for T in APPS:
         for cond in CONDS:
             s = stats[(T, cond, "fa10")]
