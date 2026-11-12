@@ -7,6 +7,7 @@ data/
 # --- the manifest holds absolute paths on the author's disk ------------------
 # Generate your own:  python v1/00_make_manifest.py --data-root <vcaml folder> --out manifest.csv
 manifest.csv
+manifest.*.csv
 
 # --- python / tooling --------------------------------------------------------
 __pycache__/
