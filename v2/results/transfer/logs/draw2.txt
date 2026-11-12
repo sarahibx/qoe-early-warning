@@ -1,0 +1,19 @@
+target calls whose profile also occurs in the source app: {'meet->teams': 288, 'teams->meet': 288}
+meet [{'target_calls': 60, 'target_onsets': 9}, {'target_calls': 59, 'target_onsets': 9}, {'target_calls': 60, 'target_onsets': 9}, {'target_calls': 60, 'target_onsets': 9}, {'target_calls': 60, 'target_onsets': 9}]
+  meet fold 1/5 done
+  meet fold 2/5 done
+  meet fold 3/5 done
+  meet fold 4/5 done
+  meet fold 5/5 done
+teams [{'target_calls': 58, 'target_onsets': 27}, {'target_calls': 57, 'target_onsets': 27}, {'target_calls': 58, 'target_onsets': 26}, {'target_calls': 56, 'target_onsets': 26}, {'target_calls': 60, 'target_onsets': 26}]
+  teams fold 1/5 done
+  teams fold 2/5 done
+  teams fold 3/5 done
+  teams fold 4/5 done
+  teams fold 5/5 done
+meet  in-app   share_ge3 0.178  recall 0.333  F1 0.395  FA/h 7.8
+meet  transfer share_ge3 0.000  recall 0.022  F1 0.038  FA/h 3.4
+meet  pooled   share_ge3 0.089  recall 0.156  F1 0.233  FA/h 3.9
+teams in-app   share_ge3 0.114  recall 0.159  F1 0.233  FA/h 8.4
+teams transfer share_ge3 0.030  recall 0.038  F1 0.071  FA/h 1.2
+teams pooled   share_ge3 0.167  recall 0.182  F1 0.241  FA/h 13.4

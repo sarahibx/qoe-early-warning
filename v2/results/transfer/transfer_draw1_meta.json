@@ -1,0 +1,167 @@
+{
+  "created": "2026-11-12T22:17:29",
+  "git_commit": "161fffe02ba191dae9e546a598761ab95d96371e",
+  "git_dirty": true,
+  "argv": [
+    "34_transfer.py",
+    "--manifest",
+    "../manifest.csv",
+    "--cache",
+    "C:/Users/Dell/Downloads/vcaml_cache",
+    "--draw",
+    "1"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "draw": 1,
+    "boot": 1000,
+    "combine": false,
+    "draws": 5
+  },
+  "naive_overlap": {
+    "meet->teams": 288,
+    "teams->meet": 288
+  },
+  "folds": {
+    "meet": [
+      {
+        "target_calls": 60,
+        "target_onsets": 9
+      },
+      {
+        "target_calls": 60,
+        "target_onsets": 9
+      },
+      {
+        "target_calls": 60,
+        "target_onsets": 9
+      },
+      {
+        "target_calls": 60,
+        "target_onsets": 9
+      },
+      {
+        "target_calls": 59,
+        "target_onsets": 9
+      }
+    ],
+    "teams": [
+      {
+        "target_calls": 58,
+        "target_onsets": 27
+      },
+      {
+        "target_calls": 59,
+        "target_onsets": 27
+      },
+      {
+        "target_calls": 57,
+        "target_onsets": 26
+      },
+      {
+        "target_calls": 58,
+        "target_onsets": 26
+      },
+      {
+        "target_calls": 57,
+        "target_onsets": 26
+      }
+    ]
+  },
+  "fold_seed": 2001,
+  "counts": {
+    "meet|in-app|fa10": {
+      "events": 45,
+      "warned": 16,
+      "warned_dw3": 10,
+      "false_alarms": 21
+    },
+    "meet|in-app|valF1": {
+      "events": 45,
+      "warned": 24,
+      "warned_dw3": 14,
+      "false_alarms": 39
+    },
+    "meet|transfer|fa10": {
+      "events": 45,
+      "warned": 3,
+      "warned_dw3": 1,
+      "false_alarms": 7
+    },
+    "meet|transfer|valF1": {
+      "events": 45,
+      "warned": 17,
+      "warned_dw3": 15,
+      "false_alarms": 140
+    },
+    "meet|pooled|fa10": {
+      "events": 45,
+      "warned": 12,
+      "warned_dw3": 6,
+      "false_alarms": 12
+    },
+    "meet|pooled|valF1": {
+      "events": 45,
+      "warned": 24,
+      "warned_dw3": 16,
+      "false_alarms": 35
+    },
+    "teams|in-app|fa10": {
+      "events": 132,
+      "warned": 24,
+      "warned_dw3": 15,
+      "false_alarms": 30
+    },
+    "teams|in-app|valF1": {
+      "events": 132,
+      "warned": 53,
+      "warned_dw3": 37,
+      "false_alarms": 111
+    },
+    "teams|transfer|fa10": {
+      "events": 132,
+      "warned": 6,
+      "warned_dw3": 5,
+      "false_alarms": 9
+    },
+    "teams|transfer|valF1": {
+      "events": 132,
+      "warned": 24,
+      "warned_dw3": 15,
+      "false_alarms": 58
+    },
+    "teams|pooled|fa10": {
+      "events": 132,
+      "warned": 26,
+      "warned_dw3": 20,
+      "false_alarms": 35
+    },
+    "teams|pooled|valF1": {
+      "events": 132,
+      "warned": 62,
+      "warned_dw3": 52,
+      "false_alarms": 176
+    }
+  }
+}
