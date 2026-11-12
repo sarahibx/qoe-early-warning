@@ -77,9 +77,11 @@ them). They are run from inside their own folder. v1 is not edited any more.
 ## Setup
 
 ```bash
-python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
+python3.13 -m venv .venv && source .venv/bin/activate      # Windows: py -3.13 -m venv .venv; .venv\Scripts\activate
 pip install -r requirements.txt
 ```
+
+The versions are pinned on purpose: with pandas 3 one Webex call fails to build and the call set changes.
 
 ### Data
 

@@ -129,4 +129,9 @@ and an alarm cannot be placed before or after the start of the network impairmen
 
 ## Deviations
 
-None yet.
+1. **2026-11-12: added `telemetry_rf_d0`** (a telemetry baseline with no export delay), after run 0. Reason: the
+   primary telemetry baseline sees labels up to row s - 1, while the traffic features include row s, so a gap between
+   them could be attributed to that 1 s. The delay-0 version sees labels up to row s; it is optimistic, because the
+   stats sample behind label s can arrive up to 0.5 s after the decision time. The two versions bracket the
+   assumption. Both are privileged references; no primary endpoint, hypothesis, rule or other method changes.
+   Run 0 numbers are not affected (they are scratch).

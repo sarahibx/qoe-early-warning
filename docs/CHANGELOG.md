@@ -5,6 +5,23 @@ whether it changes existing numbers. Event definition is unchanged throughout (d
 median of the last 10 non-degraded seconds, 2 consecutive 1 Hz samples, first 10 s ignored,
 baseline >= 10 fps).
 
+## 2026-11-12 (v2: protocol frozen; RTP setting, telemetry baselines, five-draw combine; environment pinned)
+- **Protocol v2 frozen** in `v2/PROTOCOL_V2.md`, git tag `protocol-v2-frozen`, before any RTP model was trained.
+- **`05_cv_eval.py`**: accepts `--setting rtp` (the only model script that does); `--call-set rtp_eligible` restricts
+  a run to `results/rtp/rtp_calls.csv` (forced under rtp, checked against the cache's own eligibility); new methods
+  `telemetry_rf` (privileged: received-fps history up to row s - 1) and `telemetry_rf_d0` (deviation 1: no delay);
+  `--draw r` runs one fold draw and saves its per-call results (`cv_<tag>_parts.pkl`). Existing methods' numbers are
+  unchanged: the IP/UDP pilot equals the reproduction run on every shared row.
+- **`29_combine_settings.py`** (new): five-draw means, ranges and CIs per setting, and the paired differences of the
+  protocol's hypotheses (RTP - IP/UDP, model - traffic rule, model - random control, model - telemetry).
+- **Environment pinned** (`requirements.txt`: Python 3.13, numpy 2.3.3, pandas 2.3.3, scikit-learn 1.9.1, scipy
+  1.18.1, joblib 1.5.2, matplotlib 3.10.9). Under pandas 3.1 one Webex call
+  (`...webex-chrome-28_17_470_123_0_45_234-1684216955`) fails to build, changing the call set. With the pins a new
+  machine builds 889 calls with the author's 4 failures and reproduces the saved draw-0 Meet dry run exactly
+  (`v2/scratch/repro`: 7 of 7 tables, 4 byte-identical, 3 within 1e-9).
+- **Run 0 (pilot)** in `v2/scratch/pilot/`: Meet, h = 1, draw 0, both settings on the same 299 calls and folds;
+  setting-independent methods are identical across settings. Scratch, not results.
+
 ## 2026-10-16 (scoring correction -- changes every number produced before it)
 - **`qoe_common.score_call` is now genuinely one-to-one.** The previous version was NOT one-to-one
   (I had wrongly believed and stated that it was): an onset counted as warned if any alarm fell in its
