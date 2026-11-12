@@ -1,0 +1,58 @@
+{
+  "created": "2026-11-12T22:31:09",
+  "git_commit": "beaed5d8caa13ec6178a3932673b796436bbddb8",
+  "git_dirty": true,
+  "argv": [
+    "35_onset_predictability.py"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "exploratory": true,
+  "bootstrap": 1000,
+  "bootstrap_seed": 12345,
+  "variants": [
+    [
+      "random_forest",
+      "ipudp"
+    ],
+    [
+      "random_forest",
+      "rtp"
+    ],
+    [
+      "telemetry_rf_d0",
+      "ipudp"
+    ],
+    [
+      "traffic_change",
+      "ipudp"
+    ]
+  ],
+  "cells": {
+    "throughput level": "f1",
+    "throughput variability": "cv",
+    "latency level": "f3",
+    "latency variability": "f4"
+  },
+  "regression_onsets": 177,
+  "regression_calls": 124,
+  "loss_nonzero_onsets": 20
+}
