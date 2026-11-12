@@ -1,0 +1,75 @@
+{
+  "created": "2026-11-12T18:40:06",
+  "git_commit": "9e1b9d26d761e7ec92bc7ffa47028a8d368b4926",
+  "git_dirty": true,
+  "argv": [
+    "31_timelines.py",
+    "--manifest",
+    "../manifest.csv",
+    "--cache",
+    "C:/Users/Dell/Downloads/vcaml_cache",
+    "--app",
+    "teams"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "app": "teams",
+    "setting": "ipudp",
+    "h": 1,
+    "rule": "fa10",
+    "out": "results/main",
+    "seed": 7
+  },
+  "picks": [
+    [
+      "warned >= 3 s",
+      "in_lab_teams_teams-chrome-85_16_21_0_0_46_96-1684264021"
+    ],
+    [
+      "warned >= 3 s",
+      "in_lab_teams_teams-chrome-39_33_173_204_0_46_56-1684259142"
+    ],
+    [
+      "warned < 3 s",
+      "in_lab_teams_teams-chrome-92_65_27_0_0_49_106-1684264949"
+    ],
+    [
+      "missed onset",
+      "in_lab_teams_teams-chrome-3655_1561_152_14_0_42_134-1684267556"
+    ],
+    [
+      "false alarm",
+      "in_lab_teams_teams-chrome-5117_587_47_23_0_53_41-1684257760"
+    ]
+  ],
+  "check": {
+    "events": 132,
+    "warned": 24,
+    "false_alarms": 28,
+    "ref_events": 132,
+    "ref_warned": 24,
+    "ref_false_alarms": 28,
+    "agrees_with_main_grid": true
+  }
+}

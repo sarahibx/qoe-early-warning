@@ -1,0 +1,50 @@
+  app setting          method  events  share_ge3  share_ge3_min  share_ge3_max  share_ge3_lo  share_ge3_hi  recall  fa_per_hour
+ meet   ipudp          random      45      0.013          0.000          0.022         0.000         0.030   0.013        5.144
+ meet   ipudp   random_forest      45      0.164          0.133          0.244         0.090         0.249   0.276        9.899
+ meet   ipudp    telemetry_rf      45      0.076          0.022          0.133         0.029         0.140   0.133        9.511
+ meet   ipudp telemetry_rf_d0      45      0.129          0.067          0.200         0.065         0.205   0.196       10.093
+ meet   ipudp  traffic_change      45      0.000          0.000          0.000         0.000         0.000   0.000        3.882
+ meet     rtp          random      45      0.013          0.000          0.022         0.000         0.030   0.013        5.144
+ meet     rtp   random_forest      45      0.196          0.133          0.244         0.116         0.300   0.382        9.317
+ meet     rtp    telemetry_rf      45      0.076          0.022          0.133         0.029         0.140   0.133        9.511
+ meet     rtp telemetry_rf_d0      45      0.129          0.067          0.200         0.065         0.205   0.196       10.093
+ meet     rtp  traffic_change      45      0.000          0.000          0.000         0.000         0.000   0.000        3.882
+teams   ipudp          random     132      0.012          0.000          0.030         0.005         0.021   0.018        6.041
+teams   ipudp   random_forest     132      0.124          0.106          0.144         0.079         0.173   0.167        8.158
+teams   ipudp    telemetry_rf     132      0.036          0.008          0.068         0.019         0.057   0.067        8.470
+teams   ipudp telemetry_rf_d0     132      0.068          0.045          0.098         0.040         0.097   0.105        8.034
+teams   ipudp  traffic_change     132      0.068          0.061          0.076         0.029         0.110   0.103        8.096
+teams     rtp          random     132      0.012          0.000          0.030         0.005         0.021   0.018        6.041
+teams     rtp   random_forest     132      0.111          0.068          0.159         0.070         0.158   0.168        7.598
+teams     rtp    telemetry_rf     132      0.036          0.008          0.068         0.019         0.057   0.067        8.470
+teams     rtp telemetry_rf_d0     132      0.068          0.045          0.098         0.040         0.097   0.105        8.034
+teams     rtp  traffic_change     132      0.068          0.061          0.076         0.029         0.110   0.103        8.096
+webex   ipudp          random      21      0.000          0.000          0.000           NaN           NaN   0.000        3.749
+webex   ipudp   random_forest      21      0.133          0.095          0.143           NaN           NaN   0.200        9.076
+webex   ipudp    telemetry_rf      21      0.229          0.048          0.286           NaN           NaN   0.286       11.114
+webex   ipudp telemetry_rf_d0      21      0.219          0.143          0.286           NaN           NaN   0.314        9.273
+webex   ipudp  traffic_change      21      0.000          0.000          0.000           NaN           NaN   0.000        3.683
+webex     rtp          random      21      0.000          0.000          0.000           NaN           NaN   0.000        3.749
+webex     rtp   random_forest      21      0.152          0.095          0.238           NaN           NaN   0.190        8.286
+webex     rtp    telemetry_rf      21      0.229          0.048          0.286           NaN           NaN   0.286       11.114
+webex     rtp telemetry_rf_d0      21      0.219          0.143          0.286           NaN           NaN   0.314        9.273
+webex     rtp  traffic_change      21      0.000          0.000          0.000           NaN           NaN   0.000        3.683
+  app                        kind setting_a        method_b  share_ge3  share_ge3_lo  share_ge3_hi  recall  recall_lo  recall_hi
+ meet          H3_rtp_minus_ipudp       rtp   random_forest      0.031        -0.035         0.100   0.107     -0.005      0.227
+ meet      H2_model_minus_traffic     ipudp  traffic_change      0.164         0.090         0.249   0.276      0.188      0.374
+ meet          model_minus_random     ipudp          random      0.151         0.071         0.238   0.262      0.171      0.364
+ meet    model_minus_telemetry_rf     ipudp    telemetry_rf      0.089         0.009         0.171   0.142      0.055      0.237
+ meet model_minus_telemetry_rf_d0     ipudp telemetry_rf_d0      0.036        -0.042         0.108   0.080     -0.028      0.190
+ meet      H2_model_minus_traffic       rtp  traffic_change      0.196         0.116         0.300   0.382      0.272      0.500
+ meet          model_minus_random       rtp          random      0.182         0.100         0.286   0.369      0.259      0.488
+ meet    model_minus_telemetry_rf       rtp    telemetry_rf      0.120         0.041         0.209   0.249      0.156      0.357
+ meet model_minus_telemetry_rf_d0       rtp telemetry_rf_d0      0.067        -0.010         0.149   0.187      0.098      0.285
+teams          H3_rtp_minus_ipudp       rtp   random_forest     -0.014        -0.048         0.023   0.002     -0.047      0.050
+teams      H2_model_minus_traffic     ipudp  traffic_change      0.056        -0.005         0.117   0.064     -0.011      0.134
+teams          model_minus_random     ipudp          random      0.112         0.067         0.162   0.148      0.097      0.200
+teams    model_minus_telemetry_rf     ipudp    telemetry_rf      0.088         0.040         0.135   0.100      0.055      0.146
+teams model_minus_telemetry_rf_d0     ipudp telemetry_rf_d0      0.056         0.007         0.104   0.062      0.014      0.110
+teams      H2_model_minus_traffic       rtp  traffic_change      0.042        -0.022         0.111   0.065     -0.010      0.148
+teams          model_minus_random       rtp          random      0.098         0.057         0.148   0.150      0.099      0.209
+teams    model_minus_telemetry_rf       rtp    telemetry_rf      0.074         0.034         0.121   0.102      0.056      0.154
+teams model_minus_telemetry_rf_d0       rtp telemetry_rf_d0      0.042        -0.002         0.092   0.064      0.015      0.116
