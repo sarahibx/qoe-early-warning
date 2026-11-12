@@ -1,0 +1,65 @@
+meet draw 0: rtp drop:all RTP == ipudp full: True
+meet draw 1: rtp drop:all RTP == ipudp full: True
+meet draw 2: rtp drop:all RTP == ipudp full: True
+meet draw 3: rtp drop:all RTP == ipudp full: True
+meet draw 4: rtp drop:all RTP == ipudp full: True
+teams draw 0: rtp drop:all RTP == ipudp full: True
+teams draw 1: rtp drop:all RTP == ipudp full: True
+teams draw 2: rtp drop:all RTP == ipudp full: True
+teams draw 3: rtp drop:all RTP == ipudp full: True
+teams draw 4: rtp drop:all RTP == ipudp full: True
+  app setting             variant  share_ge3  share_ge3_loss  share_ge3_loss_lo  share_ge3_loss_hi  recall  recall_loss  recall_loss_lo  recall_loss_hi  fa_per_hour
+ meet   ipudp                full      0.164             NaN                NaN                NaN   0.276          NaN             NaN             NaN        9.899
+ meet   ipudp           drop:rate      0.133           0.031             -0.013              0.082   0.280       -0.004          -0.067           0.061       11.355
+ meet   ipudp    drop:packet size      0.173          -0.009             -0.037              0.022   0.316       -0.040          -0.081           0.000        8.928
+ meet   ipudp  drop:inter-arrival      0.160           0.004             -0.041              0.050   0.271        0.004          -0.054           0.060        8.346
+ meet   ipudp         drop:bursts      0.160           0.004             -0.029              0.036   0.267        0.009          -0.030           0.044        9.025
+ meet   ipudp           perm:rate      0.009           0.156              0.081              0.238   0.022        0.253           0.169           0.349        1.456
+ meet   ipudp    perm:packet size      0.120           0.044              0.007              0.093   0.218        0.058           0.010           0.117        7.473
+ meet   ipudp  perm:inter-arrival      0.009           0.156              0.081              0.240   0.018        0.258           0.176           0.353        1.068
+ meet   ipudp         perm:bursts      0.071           0.093              0.052              0.138   0.116        0.160           0.108           0.227        2.620
+ meet     rtp                full      0.196             NaN                NaN                NaN   0.382          NaN             NaN             NaN        9.317
+ meet     rtp           drop:rate      0.178           0.018             -0.017              0.053   0.382        0.000          -0.040           0.036        9.025
+ meet     rtp    drop:packet size      0.187           0.009             -0.023              0.044   0.391       -0.009          -0.050           0.029        9.220
+ meet     rtp  drop:inter-arrival      0.218          -0.022             -0.059              0.011   0.431       -0.049          -0.090          -0.013        9.608
+ meet     rtp         drop:bursts      0.178           0.018             -0.021              0.059   0.396       -0.013          -0.058           0.029        8.831
+ meet     rtp     drop:RTP frames      0.213          -0.018             -0.098              0.065   0.356        0.027          -0.057           0.119        9.899
+ meet     rtp drop:RTP loss/order      0.196          -0.000             -0.039              0.039   0.404       -0.022          -0.062           0.015        9.511
+ meet     rtp      drop:RTP other      0.178           0.018             -0.015              0.051   0.391       -0.009          -0.042           0.022        8.346
+ meet     rtp     drop:RTP jitter      0.200          -0.004             -0.034              0.024   0.404       -0.022          -0.053           0.008       10.578
+ meet     rtp        drop:all RTP      0.164           0.031             -0.035              0.100   0.276        0.107          -0.005           0.227        9.899
+ meet     rtp           perm:rate      0.053           0.142              0.073              0.237   0.124        0.258           0.178           0.352        2.911
+ meet     rtp    perm:packet size      0.164           0.031              0.005              0.061   0.342        0.040           0.005           0.077        7.279
+ meet     rtp  perm:inter-arrival      0.107           0.089              0.045              0.143   0.196        0.187           0.127           0.265        4.755
+ meet     rtp         perm:bursts      0.142           0.053              0.012              0.112   0.280        0.102           0.056           0.162        6.308
+ meet     rtp     perm:RTP frames      0.022           0.173              0.093              0.280   0.031        0.351           0.244           0.470        2.523
+ meet     rtp perm:RTP loss/order      0.200          -0.004             -0.031              0.020   0.382        0.000          -0.028           0.025        9.511
+ meet     rtp      perm:RTP other      0.187           0.009             -0.008              0.025   0.378        0.004          -0.025           0.035        8.249
+ meet     rtp     perm:RTP jitter      0.133           0.062              0.031              0.104   0.258        0.124           0.072           0.195        5.726
+teams   ipudp                full      0.124             NaN                NaN                NaN   0.167          NaN             NaN             NaN        8.158
+teams   ipudp           drop:rate      0.112           0.012             -0.013              0.034   0.162        0.005          -0.024           0.030        9.342
+teams   ipudp    drop:packet size      0.100           0.024             -0.001              0.053   0.132        0.035           0.005           0.068        8.470
+teams   ipudp  drop:inter-arrival      0.130          -0.006             -0.026              0.015   0.174       -0.008          -0.028           0.012        9.965
+teams   ipudp         drop:bursts      0.130          -0.006             -0.025              0.016   0.180       -0.014          -0.037           0.011       10.525
+teams   ipudp           perm:rate      0.011           0.114              0.072              0.157   0.011        0.156           0.109           0.203        0.685
+teams   ipudp    perm:packet size      0.027           0.097              0.058              0.138   0.039        0.127           0.083           0.172        2.055
+teams   ipudp  perm:inter-arrival      0.009           0.115              0.073              0.161   0.015        0.152           0.106           0.197        0.685
+teams   ipudp         perm:bursts      0.039           0.085              0.051              0.123   0.056        0.111           0.074           0.153        2.553
+teams     rtp                full      0.111             NaN                NaN                NaN   0.168          NaN             NaN             NaN        7.598
+teams     rtp           drop:rate      0.132          -0.021             -0.042             -0.002   0.188       -0.020          -0.050           0.007        8.968
+teams     rtp    drop:packet size      0.124          -0.014             -0.031              0.003   0.174       -0.006          -0.024           0.013        9.093
+teams     rtp  drop:inter-arrival      0.127          -0.017             -0.032             -0.003   0.176       -0.008          -0.028           0.012        8.408
+teams     rtp         drop:bursts      0.144          -0.033             -0.052             -0.014   0.195       -0.027          -0.051          -0.006        8.844
+teams     rtp     drop:RTP frames      0.111          -0.000             -0.024              0.026   0.152        0.017          -0.015           0.051        9.030
+teams     rtp drop:RTP loss/order      0.106           0.005             -0.014              0.022   0.144        0.024           0.003           0.044        8.719
+teams     rtp      drop:RTP other      0.115          -0.005             -0.026              0.017   0.165        0.003          -0.029           0.033        8.781
+teams     rtp     drop:RTP jitter      0.114          -0.003             -0.017              0.010   0.161        0.008          -0.006           0.021        8.096
+teams     rtp        drop:all RTP      0.124          -0.014             -0.048              0.023   0.167        0.002          -0.047           0.050        8.158
+teams     rtp           perm:rate      0.050           0.061              0.029              0.097   0.058        0.111           0.075           0.154        2.117
+teams     rtp    perm:packet size      0.061           0.050              0.027              0.077   0.080        0.088           0.060           0.121        3.488
+teams     rtp  perm:inter-arrival      0.062           0.048              0.026              0.075   0.089        0.079           0.050           0.113        3.924
+teams     rtp         perm:bursts      0.094           0.017              0.002              0.032   0.129        0.039           0.022           0.057        6.539
+teams     rtp     perm:RTP frames      0.018           0.092              0.053              0.139   0.023        0.145           0.101           0.198        1.682
+teams     rtp perm:RTP loss/order      0.105           0.006             -0.003              0.015   0.153        0.015           0.003           0.027        8.345
+teams     rtp      perm:RTP other      0.058           0.053              0.031              0.079   0.080        0.088           0.059           0.120        4.484
+teams     rtp     perm:RTP jitter      0.055           0.056              0.030              0.086   0.073        0.095           0.064           0.132        3.114

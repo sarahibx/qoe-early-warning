@@ -1,0 +1,25 @@
+{'rate': 13, 'packet size': 5, 'inter-arrival': 8, 'bursts': 6, 'RTP frames': 30, 'RTP loss/order': 20, 'RTP other': 11, 'RTP jitter': 5}
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+check against main grid: {'ours': {'events': 45, 'warned': 19, 'warned_dw3': 8, 'false_alarms': 22}, 'main_grid': {'events': 45, 'warned': 19, 'false_alarms': 22}, 'agrees': True}
+full                   share_ge3 0.178  recall 0.422  FA/h 10.7
+drop:rate              share_ge3 0.067  recall 0.267  FA/h 7.3
+drop:packet size       share_ge3 0.178  recall 0.422  FA/h 11.6
+drop:inter-arrival     share_ge3 0.178  recall 0.444  FA/h 8.2
+drop:bursts            share_ge3 0.178  recall 0.422  FA/h 10.2
+drop:RTP frames        share_ge3 0.200  recall 0.378  FA/h 12.1
+drop:RTP loss/order    share_ge3 0.156  recall 0.378  FA/h 10.2
+drop:RTP other         share_ge3 0.133  recall 0.378  FA/h 7.8
+drop:RTP jitter        share_ge3 0.156  recall 0.356  FA/h 8.2
+drop:all RTP           share_ge3 0.156  recall 0.267  FA/h 8.2
+perm:rate              share_ge3 0.067  recall 0.178  FA/h 2.9
+perm:packet size       share_ge3 0.133  recall 0.333  FA/h 9.2
+perm:inter-arrival     share_ge3 0.156  recall 0.244  FA/h 5.8
+perm:bursts            share_ge3 0.178  recall 0.333  FA/h 6.8
+perm:RTP frames        share_ge3 0.022  recall 0.044  FA/h 2.4
+perm:RTP loss/order    share_ge3 0.156  recall 0.378  FA/h 10.7
+perm:RTP other         share_ge3 0.178  recall 0.378  FA/h 10.7
+perm:RTP jitter        share_ge3 0.133  recall 0.289  FA/h 7.8

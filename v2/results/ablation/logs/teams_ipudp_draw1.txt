@@ -1,0 +1,16 @@
+{'rate': 13, 'packet size': 5, 'inter-arrival': 8, 'bursts': 6}
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+check against main grid: {'ours': {'events': 132, 'warned': 20, 'warned_dw3': 15, 'false_alarms': 26}, 'main_grid': {'events': 132, 'warned': 20, 'false_alarms': 26}, 'agrees': True}
+full                   share_ge3 0.114  recall 0.152  FA/h 8.1
+drop:rate              share_ge3 0.121  recall 0.152  FA/h 10.3
+drop:packet size       share_ge3 0.098  recall 0.136  FA/h 8.4
+drop:inter-arrival     share_ge3 0.152  recall 0.189  FA/h 10.3
+drop:bursts            share_ge3 0.136  recall 0.197  FA/h 10.0
+perm:rate              share_ge3 0.008  recall 0.008  FA/h 0.3
+perm:packet size       share_ge3 0.023  recall 0.038  FA/h 2.2
+perm:inter-arrival     share_ge3 0.008  recall 0.015  FA/h 0.6
+perm:bursts            share_ge3 0.030  recall 0.053  FA/h 2.2
