@@ -135,3 +135,10 @@ and an alarm cannot be placed before or after the start of the network impairmen
    stats sample behind label s can arrive up to 0.5 s after the decision time. The two versions bracket the
    assumption. Both are privileged references; no primary endpoint, hypothesis, rule or other method changes.
    Run 0 numbers are not affected (they are scratch).
+2. **2026-11-12: H1 control gap 15 s -> 5 s, with at least 5 control rows per call** (`30_h1_timing.py`). Reason:
+   infeasibility, found on the first H1 run. Calls with an onset are short (median length 38 / 56 / 50 s for Meet /
+   Teams / Webex; first onset at a median 20 / 34 / 23 s; episodes ~10 s, and 32% / 46% of Meet / Teams episodes
+   last until the end of the call), so rows at least 15 s from every episode leave a usable control period in 0 / 3 / 0
+   calls. The only H1 outcome seen before this change was that descriptive 3-call Teams value. The design stays
+   within-call; a 5 s gap keeps the control rows clear of the 3 s pre-onset window. A 10 s gap is reported as a
+   sensitivity run.
