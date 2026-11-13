@@ -1,0 +1,87 @@
+{
+  "created": "2026-11-13T13:24:24",
+  "git_commit": "94e9a57f4c4677a5cb716a299fa8bc83dc69cc19",
+  "git_dirty": true,
+  "argv": [
+    "29_combine_settings.py",
+    "--dir",
+    "results/sensitivity/shift0",
+    "--apps",
+    "meet",
+    "teams",
+    "webex",
+    "--draws",
+    "5",
+    "--label-shift",
+    "0"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "dir": "results/sensitivity/shift0",
+    "apps": [
+      "meet",
+      "teams",
+      "webex"
+    ],
+    "draws": 5,
+    "boot": 1000,
+    "label_shift": 0,
+    "settings": [
+      "ipudp",
+      "rtp"
+    ]
+  },
+  "cells": {
+    "meet/ipudp": {
+      "events": 50,
+      "calls_with_onset": 41,
+      "calls": 299
+    },
+    "meet/rtp": {
+      "events": 50,
+      "calls_with_onset": 41,
+      "calls": 299
+    },
+    "teams/ipudp": {
+      "events": 135,
+      "calls_with_onset": 88,
+      "calls": 289
+    },
+    "teams/rtp": {
+      "events": 135,
+      "calls_with_onset": 88,
+      "calls": 289
+    },
+    "webex/ipudp": {
+      "events": 24,
+      "calls_with_onset": 15,
+      "calls": 298
+    },
+    "webex/rtp": {
+      "events": 24,
+      "calls_with_onset": 15,
+      "calls": 298
+    }
+  },
+  "bootstrap": "call-level, seed 12345, same resampled calls in every draw and setting",
+  "primary_endpoint": "share_ge3, random_forest, h = 1, rule fa10 (PROTOCOL_V2.md section 7)"
+}

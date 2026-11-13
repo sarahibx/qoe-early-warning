@@ -2,7 +2,7 @@
 
 Reference plan for finishing the study after the main grid. The frozen protocol is
 [`v2/PROTOCOL_V2.md`](../v2/PROTOCOL_V2.md); this plan only fixes how its remaining steps are carried out. Anything
-added beyond the protocol is labelled **exploratory** here and in every report. Last updated 2026-11-12.
+added beyond the protocol is labelled **exploratory** here and in every report. Last updated 2026-11-13.
 
 ## 1. Where we are
 
@@ -13,7 +13,7 @@ added beyond the protocol is labelled **exploratory** here and in every report. 
 | 2. RTP main grid | **done** | `v2/results/main/settings_summary.csv`, `settings_pairwise.csv` |
 | 3. Feature-family ablation (Meet, Teams, both settings) | **done** | `v2/results/ablation/ablation.csv` |
 | 4. Transfer Meet ↔ Teams, IP/UDP | **done** | `v2/results/transfer/transfer.csv` |
-| 5. Sensitivity: decoded label, `--wmax 5`, label shift 0 / +2 | to do | `v2/results/sensitivity/` |
+| 5. Sensitivity: decoded label, `--wmax 5`, label shift 0 / +2 | **done** | `v2/results/sensitivity/` (`41_sensitivity_summary.py`) |
 | 6. Analyses: H1, timelines, label–network disagreement, trade-off, delivered warning, Webex | **done** | `v2/results/main/`, `v2/results/analysis/` (`40_small_analyses.py`) |
 | Exploratory: onset state before alarms (abrupt vs gradual) | done | `v2/results/main/pre_onset_state.csv` |
 
@@ -26,7 +26,9 @@ Every learned result so far passes two reproduction checks:
 - **Signal vs chance:** the model beats random alarms at the same budget for Meet and Teams at every horizon.
 - **H1:** supported for Meet and Teams. Webex is descriptive.
 - **H2:** supported for Meet. Not established for Teams (CI includes 0).
-- **H3:** no detectable added value of RTP for either app.
+- **H3:** no detectable added value of RTP for either app (Teams: sensitive to the label shift, see step 5).
+- **Sensitivity:** detection above chance and Meet H2 hold under all four variants. Teams H2 turns positive under
+  most variants (step 5).
 - **Ablation:** no single family is necessary. The trained model relies on rate and inter-arrival features (IP/UDP)
   and on RTP frame features (RTP). RTP loss/order contributes nothing.
 - **Transfer:** does not transfer in either direction at the primary operating point.
@@ -163,6 +165,55 @@ and to scoring?
 
 **Reporting rule.** A conclusion that flips sign or loses its CI under a variant is reported as sensitive to that
 choice. No variant replaces the primary analysis.
+
+**Result (done 2026-11-13).** Outputs are `results/sensitivity/<variant>/settings_{summary,pairwise}.csv` and the
+summary files `results/sensitivity/sensitivity_{summary,verdicts}.csv`.
+
+Checks:
+- all 120 runs exited 0;
+- each variant's protocol record differs from the main grid only in the intended field;
+- call sets are identical (meet 299, teams 289, webex 298);
+- each combine passed its single-protocol and call-set assertions.
+
+Onsets (Meet / Teams / Webex): main 45 / 132 / 21, shift 0 50 / 135 / 24, shift +2 42 / 128 / 18,
+decoded 48 / 125 / 27. Under the decoded label, Webex reaches 21 calls with an onset (CIs computed, still reported
+descriptively).
+
+Primary endpoint (share ≥ 3 s, IP/UDP / RTP, %):
+
+| Variant | Meet | Teams |
+|---|---|---|
+| main | 16.4 / 19.6 | 12.4 / 11.1 |
+| shift 0 | 16.8 / 21.2 | 11.1 / 13.2 |
+| shift +2 | 17.1 / 20.0 | 11.1 / 17.7 |
+| decoded | 22.5 / 16.2 | 9.6 / 13.9 |
+| wmax 5 | 5.3 / 3.1 | 3.9 / 4.4 |
+
+- **Model above chance: holds in every variant.** Every model CI excludes 0, and random alarms stay at 0–2%.
+- **wmax 5 caps the primary metric by design.** A ≥ 3 s warning then requires t ∈ {s + 5, s + 6}. Recall roughly
+  halves (Meet 27.6 → 14.7, Teams 16.7 → 7.1), consistent with a window half as long. All conclusions below are read
+  on recall as well.
+- **H2, Meet: holds in every variant and setting.** Model − traffic is +3.1 to +22.5 pts, all with CIs above 0.
+- **H2, Teams: sensitive, consistently in favour of the model.** The main grid is null (+5.6 [−0.5, 11.7] IP/UDP,
+  +4.2 [−2.2, 11.1] RTP).
+  - All 8 variant × setting estimates are positive (+3.9 to +11.4).
+  - Six have a CI above 0: RTP under every variant, and IP/UDP under shift 0 and wmax 5.
+  - Report as "not established at the primary analysis; positive under most alternative choices (uncorrected)".
+- **H3: the null holds for Meet.**
+  - The share ≥ 3 s CI includes 0 in every variant.
+  - Point estimates turn negative under wmax 5 (−2.2) and decoded (−6.2 [−14.0, 1.6]). An RTP loss is therefore no
+    more excluded than an RTP gain.
+  - Recall becomes positive under shift +2 (+15.2 [4.9, 27.6]).
+- **H3: sensitive for Teams under shift +2.**
+  - Share ≥ 3 s is +6.6 [2.0, 10.7] and recall +8.1 [3.0, 13.4].
+  - Recall is also positive under wmax 5 (+5.6 [1.3, 9.9]).
+  - This matches the Holm-surviving secondary (Teams, fa20, h = 5). RTP may help Teams when the label is aligned later
+    or at looser operating points. The primary-analysis bound of +2.3 pts depends on the alignment choice.
+- **Webex (descriptive):** the model is at 13–34% in every variant, and the traffic rule and random alarms are at 0%.
+
+**Summary for the paper.** H1-level detection and Meet H2 are robust to label definition, alignment and window
+length. Teams H2 and Teams H3 sit near their decision boundaries: the variants push both towards a positive effect,
+so the primary-analysis nulls should be stated as inconclusive rather than as evidence of no effect.
 
 ### Step 6: Remaining analyses (no new training)
 
