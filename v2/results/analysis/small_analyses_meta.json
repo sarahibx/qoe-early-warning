@@ -1,0 +1,35 @@
+{
+  "created": "2026-11-13T12:51:27",
+  "git_commit": "c8d9389bcb81e263fd5b3493fb0e54d2e02b83e8",
+  "git_dirty": true,
+  "argv": [
+    "40_small_analyses.py"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "bootstrap": 1000,
+  "bootstrap_seed": 12345,
+  "sources": [
+    "results/main/settings_summary.csv",
+    "results/main/pre_onset_state_onsets.csv",
+    "results/onsets_label_network_disagree.csv"
+  ]
+}

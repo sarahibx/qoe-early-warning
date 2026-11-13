@@ -14,7 +14,7 @@ added beyond the protocol is labelled **exploratory** here and in every report. 
 | 3. Feature-family ablation (Meet, Teams, both settings) | **done** | `v2/results/ablation/ablation.csv` |
 | 4. Transfer Meet ↔ Teams, IP/UDP | **done** | `v2/results/transfer/transfer.csv` |
 | 5. Sensitivity: decoded label, `--wmax 5`, label shift 0 / +2 | to do | `v2/results/sensitivity/` |
-| 6. Analyses: H1, timelines, label–network disagreement | H1 and timelines done; disagreement to do | `v2/results/main/` |
+| 6. Analyses: H1, timelines, label–network disagreement, trade-off, delivered warning, Webex | **done** | `v2/results/main/`, `v2/results/analysis/` (`40_small_analyses.py`) |
 | Exploratory: onset state before alarms (abrupt vs gradual) | done | `v2/results/main/pre_onset_state.csv` |
 
 Every learned result so far passes two reproduction checks:
@@ -87,6 +87,26 @@ Every learned result so far passes two reproduction checks:
 - **Meet:** fps declines from about t − 4 s, with packets, bytes, bursts and inter-arrival std departing from t − 2
   to t − 4 s.
 - Post-onset spikes come from a few calls with very stable control periods.
+
+### Step 6 analyses (done 2026-11-13, `40_small_analyses.py` → `v2/results/analysis/`)
+
+- **Label–network disagreement (16 onsets).** Removing the 11 Teams onsets changes nothing material:
+  - primary endpoint 12.4% → 12.6%;
+  - H2 +5.6 → +6.4 pts [−0.0, 12.5];
+  - H3 −1.4 → −2.0 [−5.7, 2.0];
+  - model − telemetry +8.8 → +9.6 [4.8, 14.5].
+  - In Webex the 5 flagged onsets account for most warned onsets: the random forest warns 32% of them vs 7.5% of
+    the other 16, and telemetry 56% vs 12.5%. This suggests they are label events visible in the fps history
+    (descriptive, 5 onsets).
+- **Trade-off figure** (`tradeoff.png`): share ≥ 3 s against the FA/h reached, at budgets 5/10/20 and valF1.
+  - Meet: both random forests lie above the telemetry, traffic and random curves at every budget.
+  - Teams: the model leads at low budgets, and the curves converge at ~40–80 FA/h.
+  - The random-alarm curve shows what high-budget operating points are worth: about 25–40% of onsets at
+    ~200 FA/h.
+- **Delivered warning** (`delivered_warning.png`): the share warned falls roughly linearly with the required
+  warning. Meet IP/UDP: 28% warned at all, 16% ≥ 3 s, 11% ≥ 5 s, 1% ≥ 8 s. Teams IP/UDP: 17%, 12%, 8%, 3%.
+- **Webex** (descriptive; 21 onsets in 14 calls): random forest 13% (IP/UDP) and 15% (RTP) at ~8–9 FA/h; telemetry
+  22–23%; traffic rule and random 0%. H1 −4.2 ms (10 calls, 40% positive).
 
 ## 2. Remaining steps
 

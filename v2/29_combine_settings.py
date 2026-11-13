@@ -53,10 +53,12 @@ def metric_arrays(pl, W):
 
 
 def load(d, app, setting, r, shift):
-    f = Path(d) / f"cv_in_lab_{app}_shift{shift}_{SETTINGS[setting]}_draw{r}_parts.pkl"
+    sh = f"_shift{shift}" if shift else ""                       # 05_cv_eval.py omits the shift from the tag at 0
+    f = Path(d) / f"cv_in_lab_{app}{sh}_{SETTINGS[setting]}_draw{r}_parts.pkl"
     with open(f, "rb") as fh:
         res = pickle.load(fh)
     assert res["draw"] == r and res["setting"] == setting and res["call_set"] == "rtp_eligible", f
+    assert res["label_shift"] == shift, f
     return res
 
 
