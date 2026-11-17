@@ -4,7 +4,8 @@
 # Fixed seeds throughout (fold draws 2000-2004, bootstrap 12345, see each *_meta.json); fold assignments are
 # rebuilt deterministically and saved to results/final/folds.csv by the last step. Per-call feature caches are built
 # from the raw files on first use. Steps whose outputs exist are skipped by the resumable runners.
-# Usage (from v2/): QOE_CACHE=<cache dir> PY=<python> bash reproduce_final.sh
+# Usage (from v2/): QOE_CACHE=<cache dir> PY=<python> [VCAML_DATA=<folder holding in_lab_data/>] bash reproduce_final.sh
+# The manifest (absolute paths, not in git) is built from VCAML_DATA when ../manifest.csv does not exist.
 set -euo pipefail
 PY="${PY:-python}"
 C="${QOE_CACHE:?set QOE_CACHE to the feature-cache directory}"
@@ -12,6 +13,11 @@ M=../manifest.csv
 export QOE_CACHE PY
 t0=$(date +%s)
 step() { echo "== $* ($(( $(date +%s) - t0 )) s)"; }
+
+if [ ! -f "$M" ]; then
+  step "manifest from the raw vcaml release"
+  "$PY" 00_make_manifest.py --data-root "${VCAML_DATA:?set VCAML_DATA (no ../manifest.csv)}" --out "$M"
+fi
 
 step "main grid (protocol v2, both settings) and five-draw summary"
 bash run_main_grid.sh ipudp
