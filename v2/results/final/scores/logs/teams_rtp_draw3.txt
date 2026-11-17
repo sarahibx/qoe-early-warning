@@ -1,0 +1,7 @@
+  teams rtp draw 3: fold 1/5 done
+  teams rtp draw 3: fold 2/5 done
+  teams rtp draw 3: fold 3/5 done
+  teams rtp draw 3: fold 4/5 done
+  teams rtp draw 3: fold 5/5 done
+saved teams_rtp_draw3 (59 s)
+verify vs main grid: 10404/10404 per-call results identical

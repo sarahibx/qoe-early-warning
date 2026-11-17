@@ -127,6 +127,7 @@ def run(a):
                                                warned_dw3=int(A["dw3"].sum()), false_alarms=int(A["fp"].sum()))
         stats[(T, "order")] = srt
         stats[(T, "scores")] = scores
+        stats[(T, "parts")] = {key: dict(pc) for key, pc in parts.items()}   # per-call results (43_cluster_bootstrap)
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT / f"transfer_draw{a.draw}.pkl", "wb") as fh:
         pickle.dump(dict(stats=stats, draw=a.draw), fh)

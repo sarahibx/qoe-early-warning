@@ -35,6 +35,7 @@ import qoe_common as Q
 cv = H.cv
 D = Path("results/main")
 B = 1000
+OUTD = D
 VARIANTS = [("random_forest", "ipudp"), ("random_forest", "rtp"), ("telemetry_rf_d0", "ipudp"),
             ("traffic_change", "ipudp")]
 CELLS = {"throughput level": "f1", "throughput variability": "cv", "latency level": "f3",
@@ -128,13 +129,21 @@ def regression(O):
 
 
 def main():
+    import argparse
+    global B, OUTD
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--boot", type=int, default=1000)
+    ap.add_argument("--out", default=str(D), help="output folder (results/final for the B = 2000 rerun, T9)")
+    a = ap.parse_args()
+    B, OUTD = a.boot, Path(a.out)
+    OUTD.mkdir(parents=True, exist_ok=True)
     O = load()
     T = cell_table(O)
-    T.to_csv(D / "onset_predictability.csv", index=False)
+    T.to_csv(OUTD / "onset_predictability.csv", index=False)
     R, n, nc = regression(O)
-    R.to_csv(D / "onset_predictability_regression.csv", index=False)
-    O.to_csv(D / "onset_predictability_onsets.csv", index=False)
-    (D / "onset_predictability_meta.json").write_text(json.dumps(Q.provenance(dict(
+    R.to_csv(OUTD / "onset_predictability_regression.csv", index=False)
+    O.to_csv(OUTD / "onset_predictability_onsets.csv", index=False)
+    (OUTD / "onset_predictability_meta.json").write_text(json.dumps(Q.provenance(dict(
         exploratory=True, bootstrap=B, bootstrap_seed=cv.BOOT_SEED, variants=VARIANTS, cells=CELLS,
         regression_onsets=n, regression_calls=nc, loss_nonzero_onsets=int((O.f5 > 0).sum()))), indent=2, default=str))
     pd.set_option("display.width", 250)

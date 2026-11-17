@@ -1,0 +1,7 @@
+  meet rtp draw 3: fold 1/5 done
+  meet rtp draw 3: fold 2/5 done
+  meet rtp draw 3: fold 3/5 done
+  meet rtp draw 3: fold 4/5 done
+  meet rtp draw 3: fold 5/5 done
+saved meet_rtp_draw3 (27 s)
+verify vs main grid: 10764/10764 per-call results identical

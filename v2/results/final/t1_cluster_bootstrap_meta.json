@@ -1,0 +1,76 @@
+{
+  "created": "2026-11-17T18:59:23",
+  "git_commit": "5ecb9ab6b980bf70ac3f6c15a9cb950acdbb6b85",
+  "git_dirty": true,
+  "argv": [
+    "43_cluster_bootstrap.py"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "T1",
+  "schemes": {
+    "call": 1000,
+    "profile": 2000,
+    "throughput": 2000,
+    "recording": 2000
+  },
+  "blocks": 30,
+  "bootstrap_seed": 12345,
+  "clusters": {
+    "meet": {
+      "call": {
+        "clusters": 299,
+        "calls": 299
+      },
+      "profile": {
+        "clusters": 299,
+        "calls": 299
+      },
+      "throughput": {
+        "clusters": 30,
+        "calls": 299
+      },
+      "recording": {
+        "clusters": 30,
+        "calls": 299
+      }
+    },
+    "teams": {
+      "call": {
+        "clusters": 289,
+        "calls": 289
+      },
+      "profile": {
+        "clusters": 289,
+        "calls": 289
+      },
+      "throughput": {
+        "clusters": 30,
+        "calls": 289
+      },
+      "recording": {
+        "clusters": 30,
+        "calls": 289
+      }
+    }
+  },
+  "wall_clock_s": 4.0
+}

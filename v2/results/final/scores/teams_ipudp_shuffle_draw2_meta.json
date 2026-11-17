@@ -1,0 +1,80 @@
+{
+  "created": "2026-11-17T18:55:20",
+  "git_commit": "42c9d3ff7d3be4af5dd3793ce7c769931e1bbcad",
+  "git_dirty": true,
+  "argv": [
+    "42_score_store.py",
+    "--app",
+    "teams",
+    "--setting",
+    "ipudp",
+    "--draw",
+    "2",
+    "--horizons",
+    "1",
+    "--shuffle",
+    "--cache",
+    "C:/Users/Dell/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "app": "teams",
+    "setting": "ipudp",
+    "draw": 2,
+    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "horizons": [
+      1
+    ],
+    "shuffle": true,
+    "verify": false
+  },
+  "seeds": {
+    "folds_and_random_scores": 2002,
+    "shuffle": [
+      3020,
+      3021,
+      3022,
+      3023,
+      3024
+    ]
+  },
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "features": 32,
+  "calls": 289,
+  "onsets": 132,
+  "budgets": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "wall_clock_s": 17.3
+}

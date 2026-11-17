@@ -1,0 +1,295 @@
+# Final-report experiments: results
+
+Plans: [`FINAL_EXPERIMENTS_PROTOCOL.md`](FINAL_EXPERIMENTS_PROTOCOL.md) (each batch committed before it was run).
+Primary setting unless stated: random forest, IP/UDP, h = 1 s, 10 FA/h, share of onsets warned >= 3 s; five-partition
+mean; 95% CIs from the profile-level bootstrap (B = 2000) from T1 onward. Percentages are shares of onsets; "pts" are
+percentage points. Tables: `v2/results/final/`. Provenance (commit, seeds, settings, wall-clock time) is in each
+`*_meta.json` next to the results.
+
+## Flags (results that contradict or qualify progress report 3)
+
+1. **Per-onset precedence is not established (T5).** The event study shows that the *average* byte rate (Teams) and
+   inter-arrival variability depart from their normal level several seconds before the frame rate. At the level of
+   individual onsets, neither feature leaves the call's normal range before the frame rate more often than the
+   reverse, in either application (all four primary tests: CI of P(traffic first) - P(fps first) includes 0). The
+   report's sentence "the frame rate stays at baseline until 1 s before onset; the byte rate departs ... 6 s before"
+   remains true of the averages but must not be read as a per-onset ordering.
+2. **The time-shift negative control cannot be evaluated for Meet (T3b).** Every Meet call that contains an onset is
+   37-38 s long and all Meet onsets lie between 15 and 34 s, so a +30 s shift removes every onset and a circular +30 s
+   shift moves onsets by a median of 2 s. A post hoc half-length circular shift (about 14 s) passes. Teams passes the
+   pre-registered versions. The shuffled-label control passes in both applications.
+3. **Part of the Meet warning arrives after the frame rate has started to fall (T4).** 16.4% of Meet onsets are warned
+   >= 3 s before the onset, but 11.1% >= 3 s before the first visible decline (frame rate below 90% of baseline).
+   Teams: 12.4% vs 11.5%.
+4. **Teams H1 depends on the cluster definition (T1).** The H1 interval for Teams includes 0 when calls are resampled
+   in blocks of similar throughput ([-0.6, 9.4] ms); unchanged under the profile-level and recording-order bootstraps.
+
+No result requires stopping the work: the negative controls show no signal from permuted labels, and every
+conclusion of Tables 1-2 is unchanged under profile-level intervals.
+
+## Batch 1
+
+| Task | Status |
+|---|---|
+| T1 profile-level bootstrap | Done. Every conclusion unchanged; one stricter check moves (Teams H1). |
+| T2 operating curve | Done. A nominal 1 FA/h budget cannot be met in 10-15 of 25 folds (see below); shares at 1.5-2.6 FA/h reached are stated with CIs. |
+| T3 negative controls | Done. Shuffled labels pass; time shift passes for Teams, not evaluable for Meet (post hoc replacement passes). |
+
+### T1. Cluster bootstrap
+
+Within an application each impairment profile is used by exactly one call (Meet 299, Teams 289 evaluated calls, each
+with its own profile), so the profile-level bootstrap is the call-level bootstrap with more resamples; the intervals
+differ only by resampling noise. Two stricter definitions resample 30 blocks of about 10 calls: calls of similar
+throughput (profile parameter f1), and calls recorded consecutively.
+
+| App | Quantity | Estimate | Call-level (reported) | Profile-level | Similar-throughput clusters | Recording-order clusters |
+|---|---|---|---|---|---|---|
+| Meet | network model, IP/UDP | 16.4 | [9.0, 24.9] | [8.8, 24.9] | [10.3, 22.8] | [8.3, 26.7] |
+| Meet | network model, RTP | 19.6 | [11.6, 30.0] | [11.2, 29.4] | [12.6, 27.7] | [12.2, 28.1] |
+| Meet | receiver frame-rate history | 7.6 | [2.9, 14.0] | [2.7, 13.9] | [2.4, 12.9] | [3.2, 13.0] |
+| Meet | traffic-change rule | 0.0 | [0.0, 0.0] | [0.0, 0.0] | [0.0, 0.0] | [0.0, 0.0] |
+| Meet | random alarms | 1.3 | [0.0, 3.0] | [0.0, 3.2] | [0.0, 3.2] | [0.0, 3.0] |
+| Meet | model − random alarms | 15.1 | [7.1, 23.8] | [6.9, 23.8] | [8.4, 21.7] | [6.8, 25.7] |
+| Meet | H2: model − traffic rule (IP/UDP) | 16.4 | [9.0, 24.9] | [8.8, 24.9] | [10.3, 22.8] | [8.3, 26.7] |
+| Meet | H2: model − traffic rule (RTP) | 19.6 | [11.6, 30.0] | [11.2, 29.4] | [12.6, 27.7] | [12.2, 28.1] |
+| Meet | H3: RTP − IP/UDP | 3.1 | [-3.5, 10.0] | [-3.3, 10.0] | [-2.9, 10.0] | [-5.3, 10.9] |
+| Meet | model − frame-rate history | 8.9 | [0.9, 17.1] | [0.6, 17.0] | [3.0, 13.9] | [0.5, 17.6] |
+| Meet | H1: pre-onset − control inter-arrival std | 4.2 ms | [1.4, 6.8] | [1.4, 7.0] | [1.6, 6.9] | [1.8, 6.8] |
+| Meet | transfer: in-app | 20.4 | [11.5, 30.8] | [11.2, 31.1] | [12.8, 28.4] | [9.4, 34.1] |
+| Meet | transfer: cross-app | 3.1 | [0.9, 6.0] | [0.9, 6.0] | [1.2, 5.0] | [1.1, 5.9] |
+| Meet | transfer − in-app | -17.3 | [-27.9, -8.4] | [-27.4, -8.2] | [-24.8, -10.3] | [-31.4, -6.0] |
+| Teams | network model, IP/UDP | 12.4 | [7.9, 17.3] | [8.0, 17.4] | [7.5, 16.8] | [7.8, 17.1] |
+| Teams | network model, RTP | 11.1 | [7.0, 15.8] | [7.0, 15.9] | [5.9, 15.3] | [6.4, 16.0] |
+| Teams | receiver frame-rate history | 3.6 | [1.9, 5.7] | [1.8, 5.7] | [1.3, 6.0] | [1.7, 5.7] |
+| Teams | traffic-change rule | 6.8 | [2.9, 11.0] | [2.9, 11.0] | [3.2, 10.2] | [3.3, 10.6] |
+| Teams | random alarms | 1.2 | [0.5, 2.1] | [0.5, 2.1] | [0.4, 2.4] | [0.5, 2.0] |
+| Teams | model − random alarms | 11.2 | [6.7, 16.2] | [6.7, 16.4] | [5.7, 16.1] | [6.4, 16.1] |
+| Teams | H2: model − traffic rule (IP/UDP) | 5.6 | [-0.5, 11.7] | [-0.5, 11.9] | [-0.2, 11.4] | [-1.4, 11.9] |
+| Teams | H2: model − traffic rule (RTP) | 4.2 | [-2.2, 11.1] | [-2.0, 11.2] | [-0.2, 8.2] | [-3.0, 11.0] |
+| Teams | H3: RTP − IP/UDP | -1.4 | [-4.8, 2.3] | [-5.2, 2.5] | [-5.9, 2.8] | [-4.3, 2.1] |
+| Teams | model − frame-rate history | 8.8 | [4.0, 13.5] | [4.2, 13.6] | [3.4, 13.3] | [4.7, 12.7] |
+| Teams | H1: pre-onset − control inter-arrival std | 3.9 ms | [0.5, 7.7] | [0.2, 7.7] | **[-0.6, 9.4] changed** | [0.2, 7.7] |
+| Teams | transfer: in-app | 12.4 | [8.3, 16.6] | [8.5, 16.8] | [7.7, 16.5] | [8.0, 16.8] |
+| Teams | transfer: cross-app | 3.8 | [1.8, 6.2] | [1.8, 6.2] | [1.5, 6.3] | [1.8, 5.9] |
+| Teams | transfer − in-app | -8.6 | [-13.0, -4.7] | [-13.2, -4.6] | [-12.7, -4.0] | [-13.5, -3.9] |
+
+Checks: the B = 1000 call-level bootstrap reproduces every reported interval exactly, except H1, whose reported
+interval resampled only the usable calls (here all evaluated calls are resampled; both are call-level). The transfer
+experiment was re-run to save per-call results and reproduced `transfer.csv` exactly.
+
+### T2. Operating curve
+
+Figures: `t2_operating_curve_meet.png`, `t2_operating_curve_teams.png`; table: `t2_operating_curve.csv` (all methods,
+h = 1, 3, 5, five budgets) and `t2_operating_curve_diffs.csv`. The 10 FA/h cells reproduce the main grid exactly.
+
+**Low budgets are limited by the threshold grid.** The protocol's candidate thresholds end at the 99.95th percentile
+of the validation scores; at a nominal 1 FA/h no candidate meets the budget in 10 (Meet) and 13 (Teams) of 25 folds,
+and the highest candidate is used. For Meet the 1 and 2 FA/h rules therefore coincide. The lowest false-alarm rates
+reached on test calls are 2.6 FA/h (Meet) and 1.5 FA/h (Teams).
+
+h = 1 s, share warned >= 3 s [95% CI] at the FA/h reached on test calls:
+
+| Validation budget | Meet: IP/UDP model | Meet: RTP model | Meet: traffic rule | Meet: random | Teams: IP/UDP model | Teams: RTP model | Teams: traffic rule | Teams: random |
+|---|---|---|---|---|---|---|---|---|
+| 1 FA/h | 6.2 [2.3, 10.7] at 2.6 | 8.4 [3.5, 14.4] at 2.3 | 0.0 at 3.5 | 1.3 at 4.3 | 5.3 [3.0, 7.9] at 1.5 | 3.9 [2.0, 6.5] at 2.2 | 3.8 [1.0, 6.9] at 2.5 | 0.6 at 3.3 |
+| 2 FA/h | 6.2 [2.3, 10.7] at 2.6 | 8.4 [3.5, 14.4] at 2.3 | 0.0 at 3.5 | 1.3 at 4.3 | 6.5 [3.9, 9.5] at 2.4 | 4.8 [2.6, 7.5] at 3.4 | 3.9 [1.0, 7.2] at 2.9 | 0.6 at 3.3 |
+| 5 FA/h | 12.4 [5.8, 19.6] at 6.2 | 14.7 [7.2, 23.3] at 5.9 | 0.0 at 3.9 | 1.3 at 4.3 | 9.4 [5.8, 13.4] at 5.0 | 8.9 [5.5, 13.3] at 6.4 | 5.0 [1.8, 8.4] at 4.6 | 1.1 at 5.5 |
+| 10 FA/h | 16.4 [8.8, 24.9] at 9.9 | 19.6 [11.2, 29.4] at 9.3 | 0.0 at 3.9 | 1.3 at 5.1 | 12.4 [8.0, 17.4] at 8.2 | 11.1 [7.0, 15.9] at 7.6 | 6.8 [2.9, 11.0] at 8.1 | 1.2 at 6.0 |
+| 20 FA/h | 24.0 [13.3, 35.7] at 15.5 | 26.7 [16.1, 38.7] at 17.1 | 0.0 at 6.4 | 1.8 at 7.7 | 17.4 [12.5, 22.9] at 15.9 | 22.4 [16.4, 29.3] at 15.0 | 8.8 [4.4, 13.7] at 14.8 | 2.4 at 13.6 |
+
+- At the lowest operating point the IP/UDP model warns 6.2% of Meet onsets (2.6 FA/h) and 5.3% of Teams onsets
+  (1.5 FA/h) at least 3 s ahead; both exceed random alarms (Meet +4.9 pts [0.4, 9.6]; Teams +4.7 [2.3, 7.3]).
+- Against the traffic rule, the Meet advantage holds at every budget (+6.2 [2.3, 10.7] at the lowest); for Teams no
+  budget gives an interval excluding 0 at h = 1 (H2 Teams remains not established across the curve).
+- RTP - IP/UDP includes 0 at every low budget.
+- At h = 3 and 5 s the low-budget shares fall to 3-5%; Meet model - random no longer excludes 0 there.
+
+### T3. Negative controls (fa10, h = 1)
+
+| Control | Meet | Teams | Verdict |
+|---|---|---|---|
+| Model (reference) | 16.4 [8.8, 24.9] | 12.4 [8.0, 17.4] | |
+| Random alarms (reference) | 1.3 [0.0, 3.2] | 1.2 [0.5, 2.1] | |
+| (a) Shuffled training labels | 0.0 [0.0, 0.0] | 1.5 [0.5, 2.7]; − random +0.3 [-1.1, 1.7] | pass, pass |
+| (b) +30 s shift (onsets leaving the call dropped) | no onset remains | 1.8 [0.0, 4.4] on 33 onsets; random 0.6 | not evaluable, pass |
+| (b) circular +30 s shift | 16.9 (invalid: median displacement 2 s) | 2.4 [0.9, 4.3]; random 0.9; diff +1.5 [-0.3, 3.5] | invalid, pass |
+| (b3) circular half-length shift (post hoc) | 4.4 [1.0, 8.1]; random 0.9; diff +3.6 [-0.5, 7.6] | 3.6 [1.4, 6.0]; random 1.1; diff +2.6 [0.3, 5.1] | pass, narrow fail |
+
+- Training on permuted labels gives chance-level warning in both applications: the pipeline does not create signal.
+- Moving onsets away from their true times collapses the warned share from 12.4% to 1.8-3.6% in Teams and from 16.4%
+  to 4.4% in Meet: the credited alarms are tied to the actual onset times. The small residual above chance in the
+  half-length shift (Teams, CI just above 0) is expected, because the model's alarms concentrate in calls whose
+  traffic is degraded, and those calls hold several onsets.
+- A second post hoc control (onset lists permuted between test calls of the same length) was uninformative and is not
+  used: within a test fold most Teams call lengths are unique (42 of 87 calls kept their own onsets) and Meet onset
+  times differ by a median of only 5 s between calls.
+
+## Batch 2
+
+| Task | Status |
+|---|---|
+| T4 warning relative to the decline start | Done. |
+| T5 per-onset precedence | Done. Precedence not established in any primary test (flag 1). Event study redrawn with B = 2000 (unchanged). |
+
+### T4. Warning relative to the first deterioration
+
+Visible deterioration before the onset (D = onset - decline start, frame rate below 90% of baseline):
+
+| | Meet (45 onsets) | Teams (132 onsets) |
+|---|---|---|
+| D = 0 / 1 / 2 / 3 / 4 / 6 s | 15 / 9 / 9 / 8 / 3 / 1 | 84 / 29 / 7 / 6 / 6 / 0 |
+| median D; share D >= 1 s; share D >= 3 s | 1 s; 67%; 27% | 0 s; 36%; 9% |
+| walk-back stopped by a gap, startup or earlier episode | 8 | 14 |
+
+Share of onsets warned, five-partition mean [95% CI]:
+
+| Method | App | >= 3 s before onset | >= 0 s before decline | >= 1 s before decline | >= 3 s before decline |
+|---|---|---|---|---|---|
+| Network model, IP/UDP | Meet | 16.4 [8.8, 24.9] | 20.0 [11.6, 28.7] | 18.7 [10.6, 27.0] | 11.1 [5.0, 18.2] |
+| Network model, IP/UDP + RTP | Meet | 19.6 [11.2, 29.4] | 25.8 [16.2, 36.8] | 19.1 [10.9, 28.6] | 13.3 [6.2, 22.0] |
+| Random alarms | Meet | 1.3 | 1.3 | 1.3 | 0.9 |
+| Network model, IP/UDP | Teams | 12.4 [8.0, 17.4] | 16.5 [11.8, 21.6] | 14.8 [10.4, 19.8] | 11.5 [7.3, 16.3] |
+| Network model, IP/UDP + RTP | Teams | 11.1 [7.0, 15.9] | 16.4 [11.6, 22.1] | 14.8 [10.3, 20.2] | 9.2 [5.6, 13.6] |
+| Traffic-change rule | Teams | 6.8 [2.9, 11.0] | 9.5 [4.9, 14.5] | 9.5 [4.9, 14.5] | 6.8 [2.9, 11.0] |
+| Random alarms | Teams | 1.2 | 1.5 | 1.1 | 1.1 |
+
+About two-thirds of the Meet warnings counted as >= 3 s ahead (11.1 of 16.4) also come >= 3 s before any visible
+decline; in Teams almost all do (11.5 of 12.4), because Teams onsets are mostly abrupt (D = 0 for 64%). Measured
+against the decline start, the model still warns 11% of onsets in both applications >= 3 s before the video visibly
+degrades. (The ">= 0 s before decline" share exceeds the onset-based share because it also counts warnings of 1-3 s
+before an onset that is preceded by a gradual decline.)
+
+### T5. Per-onset precedence
+
+Onsets with a usable control period: Meet 27 (23 calls), Teams 126 (85 calls). A sustained departure is a run of
+out-of-range rows (outside the call's 5th-95th percentile control range) ending just before the onset.
+
+| App | Feature | Mean lead (s) | Traffic first / fps first / tie | P(traffic first) − P(fps first) | Holm p |
+|---|---|---|---|---|---|
+| Meet | byte rate | +0.41 [-0.19, 1.04] | 22% / 22% / 56% | 0.00 [-0.27, 0.25] | 1.0 |
+| Meet | inter-arrival std | +0.15 [-0.56, 0.91] | 22% / 33% / 44% | -0.11 [-0.42, 0.17] | 1.0 |
+| Teams | byte rate | +0.13 [-0.35, 0.61] | 27% / 20% / 53% | +0.07 [-0.06, 0.21] | 1.0 |
+| Teams | inter-arrival std | -0.34 [-0.84, 0.18] | 18% / 25% / 57% | -0.06 [-0.19, 0.07] | 1.0 |
+
+- Median lead is 0 s in every cell. Before about half of the onsets neither traffic nor frame rate has left its normal
+  range (ties); sustained departures of >= 1 s occur before 56% (Meet) and 39% (Teams) of onsets for the byte rate,
+  37% / 31% for inter-arrival std and 48% / 37% for the frame rate itself.
+- Secondary: "either feature" (the earlier of the two) precedes the frame rate in Teams, +0.15 [0.03, 0.29]; the
+  first-exit version shows no precedence (Teams inter-arrival std leans the other way, mean lead -1.0 s [-1.9, -0.0]).
+- **Reading.** The average pre-onset shift in traffic seen in the event study is real (the event-study bands with
+  B = 2000 are unchanged: Teams byte rate from -6 s, inter-arrival std from -3 s; Meet -2 to -4 s), but it is a small
+  shift spread over many onsets, not a per-onset departure that reliably precedes the frame rate. H1 as registered
+  (pre-onset inter-arrival variability above control) stands; "the network moves first" in a per-onset sense is not
+  supported.
+
+## Batch 3
+
+| Task | Status |
+|---|---|
+| T6 temporal baselines | Done (CUSUM and GRU). |
+| T7 model families and settings | Done (no new training; settings table written). |
+
+### T6. Temporal baselines (fa10, h = 1)
+
+| App | Method | Share >= 3 s | Recall | FA/h reached | − random forest | − random |
+|---|---|---|---|---|---|---|
+| Meet | random forest | 16.4 [8.8, 24.9] | 27.6 | 9.9 | | +15.1 |
+| Meet | CUSUM (byte drop, inter-arrival rise) | 0.0 [0.0, 0.0] | 0.9 | 9.5 | -16.4 [-24.9, -8.8] | -1.3 [-3.2, 0.0] |
+| Meet | GRU over the last 11 s | 8.0 [3.9, 12.9] | 11.6 | 7.3 | -8.4 [-16.4, -1.0] | +6.7 [2.0, 11.8] |
+| Teams | random forest | 12.4 [8.0, 17.4] | 16.7 | 8.2 | | +11.2 |
+| Teams | CUSUM | 0.6 [0.0, 1.7] | 1.1 | 6.4 | -11.8 [-17.0, -7.1] | -0.6 [-1.7, 0.5] |
+| Teams | GRU | 3.6 [2.0, 5.4] | 6.1 | 9.0 | -8.8 [-13.8, -4.4] | +2.4 [0.6, 4.3] |
+
+- A change-point detector on the two traffic series is at chance level in both applications.
+- The sequence model learns some signal (above chance in both) but is clearly worse than the random forest. Early
+  stopping selected an early epoch in most folds (best epoch 1-7 in 40 of 50), so the GRU overfits the training
+  calls quickly; no setting was changed after seeing this.
+- Neither baseline beats the random forest. Within the tested families, a model that sees the raw 11 s sequence does
+  not extract more warning than a random forest on per-second summary features; this is consistent with the limit
+  lying in the signal, but does not prove it.
+
+### T7. Model families (fa10, h = 1; settings fixed, never tuned)
+
+| App | Setting | Model | Share >= 3 s | − random | H2: − traffic rule | H3: RTP − IP/UDP |
+|---|---|---|---|---|---|---|
+| Meet | IP/UDP | random forest | 16.4 [8.8, 24.9] | +15.1 [6.9, 23.8] | +16.4 [8.8, 24.9] | |
+| Meet | IP/UDP | logistic regression | 8.9 [2.8, 16.5] | +7.6 [1.0, 15.2] | +8.9 [2.8, 16.5] | |
+| Meet | IP/UDP | gradient boosting | 13.8 [6.5, 21.7] | +12.4 [5.0, 20.5] | +13.8 [6.5, 21.7] | |
+| Meet | RTP | random forest | 19.6 [11.2, 29.4] | +18.2 [9.8, 27.8] | +19.6 [11.2, 29.4] | +3.1 [-3.3, 10.0] |
+| Meet | RTP | logistic regression | 4.4 [0.8, 9.4] | +3.1 [-1.2, 8.3] | +4.4 [0.8, 9.4] | -4.4 [-10.2, 0.0] |
+| Meet | RTP | gradient boosting | 20.9 [13.1, 29.5] | +19.6 [11.8, 28.2] | +20.9 [13.1, 29.5] | **+7.1 [0.5, 14.1]** |
+| Teams | IP/UDP | random forest | 12.4 [8.0, 17.4] | +11.2 [6.7, 16.4] | +5.6 [-0.5, 11.9] | |
+| Teams | IP/UDP | logistic regression | 7.4 [3.6, 11.5] | +6.2 [2.2, 10.4] | +0.6 [-2.9, 3.9] | |
+| Teams | IP/UDP | gradient boosting | 10.8 [7.2, 14.8] | +9.5 [5.9, 13.7] | +3.9 [-1.8, 9.9] | |
+| Teams | RTP | random forest | 11.1 [7.0, 15.9] | +9.8 [5.7, 14.8] | +4.2 [-2.0, 11.2] | -1.4 [-5.2, 2.5] |
+| Teams | RTP | logistic regression | 7.7 [4.4, 11.8] | +6.5 [2.9, 10.8] | +0.9 [-3.3, 5.0] | +0.3 [-2.9, 3.8] |
+| Teams | RTP | gradient boosting | 12.6 [9.0, 16.6] | +11.4 [7.5, 15.6] | **+5.8 [0.6, 11.4]** | +1.8 [-1.3, 5.1] |
+
+- **Detection above chance** holds for all three families in both applications, except logistic regression with RTP
+  features in Meet. **Meet H2** holds for all families and settings. **Teams H2** is not established for any family
+  with IP/UDP features; with RTP features gradient boosting gives +5.8 [0.6, 11.4].
+- **H3 depends on the family for Meet:** gradient boosting gains +7.1 pts [0.5, 14.1] from RTP headers, the random
+  forest +3.1 [-3.3, 10.0], logistic regression -4.4 [-10.2, 0.0]. The registered H3 test (random forest) stays null;
+  the paper should say that a gain from RTP is seen for one secondary model.
+- The two tree ensembles are statistically indistinguishable (gradient boosting - random forest: Meet -2.7
+  [-8.1, 2.2] IP/UDP, +1.3 [-3.6, 6.2] RTP; Teams -1.7 [-4.5, 0.7], +1.5 [-1.1, 4.0]); logistic regression is lower.
+
+Settings (`t7_model_settings.csv`): random forest 200 trees, no depth limit, min 5 samples per leaf, min 2 per split,
+sqrt(features) per split, bootstrap, balanced-subsample class weights, Gini, seed 0; logistic regression on
+standardised features, L2 (l1_ratio 0), C = 1, lbfgs, 2000 iterations, balanced class weights; gradient boosting 150
+iterations, learning rate 0.1, 31 leaves, no depth limit, min 20 samples per leaf, no L2 penalty, no early stopping,
+balanced class weights, seed 0.
+
+## Batch 4
+
+| Task | Status |
+|---|---|
+| T8 error analysis | Done, with one post hoc check (labelled). |
+| T9 stratification by impairment type | Partly done: categorical impairment types do not exist in vcaml (confirmed from the paper); stratification by the continuous profile parameters done. |
+
+### T8. Error analysis (five partitions; onset-partition pairs)
+
+Onsets: warned >= 3 s 16.4% / late 11.1% / missed 72.4% (Meet); 12.4% / 4.2% / 83.3% (Teams).
+
+| Attribute (mean) | Meet warned | Meet missed | Warned − missed [CI] | Teams warned | Teams missed | Warned − missed [CI] |
+|---|---|---|---|---|---|---|
+| depth (min fps / baseline) | 0.17 | 0.26 | **-0.09 [-0.19, -0.00]** | 0.08 | 0.13 | -0.04 [-0.11, 0.03] |
+| episode duration (s) | 13.4 | 10.2 | +3.2 [-0.1, 7.0] | 4.9 | 9.0 | **-4.1 [-5.9, -2.4]** |
+| baseline fps | 18.2 | 19.5 | -1.3 [-5.0, 1.8] | 17.3 | 16.8 | +0.5 [-1.5, 2.5] |
+| byte change before onset | -31% | -20% | **-10 pts [-18, -4]** | -13% | -10% | -2 pts [-11, 6] |
+| inter-arrival std change before onset | +50% | +60% | -9 pts [-69, 31] | +75% | +45% | +30 pts [-31, 102] |
+| profile throughput mean (kbps) | 3970 | 3329 | +641 [-1282, 2744] | 1009 | 1186 | -177 [-984, 990] |
+| profile throughput variability (sd / mean) | 0.24 | 0.34 | **-0.10 [-0.18, -0.02]** | 0.48 | 0.51 | -0.03 [-0.16, 0.11] |
+| profile latency (ms) | 328 | 240 | +88 [-25, 208] | 163 | 229 | -66 [-143, 27] |
+
+- **Meet:** warned onsets are deeper, are preceded by a larger byte-rate drop (-31% vs -20%), and occur under less
+  variable throughput. Missed Meet onsets are shallower and come out of noisier traffic.
+- **Teams:** warned onsets are shorter episodes (4.9 vs 9.0 s); no traffic attribute separates warned from missed.
+  Many Teams onsets are complete freezes (median depth 0).
+- **False alarms** (Meet 20.4, Teams 26.2 per partition): 79% (Meet) and 52% (Teams) occur in calls that never have an
+  onset; 12% / 19% fall shortly before an onset they did not get credit for; 5% (Teams) follow an episode. They are
+  triggered by byte-rate drops: the byte rate at a false alarm is 18% (Meet) and 14% (Teams) below its recent median,
+  against 21-24% above at other seconds (difference -39 pts [-44, -34] and -37 pts [-66, -21]).
+- **Post hoc** (`51_fa_followup.py`, decided after viewing the examples): 58% [42, 74] of Meet and 27% [15, 40] of
+  Teams false alarms are followed within 2-11 s by a frame-rate drop of >= 40% for >= 2 s that the onset rule does not
+  count (for example because the baseline is below 10 fps), against 12% and 14% of ordinary seconds. Many false alarms
+  therefore anticipate real but uncounted degradations; the reported false-alarm rates are conservative.
+- Example timelines (Teams, chosen at random with seed 7): `t8_example_warned.png` (alarm 7 s before a collapse during
+  a partial recovery), `t8_example_missed.png` (a 2 s dip with no traffic signature), `t8_example_false_alarm.png`
+  (alarm 12 s before a freeze that the onset rule ignores because the baseline is under 10 fps).
+
+### T9. Impairment parameters
+
+vcaml generates in-lab conditions from M-Lab NDT speed-test traces (throughput drawn each second from a normal
+distribution with the trace's mean and variance; latency and loss follow the trace); the paper defines no categorical
+impairment types such as gradual or abrupt. Stratification by tertiles of the per-call parameters (random forest,
+IP/UDP; exploratory, 16 contrasts, no correction), share warned >= 3 s:
+
+- **Teams:** onsets under low latency (< 55 ms) and low latency variability are warned more often: 21.4% vs 8.9%
+  (high - low latency -12.5 pts [-24.5, -0.3]) and 23.0% vs 7.7% (high - low variability -15.3 [-26.7, -4.3]).
+  Throughput level and variability show no difference.
+- **Meet:** no contrast excludes 0 (with 13-17 onsets per tertile); the largest is throughput variability (low 28.0%
+  vs high 11.8%, -16.2 [-34.4, 5.4]), matching the T8 finding.
+- Pooled regression (both apps): no parameter has an odds ratio that excludes 1.
+
+Table: `results/final/t9_stratification/onset_predictability.csv`.

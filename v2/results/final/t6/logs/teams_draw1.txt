@@ -1,0 +1,6 @@
+  teams draw 1 fold 1/5: GRU 14 epochs (best 9)
+  teams draw 1 fold 2/5: GRU 7 epochs (best 2)
+  teams draw 1 fold 3/5: GRU 8 epochs (best 3)
+  teams draw 1 fold 4/5: GRU 7 epochs (best 2)
+  teams draw 1 fold 5/5: GRU 9 epochs (best 4)
+saved teams draw 1 (19 s)

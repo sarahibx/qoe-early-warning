@@ -1,0 +1,6 @@
+  meet draw 2 fold 1/5: GRU 10 epochs (best 5)
+  meet draw 2 fold 2/5: GRU 11 epochs (best 6)
+  meet draw 2 fold 3/5: GRU 15 epochs (best 10)
+  meet draw 2 fold 4/5: GRU 11 epochs (best 6)
+  meet draw 2 fold 5/5: GRU 16 epochs (best 11)
+saved meet draw 2 (31 s)

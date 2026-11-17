@@ -1,0 +1,229 @@
+scope,factor,level,method,setting,onsets,calls,share_ge3,lo,hi,cut
+meet,throughput level,low,random_forest,ipudp,15.0,12.0,0.12000000000000001,0.022222222222222223,0.2667647058823524,2005 / 4448
+meet,throughput level,mid,random_forest,ipudp,16.0,12.0,0.1875,0.04285714285714286,0.3333333333333333,2005 / 4448
+meet,throughput level,high,random_forest,ipudp,14.0,13.0,0.18571428571428572,0.05598888888888889,0.3530065359477121,2005 / 4448
+meet,throughput level,high - low,random_forest,ipudp,,,0.06571428571428571,-0.11246498599439783,0.2529420518207283,
+meet,throughput level,low,random_forest,rtp,15.0,12.0,0.17333333333333337,0.06916666666666667,0.3111111111111111,2005 / 4448
+meet,throughput level,mid,random_forest,rtp,16.0,12.0,0.1875,0.038080357142857145,0.4,2005 / 4448
+meet,throughput level,high,random_forest,rtp,14.0,13.0,0.2285714285714286,0.08333333333333333,0.430833333333333,2005 / 4448
+meet,throughput level,high - low,random_forest,rtp,,,0.055238095238095225,-0.141576388888889,0.2795,
+meet,throughput level,low,telemetry_rf_d0,ipudp,15.0,12.0,0.13333333333333333,0.018181818181818184,0.26316985645933005,2005 / 4448
+meet,throughput level,mid,telemetry_rf_d0,ipudp,16.0,12.0,0.1875,0.07496710526315789,0.32730519480519465,2005 / 4448
+meet,throughput level,high,telemetry_rf_d0,ipudp,14.0,13.0,0.05714285714285715,0.0,0.1455681818181812,2005 / 4448
+meet,throughput level,high - low,telemetry_rf_d0,ipudp,,,-0.07619047619047618,-0.22666666666666666,0.06666666666666667,
+meet,throughput level,low,traffic_change,ipudp,15.0,12.0,0.0,0.0,0.0,2005 / 4448
+meet,throughput level,mid,traffic_change,ipudp,16.0,12.0,0.0,0.0,0.0,2005 / 4448
+meet,throughput level,high,traffic_change,ipudp,14.0,13.0,0.0,0.0,0.0,2005 / 4448
+meet,throughput level,high - low,traffic_change,ipudp,,,0.0,0.0,0.0,
+meet,throughput variability,low,random_forest,ipudp,15.0,12.0,0.28,0.12216666666666667,0.43636363636363634,0.21 / 0.32
+meet,throughput variability,mid,random_forest,ipudp,13.0,12.0,0.0923076923076923,0.0125,0.2,0.21 / 0.32
+meet,throughput variability,high,random_forest,ipudp,17.0,13.0,0.11764705882352941,0.01816205533596838,0.2727272727272727,0.21 / 0.32
+meet,throughput variability,high - low,random_forest,ipudp,,,-0.16235294117647062,-0.3440666666666667,0.054363636363636385,
+meet,throughput variability,low,random_forest,rtp,15.0,12.0,0.26666666666666666,0.10513157894736842,0.4857142857142857,0.21 / 0.32
+meet,throughput variability,mid,random_forest,rtp,13.0,12.0,0.15384615384615388,0.08,0.23343137254901958,0.21 / 0.32
+meet,throughput variability,high,random_forest,rtp,17.0,13.0,0.16470588235294117,0.028571428571428574,0.36928571428571394,0.21 / 0.32
+meet,throughput variability,high - low,random_forest,rtp,,,-0.10196078431372549,-0.35953571428571435,0.15557189542483651,
+meet,throughput variability,low,telemetry_rf_d0,ipudp,15.0,12.0,0.23999999999999996,0.12628289473684212,0.38461538461538464,0.21 / 0.32
+meet,throughput variability,mid,telemetry_rf_d0,ipudp,13.0,12.0,0.07692307692307693,0.0,0.2,0.21 / 0.32
+meet,throughput variability,high,telemetry_rf_d0,ipudp,17.0,13.0,0.07058823529411766,0.0,0.16000000000000003,0.21 / 0.32
+meet,throughput variability,high - low,telemetry_rf_d0,ipudp,,,-0.16941176470588232,-0.3280035166240409,-0.0222222222222222,
+meet,throughput variability,low,traffic_change,ipudp,15.0,12.0,0.0,0.0,0.0,0.21 / 0.32
+meet,throughput variability,mid,traffic_change,ipudp,13.0,12.0,0.0,0.0,0.0,0.21 / 0.32
+meet,throughput variability,high,traffic_change,ipudp,17.0,13.0,0.0,0.0,0.0,0.21 / 0.32
+meet,throughput variability,high - low,traffic_change,ipudp,,,0.0,0.0,0.0,
+meet,latency level,low,random_forest,ipudp,16.0,13.0,0.12499999999999999,0.0,0.24545454545454543,120 / 283
+meet,latency level,mid,random_forest,ipudp,16.0,11.0,0.1375,0.034746376811594204,0.2924999999999989,120 / 283
+meet,latency level,high,random_forest,ipudp,13.0,13.0,0.24615384615384617,0.08888888888888889,0.4286263736263734,120 / 283
+meet,latency level,high - low,random_forest,ipudp,,,0.12115384615384618,-0.0869197901049475,0.3447245989304812,
+meet,latency level,low,random_forest,rtp,16.0,13.0,0.1125,0.03333333333333333,0.24000000000000005,120 / 283
+meet,latency level,mid,random_forest,rtp,16.0,11.0,0.175,0.05000000000000001,0.38,120 / 283
+meet,latency level,high,random_forest,rtp,13.0,13.0,0.3230769230769231,0.13323529411764706,0.54,120 / 283
+meet,latency level,high - low,random_forest,rtp,,,0.2105769230769231,-0.016691176470588202,0.4448333333333331,
+meet,latency level,low,telemetry_rf_d0,ipudp,16.0,13.0,0.0875,0.0,0.16923076923076924,120 / 283
+meet,latency level,mid,telemetry_rf_d0,ipudp,16.0,11.0,0.09999999999999999,0.0,0.23338235294117624,120 / 283
+meet,latency level,high,telemetry_rf_d0,ipudp,13.0,13.0,0.21538461538461537,0.08,0.35000000000000003,120 / 283
+meet,latency level,high - low,telemetry_rf_d0,ipudp,,,0.12788461538461537,-0.028035294117647054,0.28752403846153834,
+meet,latency level,low,traffic_change,ipudp,16.0,13.0,0.0,0.0,0.0,120 / 283
+meet,latency level,mid,traffic_change,ipudp,16.0,11.0,0.0,0.0,0.0,120 / 283
+meet,latency level,high,traffic_change,ipudp,13.0,13.0,0.0,0.0,0.0,120 / 283
+meet,latency level,high - low,traffic_change,ipudp,,,0.0,0.0,0.0,
+meet,latency variability,low,random_forest,ipudp,17.0,12.0,0.09411764705882353,0.0,0.21818181818181817,65 / 167
+meet,latency variability,mid,random_forest,ipudp,15.0,12.0,0.14666666666666667,0.05,0.3,65 / 167
+meet,latency variability,high,random_forest,ipudp,13.0,13.0,0.27692307692307694,0.10909090909090909,0.4615624999999999,65 / 167
+meet,latency variability,high - low,random_forest,ipudp,,,0.1828054298642534,-0.023375000000000007,0.4,
+meet,latency variability,low,random_forest,rtp,17.0,12.0,0.047058823529411764,0.011111111111111112,0.1,65 / 167
+meet,latency variability,mid,random_forest,rtp,15.0,12.0,0.25333333333333335,0.10909090909090911,0.4571428571428572,65 / 167
+meet,latency variability,high,random_forest,rtp,13.0,13.0,0.3230769230769231,0.13333333333333333,0.5375240384615384,65 / 167
+meet,latency variability,high - low,random_forest,rtp,,,0.27601809954751133,0.07913945961159581,0.49402243589743583,
+meet,latency variability,low,telemetry_rf_d0,ipudp,17.0,12.0,0.07058823529411766,0.0,0.14666666666666667,65 / 167
+meet,latency variability,mid,telemetry_rf_d0,ipudp,15.0,12.0,0.14666666666666667,0.03333333333333333,0.2769444444444443,65 / 167
+meet,latency variability,high,telemetry_rf_d0,ipudp,13.0,13.0,0.1846153846153846,0.05,0.3230769230769231,65 / 167
+meet,latency variability,high - low,telemetry_rf_d0,ipudp,,,0.11402714932126694,-0.03333333333333334,0.27089583333333295,
+meet,latency variability,low,traffic_change,ipudp,17.0,12.0,0.0,0.0,0.0,65 / 167
+meet,latency variability,mid,traffic_change,ipudp,15.0,12.0,0.0,0.0,0.0,65 / 167
+meet,latency variability,high,traffic_change,ipudp,13.0,13.0,0.0,0.0,0.0,65 / 167
+meet,latency variability,high - low,traffic_change,ipudp,,,0.0,0.0,0.0,
+meet,onset_type,abrupt,random_forest,ipudp,7.0,7.0,0.1142857142857143,0.0,0.3,
+meet,onset_type,gradual,random_forest,ipudp,38.0,31.0,0.1736842105263158,0.09090909090909091,0.2700067567567567,
+meet,onset_type,gradual - abrupt,random_forest,ipudp,,,0.059398496240601506,-0.1487162162162162,0.2216516516516516,
+meet,onset_type,abrupt,random_forest,rtp,7.0,7.0,0.19999999999999998,0.0,0.5,
+meet,onset_type,gradual,random_forest,rtp,38.0,31.0,0.19473684210526318,0.1116279069767442,0.30000000000000004,
+meet,onset_type,gradual - abrupt,random_forest,rtp,,,-0.005263157894736803,-0.3000549450549451,0.2400454545454545,
+meet,onset_type,abrupt,telemetry_rf_d0,ipudp,7.0,7.0,0.05714285714285715,0.0,0.2,
+meet,onset_type,gradual,telemetry_rf_d0,ipudp,38.0,31.0,0.14210526315789473,0.07614285714285714,0.2171554621848739,
+meet,onset_type,gradual - abrupt,telemetry_rf_d0,ipudp,,,0.08496240601503759,-0.05081928987811344,0.2,
+meet,onset_type,abrupt,traffic_change,ipudp,7.0,7.0,0.0,0.0,0.0,
+meet,onset_type,gradual,traffic_change,ipudp,38.0,31.0,0.0,0.0,0.0,
+meet,onset_type,gradual - abrupt,traffic_change,ipudp,,,0.0,0.0,0.0,
+teams,throughput level,low,random_forest,ipudp,50.0,29.0,0.16,0.08571428571428573,0.24900510204081616,128 / 695
+teams,throughput level,mid,random_forest,ipudp,45.0,29.0,0.12888888888888891,0.05072761194029851,0.22042427497314712,128 / 695
+teams,throughput level,high,random_forest,ipudp,37.0,29.0,0.07027027027027027,0.021428571428571432,0.13333333333333333,128 / 695
+teams,throughput level,high - low,random_forest,ipudp,,,-0.08972972972972973,-0.19219099785663252,0.006648907103825125,
+teams,throughput level,low,random_forest,rtp,50.0,29.0,0.188,0.1118584942845881,0.28650381150381143,128 / 695
+teams,throughput level,mid,random_forest,rtp,45.0,29.0,0.09777777777777777,0.0291633064516129,0.17896348012889357,128 / 695
+teams,throughput level,high,random_forest,rtp,37.0,29.0,0.021621621621621623,0.0,0.057898981324278405,128 / 695
+teams,throughput level,high - low,random_forest,rtp,,,-0.16637837837837838,-0.27073656936168244,-0.08229701237220044,
+teams,throughput level,low,telemetry_rf_d0,ipudp,50.0,29.0,0.13200000000000003,0.0782608695652174,0.2,128 / 695
+teams,throughput level,mid,telemetry_rf_d0,ipudp,45.0,29.0,0.04888888888888889,0.012500000000000002,0.09803921568627451,128 / 695
+teams,throughput level,high,telemetry_rf_d0,ipudp,37.0,29.0,0.005405405405405406,0.0,0.015384615384615387,128 / 695
+teams,throughput level,high - low,telemetry_rf_d0,ipudp,,,-0.12659459459459463,-0.19375473484848485,-0.07275783699059564,
+teams,throughput level,low,traffic_change,ipudp,50.0,29.0,0.124,0.04323908523908524,0.21405458089668605,128 / 695
+teams,throughput level,mid,traffic_change,ipudp,45.0,29.0,0.017777777777777778,0.0,0.04186046511627907,128 / 695
+teams,throughput level,high,traffic_change,ipudp,37.0,29.0,0.05405405405405406,0.0,0.12223118279569889,128 / 695
+teams,throughput level,high - low,traffic_change,ipudp,,,-0.06994594594594594,-0.18041146435837094,0.03633545925035274,
+teams,throughput variability,low,random_forest,ipudp,39.0,29.0,0.08717948717948719,0.024375725900116146,0.1567740080506037,0.25 / 0.45
+teams,throughput variability,mid,random_forest,ipudp,42.0,29.0,0.1523809523809524,0.0682520325203252,0.2470728291316526,0.25 / 0.45
+teams,throughput variability,high,random_forest,ipudp,51.0,29.0,0.12941176470588234,0.06221428571428572,0.2178020833333332,0.25 / 0.45
+teams,throughput variability,high - low,random_forest,ipudp,,,0.04223227752639515,-0.05673993221690591,0.14885807990459143,
+teams,throughput variability,low,random_forest,rtp,39.0,29.0,0.06153846153846155,0.005714285714285714,0.13026245847176066,0.25 / 0.45
+teams,throughput variability,mid,random_forest,rtp,42.0,29.0,0.11904761904761904,0.05416385135135136,0.19487179487179487,0.25 / 0.45
+teams,throughput variability,high,random_forest,rtp,51.0,29.0,0.1411764705882353,0.06315302144249513,0.2390487804878047,0.25 / 0.45
+teams,throughput variability,high - low,random_forest,rtp,,,0.07963800904977375,-0.02541251951600314,0.19480003118305195,
+teams,throughput variability,low,telemetry_rf_d0,ipudp,39.0,29.0,0.02564102564102564,0.0,0.06666666666666667,0.25 / 0.45
+teams,throughput variability,mid,telemetry_rf_d0,ipudp,42.0,29.0,0.06666666666666667,0.02448361162646877,0.11837112622826908,0.25 / 0.45
+teams,throughput variability,high,telemetry_rf_d0,ipudp,51.0,29.0,0.10196078431372549,0.05356547619047619,0.15849889012208657,0.25 / 0.45
+teams,throughput variability,high - low,telemetry_rf_d0,ipudp,,,0.07631975867269986,0.01179919860037249,0.14167293756967664,
+teams,throughput variability,low,traffic_change,ipudp,39.0,29.0,0.046153846153846156,0.0,0.10384999999999998,0.25 / 0.45
+teams,throughput variability,mid,traffic_change,ipudp,42.0,29.0,0.06666666666666667,0.0,0.1476285714285714,0.25 / 0.45
+teams,throughput variability,high,traffic_change,ipudp,51.0,29.0,0.08627450980392158,0.015087351502445842,0.1650213414634145,0.25 / 0.45
+teams,throughput variability,high - low,traffic_change,ipudp,,,0.040120663650075425,-0.049816037735849056,0.1323129551327225,
+teams,latency level,low,random_forest,ipudp,43.0,29.0,0.21395348837209302,0.1148015873015873,0.32501453488372084,55 / 223
+teams,latency level,mid,random_forest,ipudp,44.0,29.0,0.07272727272727274,0.030434782608695653,0.1280051282051282,55 / 223
+teams,latency level,high,random_forest,ipudp,45.0,29.0,0.08888888888888889,0.03394654088050315,0.16429621848739492,55 / 223
+teams,latency level,high - low,random_forest,ipudp,,,-0.12506459948320414,-0.2454606721904539,-0.002716961279461352,
+teams,latency level,low,random_forest,rtp,43.0,29.0,0.18604651162790697,0.09332558139534884,0.29743902439024394,55 / 223
+teams,latency level,mid,random_forest,rtp,44.0,29.0,0.1,0.03331632653061225,0.18378378378378377,55 / 223
+teams,latency level,high,random_forest,rtp,45.0,29.0,0.04888888888888889,0.0125,0.09166666666666666,55 / 223
+teams,latency level,high - low,random_forest,rtp,,,-0.13715762273901808,-0.25820296717171715,-0.03268696581196585,
+teams,latency level,low,telemetry_rf_d0,ipudp,43.0,29.0,0.06976744186046512,0.03333333333333333,0.11739769820971864,55 / 223
+teams,latency level,mid,telemetry_rf_d0,ipudp,44.0,29.0,0.07727272727272728,0.030769230769230774,0.12963213213213215,55 / 223
+teams,latency level,high,telemetry_rf_d0,ipudp,45.0,29.0,0.05777777777777778,0.010256410256410256,0.11931578947368413,55 / 223
+teams,latency level,high - low,telemetry_rf_d0,ipudp,,,-0.011989664082687333,-0.0785810463121784,0.06303424184923234,
+teams,latency level,low,traffic_change,ipudp,43.0,29.0,0.05581395348837209,0.005259784075573549,0.12121212121212122,55 / 223
+teams,latency level,mid,traffic_change,ipudp,44.0,29.0,0.12272727272727274,0.03634343434343435,0.21539215686274507,55 / 223
+teams,latency level,high,traffic_change,ipudp,45.0,29.0,0.026666666666666665,0.0,0.0784313725490196,55 / 223
+teams,latency level,high - low,traffic_change,ipudp,,,-0.029147286821705427,-0.10513333333333333,0.04444481981981982,
+teams,latency variability,low,random_forest,ipudp,46.0,29.0,0.23043478260869565,0.1380639097744361,0.3405405405405405,5 / 104
+teams,latency variability,mid,random_forest,ipudp,42.0,29.0,0.05714285714285715,0.005,0.13044977511244368,5 / 104
+teams,latency variability,high,random_forest,ipudp,44.0,29.0,0.07727272727272727,0.029787234042553193,0.13750694444444445,5 / 104
+teams,latency variability,high - low,random_forest,ipudp,,,-0.15316205533596838,-0.2669581433637284,-0.0429773670802474,
+teams,latency variability,low,random_forest,rtp,46.0,29.0,0.19999999999999998,0.1066388888888889,0.30261904761904734,5 / 104
+teams,latency variability,mid,random_forest,rtp,42.0,29.0,0.06666666666666667,0.021736192714453585,0.12173913043478261,5 / 104
+teams,latency variability,high,random_forest,rtp,44.0,29.0,0.05909090909090908,0.012759308510638298,0.1280051282051282,5 / 104
+teams,latency variability,high - low,random_forest,rtp,,,-0.1409090909090909,-0.2628881961000061,-0.022437830980911188,
+teams,latency variability,low,telemetry_rf_d0,ipudp,46.0,29.0,0.0608695652173913,0.02962418300653595,0.09524350649350646,5 / 104
+teams,latency variability,mid,telemetry_rf_d0,ipudp,42.0,29.0,0.11428571428571428,0.0521695652173913,0.18378918918918916,5 / 104
+teams,latency variability,high,telemetry_rf_d0,ipudp,44.0,29.0,0.03181818181818182,0.0,0.07879186602870814,5 / 104
+teams,latency variability,high - low,telemetry_rf_d0,ipudp,,,-0.029051383399209478,-0.07646213325625091,0.027281966001478163,
+teams,latency variability,low,traffic_change,ipudp,46.0,29.0,0.09130434782608696,0.026310068649885582,0.1706092436974789,5 / 104
+teams,latency variability,mid,traffic_change,ipudp,42.0,29.0,0.06666666666666667,0.0,0.1500255102040815,5 / 104
+teams,latency variability,high,traffic_change,ipudp,44.0,29.0,0.045454545454545456,0.0,0.10528782894736828,5 / 104
+teams,latency variability,high - low,traffic_change,ipudp,,,-0.0458498023715415,-0.13867826086956522,0.03931165768194056,
+teams,onset_type,abrupt,random_forest,ipudp,50.0,43.0,0.128,0.056665094339622635,0.20834722222222216,
+teams,onset_type,gradual,random_forest,ipudp,82.0,55.0,0.12195121951219512,0.06818181818181819,0.18241964285714288,
+teams,onset_type,gradual - abrupt,random_forest,ipudp,,,-0.006048780487804883,-0.10992028898973012,0.09318924514576687,
+teams,onset_type,abrupt,random_forest,rtp,50.0,43.0,0.072,0.031573787409700724,0.11905219780219777,
+teams,onset_type,gradual,random_forest,rtp,82.0,55.0,0.13414634146341464,0.07415730337078653,0.20211842105263148,
+teams,onset_type,gradual - abrupt,random_forest,rtp,,,0.06214634146341465,-0.014992665673864487,0.14155524489261387,
+teams,onset_type,abrupt,telemetry_rf_d0,ipudp,50.0,43.0,0.08400000000000002,0.029787234042553193,0.1480037037037037,
+teams,onset_type,gradual,telemetry_rf_d0,ipudp,82.0,55.0,0.05853658536585367,0.03170731707317073,0.08941784989858008,
+teams,onset_type,gradual - abrupt,telemetry_rf_d0,ipudp,,,-0.02546341463414635,-0.09711964001172388,0.03897399198628077,
+teams,onset_type,abrupt,traffic_change,ipudp,50.0,43.0,0.032,0.0,0.07728535353535347,
+teams,onset_type,gradual,traffic_change,ipudp,82.0,55.0,0.0902439024390244,0.04041489361702129,0.1475056818181818,
+teams,onset_type,gradual - abrupt,traffic_change,ipudp,,,0.0582439024390244,-0.0046689258312020455,0.12470875179340028,
+pooled,throughput level,low,random_forest,ipudp,65.0,41.0,0.15076923076923077,0.08492089523442022,0.22899257688229052,
+pooled,throughput level,mid,random_forest,ipudp,61.0,41.0,0.14426229508196722,0.0758405172413793,0.22326965669988919,
+pooled,throughput level,high,random_forest,ipudp,51.0,42.0,0.10196078431372552,0.05,0.16521739130434784,
+pooled,throughput level,high - low,random_forest,ipudp,,,-0.04880844645550525,-0.1427251838235294,0.0438588588588588,
+pooled,throughput level,low,random_forest,rtp,65.0,41.0,0.18461538461538463,0.11891891891891893,0.2596578947368421,
+pooled,throughput level,mid,random_forest,rtp,61.0,41.0,0.12131147540983607,0.05488655462184874,0.2,
+pooled,throughput level,high,random_forest,rtp,51.0,42.0,0.0784313725490196,0.029774260508562533,0.14285714285714285,
+pooled,throughput level,high - low,random_forest,rtp,,,-0.10618401206636502,-0.19864742772108843,-0.01062959507982081,
+pooled,throughput level,low,telemetry_rf_d0,ipudp,65.0,41.0,0.13230769230769232,0.08196348733233977,0.18777551020408156,
+pooled,throughput level,mid,telemetry_rf_d0,ipudp,61.0,41.0,0.08524590163934426,0.04347463768115942,0.13810439560439555,
+pooled,throughput level,high,telemetry_rf_d0,ipudp,51.0,42.0,0.0196078431372549,0.0,0.044454022988505704,
+pooled,throughput level,high - low,telemetry_rf_d0,ipudp,,,-0.11269984917043742,-0.17171145949981337,-0.057767178830559145,
+pooled,throughput level,low,traffic_change,ipudp,65.0,41.0,0.09538461538461539,0.030283159463487336,0.17461309523809518,
+pooled,throughput level,mid,traffic_change,ipudp,61.0,41.0,0.013114754098360656,0.0,0.03272727272727273,
+pooled,throughput level,high,traffic_change,ipudp,51.0,42.0,0.0392156862745098,0.0,0.08681014150943386,
+pooled,throughput level,high - low,traffic_change,ipudp,,,-0.056168929110105584,-0.14565632411067192,0.024499445140844504,
+pooled,throughput variability,low,random_forest,ipudp,54.0,41.0,0.14074074074074075,0.07406432748538011,0.21335087719298235,
+pooled,throughput variability,mid,random_forest,ipudp,55.0,41.0,0.1381818181818182,0.07111111111111111,0.2151015965166908,
+pooled,throughput variability,high,random_forest,ipudp,68.0,42.0,0.1264705882352941,0.06895566502463055,0.19692424242424242,
+pooled,throughput variability,high - low,random_forest,ipudp,,,-0.014270152505446637,-0.10738148524269849,0.08123327615780426,
+pooled,throughput variability,low,random_forest,rtp,54.0,41.0,0.11851851851851852,0.05263157894736843,0.2,
+pooled,throughput variability,mid,random_forest,rtp,55.0,41.0,0.12727272727272726,0.074989406779661,0.19111594202898546,
+pooled,throughput variability,high,random_forest,rtp,68.0,42.0,0.14705882352941177,0.08051948051948055,0.23001271186440672,
+pooled,throughput variability,high - low,random_forest,rtp,,,0.028540305010893247,-0.08000476190476191,0.13256616414910635,
+pooled,throughput variability,low,telemetry_rf_d0,ipudp,54.0,41.0,0.08518518518518518,0.03635454545454545,0.14285714285714285,
+pooled,throughput variability,mid,telemetry_rf_d0,ipudp,55.0,41.0,0.06909090909090909,0.031019490254872564,0.11429621848739492,
+pooled,throughput variability,high,telemetry_rf_d0,ipudp,68.0,42.0,0.09411764705882353,0.051349618849618854,0.14400000000000002,
+pooled,throughput variability,high - low,telemetry_rf_d0,ipudp,,,0.008932461873638345,-0.06429933007821538,0.0773791919173355,
+pooled,throughput variability,low,traffic_change,ipudp,54.0,41.0,0.03333333333333333,0.0,0.07879734848484846,
+pooled,throughput variability,mid,traffic_change,ipudp,55.0,41.0,0.050909090909090904,0.0,0.11220274390243898,
+pooled,throughput variability,high,traffic_change,ipudp,68.0,42.0,0.06470588235294117,0.013689497716894978,0.13000396825396823,
+pooled,throughput variability,high - low,traffic_change,ipudp,,,0.031372549019607836,-0.035228169856459345,0.10313855535030098,
+pooled,latency level,low,random_forest,ipudp,59.0,42.0,0.18983050847457628,0.10666666666666666,0.2774446552814673,
+pooled,latency level,mid,random_forest,ipudp,60.0,40.0,0.09000000000000001,0.04515470704410797,0.14444444444444446,
+pooled,latency level,high,random_forest,ipudp,58.0,42.0,0.12413793103448277,0.06663934426229508,0.2,
+pooled,latency level,high - low,random_forest,ipudp,,,-0.0656925774400935,-0.172829993807255,0.04231234950120402,
+pooled,latency level,low,random_forest,rtp,59.0,42.0,0.16610169491525426,0.09454545454545454,0.25001984126984117,
+pooled,latency level,mid,random_forest,rtp,60.0,40.0,0.12000000000000001,0.05963937621832358,0.19411764705882353,
+pooled,latency level,high,random_forest,rtp,58.0,42.0,0.11034482758620691,0.05357017102615694,0.18490566037735848,
+pooled,latency level,high - low,random_forest,rtp,,,-0.05575686732904735,-0.16003917041965324,0.04710735820614271,
+pooled,latency level,low,telemetry_rf_d0,ipudp,59.0,42.0,0.07457627118644068,0.03907119021134594,0.11556989247311822,
+pooled,latency level,mid,telemetry_rf_d0,ipudp,60.0,40.0,0.08333333333333333,0.03783528811830699,0.13333333333333336,
+pooled,latency level,high,telemetry_rf_d0,ipudp,58.0,42.0,0.09310344827586207,0.04390243902439025,0.1576973684210526,
+pooled,latency level,high - low,telemetry_rf_d0,ipudp,,,0.018527177089421393,-0.049531558794466406,0.09002572585873615,
+pooled,latency level,low,traffic_change,ipudp,59.0,42.0,0.04067796610169491,0.0033319672131147545,0.09153237010280629,
+pooled,latency level,mid,traffic_change,ipudp,60.0,40.0,0.09000000000000001,0.026210134128166918,0.16364267676767674,
+pooled,latency level,high,traffic_change,ipudp,58.0,42.0,0.020689655172413793,0.0,0.058823529411764705,
+pooled,latency level,high - low,traffic_change,ipudp,,,-0.01998831092928112,-0.08061612903225808,0.031625622253380566,
+pooled,latency variability,low,random_forest,ipudp,63.0,41.0,0.19365079365079363,0.11561899038461537,0.27804878048780485,
+pooled,latency variability,mid,random_forest,ipudp,57.0,41.0,0.0807017543859649,0.03278539493293592,0.14375274122807016,
+pooled,latency variability,high,random_forest,ipudp,57.0,42.0,0.12280701754385964,0.0689577972207926,0.18983050847457625,
+pooled,latency variability,high - low,random_forest,ipudp,,,-0.07084377610693399,-0.16868881623244633,0.03304446418361516,
+pooled,latency variability,low,random_forest,rtp,63.0,41.0,0.15873015873015872,0.0897923997185081,0.23945070422535203,
+pooled,latency variability,mid,random_forest,rtp,57.0,41.0,0.11578947368421054,0.06461538461538462,0.18148989898989895,
+pooled,latency variability,high,random_forest,rtp,57.0,42.0,0.1192982456140351,0.05713095238095238,0.2,
+pooled,latency variability,high - low,random_forest,rtp,,,-0.039431913116123624,-0.14099205170291754,0.06395928139884575,
+pooled,latency variability,low,telemetry_rf_d0,ipudp,63.0,41.0,0.06349206349206349,0.03333333333333334,0.09508196721311477,
+pooled,latency variability,mid,telemetry_rf_d0,ipudp,57.0,41.0,0.12280701754385964,0.06666666666666667,0.18432126696832574,
+pooled,latency variability,high,telemetry_rf_d0,ipudp,57.0,42.0,0.06666666666666667,0.025,0.12083575581395348,
+pooled,latency variability,high - low,telemetry_rf_d0,ipudp,,,0.003174603174603177,-0.0490530729793025,0.06447879576506772,
+pooled,latency variability,low,traffic_change,ipudp,63.0,41.0,0.06666666666666667,0.017238916256157637,0.12882238700564966,
+pooled,latency variability,mid,traffic_change,ipudp,57.0,41.0,0.04912280701754386,0.0,0.11475561627200971,
+pooled,latency variability,high,traffic_change,ipudp,57.0,42.0,0.03508771929824561,0.0,0.08,
+pooled,latency variability,high - low,traffic_change,ipudp,,,-0.031578947368421054,-0.10537454901197511,0.03652623086574951,
+pooled,onset_type,abrupt,random_forest,ipudp,57.0,50.0,0.1263157894736842,0.06440677966101695,0.19999999999999998,
+pooled,onset_type,gradual,random_forest,ipudp,120.0,86.0,0.13833333333333334,0.09146246927585554,0.19063616071428563,
+pooled,onset_type,gradual - abrupt,random_forest,ipudp,,,0.012017543859649149,-0.07453729982754372,0.09571766875541915,
+pooled,onset_type,abrupt,random_forest,rtp,57.0,50.0,0.08771929824561403,0.04313025210084033,0.14348505434782605,
+pooled,onset_type,gradual,random_forest,rtp,120.0,86.0,0.15333333333333332,0.10239474452554745,0.2089639778325121,
+pooled,onset_type,gradual - abrupt,random_forest,rtp,,,0.06561403508771929,-0.010249828444631511,0.13814551709347517,
+pooled,onset_type,abrupt,telemetry_rf_d0,ipudp,57.0,50.0,0.08070175438596493,0.03076923076923077,0.1375,
+pooled,onset_type,gradual,telemetry_rf_d0,ipudp,120.0,86.0,0.08499999999999999,0.05483526330300524,0.11858821902654866,
+pooled,onset_type,gradual - abrupt,telemetry_rf_d0,ipudp,,,0.004298245614035065,-0.0628652558914019,0.06544884977364643,
+pooled,onset_type,abrupt,traffic_change,ipudp,57.0,50.0,0.028070175438596492,0.0,0.07302380952380948,
+pooled,onset_type,gradual,traffic_change,ipudp,120.0,86.0,0.06166666666666667,0.02608518911276069,0.10166737288135591,
+pooled,onset_type,gradual - abrupt,traffic_change,ipudp,,,0.03359649122807018,-0.020003404316963635,0.08073931174529497,

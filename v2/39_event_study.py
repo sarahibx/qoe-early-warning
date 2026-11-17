@@ -77,11 +77,15 @@ def call_rows(c):
 
 
 def main():
+    global D
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--cache", required=True)
     ap.add_argument("--boot", type=int, default=1000)
+    ap.add_argument("--out", default="results/main", help="output folder (results/final for the B = 2000 redraw, T5)")
     a = ap.parse_args()
+    D = Path(a.out)
+    D.mkdir(parents=True, exist_ok=True)
     Q.set_protocol(label="received", window="corrected", setting="ipudp")
     el = pd.read_csv(Path(__file__).with_name("results") / "rtp" / "rtp_calls.csv")
     ok = set(el.loc[el["eligible"].astype(str) == "True", "call_id"])

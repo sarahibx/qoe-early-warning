@@ -1,0 +1,6 @@
+  meet ipudp draw 2 shuffle: fold 1/5 done
+  meet ipudp draw 2 shuffle: fold 2/5 done
+  meet ipudp draw 2 shuffle: fold 3/5 done
+  meet ipudp draw 2 shuffle: fold 4/5 done
+  meet ipudp draw 2 shuffle: fold 5/5 done
+saved meet_ipudp_shuffle_draw2 (12 s)
