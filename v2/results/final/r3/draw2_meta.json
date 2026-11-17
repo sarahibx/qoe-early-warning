@@ -1,0 +1,114 @@
+{
+  "created": "2026-11-17T20:55:58",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+    "57_labelfree_calibration.py",
+    "--draw",
+    "2"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "R3",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 26.7,
+  "draw": 2,
+  "n_unlabelled": [
+    5,
+    10,
+    20,
+    40,
+    "all"
+  ],
+  "subset_seed": "7000 + 100 x draw + 10 x repeat + fold",
+  "rates": {
+    "meet": [
+      {
+        "fold": 0,
+        "source_threshold": 0.7898803883627803,
+        "source_val_alarm_rate": 10.851544837980407
+      },
+      {
+        "fold": 1,
+        "source_threshold": 0.7895855423357133,
+        "source_val_alarm_rate": 6.952491309385864
+      },
+      {
+        "fold": 2,
+        "source_threshold": 0.710383766427266,
+        "source_val_alarm_rate": 17.600601729973675
+      },
+      {
+        "fold": 3,
+        "source_threshold": 0.8223724967290021,
+        "source_val_alarm_rate": 6.6815144766147
+      },
+      {
+        "fold": 4,
+        "source_threshold": 0.763315626451072,
+        "source_val_alarm_rate": 14.123185562965869
+      }
+    ],
+    "teams": [
+      {
+        "fold": 0,
+        "source_threshold": 0.7014780661550282,
+        "source_val_alarm_rate": 10.778443113772454
+      },
+      {
+        "fold": 1,
+        "source_threshold": 0.617897754811765,
+        "source_val_alarm_rate": 10.771992818671453
+      },
+      {
+        "fold": 2,
+        "source_threshold": 0.8314534795712516,
+        "source_val_alarm_rate": 4.301075268817204
+      },
+      {
+        "fold": 3,
+        "source_threshold": 0.7614962128203793,
+        "source_val_alarm_rate": 12.965186074429772
+      },
+      {
+        "fold": 4,
+        "source_threshold": 0.5490666469606945,
+        "source_val_alarm_rate": 15.394013439218082
+      }
+    ]
+  }
+}

@@ -71,6 +71,19 @@ step "Batch 5: T10 labelled target calls for transfer"
 for r in 0 1 2 3 4; do "$PY" 52_transfer_labels.py --draw $r; done
 "$PY" 52_transfer_labels.py --combine
 
+step "Round 2: R1 low budgets, R7 baseline floor, R4 history length, R3 label-free calibration"
+"$PY" 54_low_budget.py
+"$PY" 55_baseline_floor.py
+"$PY" 56_history_length.py
+for r in 0 1 2 3 4; do "$PY" 57_labelfree_calibration.py --draw $r; done
+"$PY" 57_labelfree_calibration.py --combine
+
+step "Round 2: R2 observation limit on the public MMSys 2024 emulated data (600-call sample, needs internet)"
+"$PY" 58_mmsys_observation_limit.py --data none --out results/final/r2_mmsys --remote-sample 600
+
+step "R5 publication figures"
+"$PY" 59_figures.py
+
 step "runs.json and fold assignments"
 "$PY" 53_runs_manifest.py
 step "done"

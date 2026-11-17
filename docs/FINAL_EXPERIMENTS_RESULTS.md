@@ -340,3 +340,120 @@ percentile in `t10_transfer_labels.csv`; figure `t10_transfer_labels.png`):
 - `results/final/README.md`: one CSV per table, the figures, and every protocol change marked pre-registered or post
   hoc.
 - The unit tests pass (91 tests).
+
+# Round 2
+
+Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 2" (committed before each analysis was run).
+
+## Flags (Round 2)
+
+1. **A true 1 FA/h budget cannot be resolved with this much validation data (R1).** A validation fold holds 0.41 h
+   (Meet) or 0.64 h (Teams) of monitored time, so one validation false alarm already counts as 2.4 or 1.6 FA/h. In
+   Meet neither 1 nor 2 FA/h can be met in 10 of 25 folds; in Teams 1 FA/h cannot be met in 8 of 25 folds.
+2. **Label-free calibration recovers much of the transfer loss (R3).** Setting the threshold from the alarm rate on
+   unlabelled target calls raises transfer from 3.1% to 11.6% (Meet) and from 3.8% to 8.0% (Teams) of onsets warned
+   >= 3 s, at 11.7 and 8.2 FA/h; neither is significantly below in-application training. New, positive result.
+3. **The 10 fps baseline floor inflates false alarms only modestly (R7).** Lowering it to 5 fps lowers the IP/UDP
+   model's false-alarm rate by 1.0 FA/h in Meet (CI reaches 0) and 1.7 FA/h in Teams [0.7, 2.9]; 13% / 19% of former
+   false alarms become credited warnings. The post hoc 58% / 27% of T8 overstated the effect: most of those later
+   drops do not meet the full onset rule.
+
+## R1. Threshold grid at low budgets: done
+
+Extended grid used only where the protocol grid failed; unreachable folds issue no alarm. 10 and 20 FA/h reproduce
+T2 exactly (asserted). Folds where the budget is not reachable (of 25; model IP/UDP / model RTP / traffic rule /
+random):
+
+| | 1 FA/h | 2 FA/h | 5 FA/h |
+|---|---|---|---|
+| Meet | 10 / 11 / 25 / 24 | 10 / 11 / 25 / 24 | 0 / 0 / 0 / 0 |
+| Teams | 8 / 13 / 20 / 23 | 0 / 0 / 7 / 0 | 0 / 0 / 1 / 0 |
+
+h = 1 s, share warned >= 3 s [95% CI] at the FA/h reached on test calls (`r1_operating_curve.csv`, fig1):
+
+| Budget | Meet IP/UDP | Meet RTP | Meet traffic | Meet random | Teams IP/UDP | Teams RTP | Teams traffic | Teams random |
+|---|---|---|---|---|---|---|---|---|
+| 1 FA/h | 4.4 [1.1, 8.4] at 1.5 | 4.9 [1.9, 8.6] at 1.7 | 0.0 at 0.0 | 0.0 at 0.1 | 2.9 [1.3, 4.6] at 1.1 | 2.0 [0.9, 3.3] at 1.4 | 0.6 at 0.9 | 0.0 at 0.1 |
+| 2 FA/h | same as 1 FA/h | same | same | same | 6.4 [3.8, 9.4] at 2.4 | 4.4 [2.4, 6.9] at 3.4 | 3.2 [0.8, 6.0] at 2.6 | 0.6 at 1.8 |
+| 5 FA/h | 12.4 [5.8, 19.6] at 6.2 | 14.7 [7.2, 23.3] at 5.9 | 0.0 at 3.9 | 1.3 at 4.3 | 9.4 [5.8, 13.4] at 5.0 | 8.9 [5.5, 13.3] at 6.4 | 5.0 [1.8, 8.4] at 4.6 | 1.1 at 5.5 |
+
+- **Statement for the paper.** At about 1.5 FA/h the model warns 4.4% [1.1, 8.4] of Meet onsets, and at 1.1 FA/h
+  2.9% [1.3, 4.6] of Teams onsets, >= 3 s ahead; at 2.4 FA/h it warns 6.4% [3.8, 9.4] of Teams onsets. All exceed
+  random alarms (Meet +4.4 [1.1, 8.4]; Teams +2.9 [1.3, 4.6] at 1 FA/h and +5.8 [3.0, 8.8] at 2 FA/h). A budget of
+  1 FA/h (2 FA/h for Meet) cannot be verified on a validation set of under one hour; deployment at these rates needs
+  several hours of validation traffic.
+- Over the folds where the budget was reachable only, the shares are 7.4% (Meet) and 4.2% (Teams) at 1 FA/h.
+
+## R3. Label-free threshold calibration for transfer: done
+
+The source-threshold condition reproduces the transfer experiment exactly (asserted). Target alarm rate = the source
+model's alarm rate on its validation calls at the fa10 threshold (median 14.6/h with Meet as source, 13.0/h with
+Teams as source).
+
+| Target | Condition | Share >= 3 s | FA/h reached | − transfer | − in-app |
+|---|---|---|---|---|---|
+| Meet | in-app training | 20.4 [11.2, 31.1] | 9.3 | | |
+| Meet | transfer, source threshold | 3.1 [0.9, 6.0] | 2.9 | | |
+| Meet | **label-free, matched rate, all unlabelled calls** | **11.6 [5.5, 18.3]** | 11.7 | **+8.4 [4.2, 13.2]** | -8.9 [-20.0, 1.5] |
+| Meet | label-free, 10 alarms/h | 7.6 [2.8, 13.2] | 7.4 | +4.4 [1.6, 7.8] | -12.9 [-23.5, -3.2] |
+| Teams | in-app training | 12.4 [8.5, 16.8] | 9.8 | | |
+| Teams | transfer, source threshold | 3.8 [1.8, 6.2] | 2.5 | | |
+| Teams | **label-free, matched rate, all unlabelled calls** | **8.0 [5.0, 11.6]** | 8.2 | **+4.2 [2.5, 6.3]** | -4.4 [-9.1, 0.3] |
+| Teams | label-free, 10 alarms/h | 7.0 [3.9, 10.6] | 6.3 | +3.2 [1.2, 5.4] | -5.5 [-10.1, -1.0] |
+
+Unlabelled target calls needed (matched rate; mean of 20 draws, share / FA/h): Meet 5: 16.9% / 26.8; 10: 11.2% /
+15.2; 20: 11.9% / 12.9; 40: 11.9% / 11.9. Teams 5: 14.5% / 22.0; 10: 11.3% / 14.5; 20: 8.1% / 8.9; 40: 8.8% / 9.2
+(`r3_labelfree_subsets.csv`, fig6).
+
+- Label-free calibration matches labelled recalibration (T10: 8.2-13.7% with 20-40 labelled calls; 11.1% / 8.0%
+  with all labelled target calls) without any target label, and comes within the budget from about 20 (Teams) to 40
+  (Meet) unlabelled calls, the same numbers as with labels. Unlabelled traffic is free, so labels are not needed for
+  the threshold.
+- The remaining gap to in-app training (Meet -8.9, Teams -4.4 pts; CIs include 0) is the ranking loss of a model
+  trained on the other application.
+
+## R4. History length: done
+
+| App | History | Features | Share >= 3 s | − 11 s | Recall − 11 s | FA/h |
+|---|---|---|---|---|---|---|
+| Meet | 5 s | 32 | 15.6 [7.3, 24.6] | -0.9 [-6.3, 4.0] | +0.9 [-5.9, 8.0] | 9.1 |
+| Meet | 11 s (main) | 32 | 16.4 [8.8, 24.9] | | | 9.9 |
+| Meet | 20 s | 40 | 15.6 [8.0, 24.4] | -0.9 [-6.4, 4.5] | +1.3 [-6.4, 8.2] | 11.5 |
+| Teams | 5 s | 32 | 12.3 [8.1, 16.9] | -0.2 [-2.4, 2.2] | -0.2 [-2.2, 1.7] | 9.7 |
+| Teams | 11 s (main) | 32 | 12.4 [8.0, 17.4] | | | 8.2 |
+| Teams | 20 s | 40 | 9.7 [6.2, 13.3] | -2.7 [-5.8, 0.1] | **-5.2 [-8.6, -2.1]** | 8.2 |
+
+The 11 s rebuild reproduces the main grid exactly. A 5 s history changes nothing; 20 s does not help and lowers
+Teams recall. The warning signal sits in the last few seconds.
+
+## R7. Baseline floor of the onset rule: done
+
+Re-scoring of the stored scores and fa10 thresholds; h = 1 (`r7_baseline_floor.csv`):
+
+| App | Definition | Onsets (calls) | Model IP/UDP share >= 3 s | FA/h | FA/h − original | Former FAs now warnings |
+|---|---|---|---|---|---|---|
+| Meet | original, 10 fps floor | 45 (37) | 16.4 [8.8, 24.9] | 9.9 | | |
+| Meet | 5 fps floor | 64 (50) | 15.6 [9.0, 22.4] | 8.9 | -1.0 [-2.3, 0.0] | 2.6 of 20.4 per partition (13%) |
+| Meet | no floor | 93 (66) | 10.8 [6.1, 16.3] | 9.1 | -0.8 [-2.1, 0.2] | 2.6 (13%) |
+| Teams | original, 10 fps floor | 132 (87) | 12.4 [8.0, 17.4] | 8.2 | | |
+| Teams | 5 fps floor | 175 (109) | 10.7 [7.3, 14.5] | 6.5 | **-1.7 [-2.9, -0.7]** | 5.0 of 26.2 (19%) |
+| Teams | no floor | 200 (113) | 9.9 [6.9, 13.3] | 6.2 | **-2.0 [-3.4, -0.9]** | 6.2 (24%) |
+
+**One sentence:** the 10 fps floor inflates the false-alarm rate modestly, by about 1-2 FA/h (10-20%; significant for
+Teams, borderline for Meet), while the extra low-baseline onsets are warned less often than the original ones, so the
+headline warned shares are not understated by the floor. RTP model: Teams -0.6 [-1.4, -0.1] FA/h, Meet no change.
+
+## R5. Publication figures: done
+
+`v2/59_figures.py` writes vector PDFs (with PNG previews) to `results/final/figures/`; `FIGURES.md` there maps each
+figure to the claim it supports and its source table. Fixed palette order (blue, orange, aqua; neutral gray for
+chance), marker and line style as secondary encoding, embedded fonts. Included in `reproduce_final.sh`.
+
+| Figure | Content |
+|---|---|
+| fig1_operating_curve | warned share against realised FA/h, both apps, four methods; R1 unreachable cells marked |
+| fig2_event_study | frame rate, byte rate and inter-arrival std around onsets, profile-level CI bands |
+| fig3_decline_start | visible decline before onsets; warned shares relative to onset and decline |
+| fig4_timelines | three randomly drawn annotated timelines (warned, missed, false alarm) |
+| fig5_temporal_baselines | random forest vs GRU vs CUSUM vs random |
+| fig6_transfer_calibration | transfer: labelled recalibration vs label-free calibration |
