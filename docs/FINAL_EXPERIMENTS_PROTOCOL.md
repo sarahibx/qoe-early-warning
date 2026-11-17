@@ -128,3 +128,53 @@ protocol's budget rule on validation calls; paired differences against the rando
 - **Reported.** Primary endpoint per model and setting; per model: model - random, H2 (model - traffic rule) and H3
   (RTP - IP/UDP), profile-level CIs (B = 2000). A conclusion "does not depend on the model family" if all three
   models give the same CI decision.
+
+## Batch 4 (written 2026-11-17, before any Batch 4 analysis was run)
+
+### T8. Error analysis (random forest, IP/UDP, h = 1, fa10, Meet and Teams, all five draws)
+
+- **Onset classes** per draw: *warned* (delivered warning >= 3 s), *late* (credited, < 3 s), *missed*. Each
+  onset-draw pair has weight 1/5, so group shares are five-draw means.
+- **Onset attributes:** depth = minimum fps over the episode / baseline; episode duration (s; flagged if the episode
+  runs to the end of the call); baseline fps; pre-onset byte change = mean bytes of rows t - 3 .. t - 1 / median
+  bytes of rows t - 13 .. t - 4, minus 1; pre-onset iat_std change = the same ratio for iat_std; impairment profile
+  throughput mean (f1), throughput variability (f2 / f1), latency (f3).
+- **Comparison:** mean (and median) of each attribute per class; difference warned - missed with a call-cluster
+  bootstrap CI (B = 2000). Descriptive, no correction; a difference is called a difference only if its CI excludes 0.
+- **False alarms** (each, per draw, weight 1/5): byte change and iat_std change around the alarm row s (rows s - 2 .. s
+  vs median of rows s - 12 .. s - 3); context class: *near an onset* (an onset within s + 1 .. s + 15 that this alarm
+  did not credit), *after an episode* (within 15 s after an episode ends), *call without onset*, *other*. Reference:
+  all other monitored, labelled rows of the same calls (same two change measures), to show what distinguishes the
+  rows that trigger false alarms.
+- **Example timelines** (draw 0, Teams; chosen at random with seed 7, not by appearance): one warned onset, one
+  missed onset, one false alarm. Panels: fps with baseline and onset, byte rate, iat_std, model score with the fa10
+  threshold, alarms.
+
+### T9. Stratification by impairment type
+
+- **Check done before planning.** The vcaml paper generates in-lab conditions from M-Lab NDT speed-test traces
+  (throughput drawn per second from a normal distribution with the trace's mean and variance; RTT and loss follow the
+  trace; values held for 1 s). It gives no categorical impairment types (for example gradual vs abrupt). The
+  per-call profile fields (throughput mean and spread, latency mean and spread, loss) are available, with meanings
+  inferred from the data (`12_decode_profiles.py`) and consistent with that description.
+- **Analysis.** The stratification already specified in `35_onset_predictability.py` (tertiles of throughput level,
+  throughput variability, latency level, latency variability over the calls with an onset; per-onset five-draw
+  warned share; call-level cluster bootstrap) rerun with B = 2000. Exploratory.
+
+## Batch 5 (written 2026-11-17, before any Batch 5 analysis was run)
+
+### T10. Labelled target calls needed for transfer
+
+- Folds as in the transfer experiment (union of Meet and Teams profiles, seed 2000 + draw). For test fold k of the
+  target, the source model of the transfer condition is reused. k_lab in {5, 10, 20, 40} target calls are drawn
+  uniformly at random from the target calls outside test fold k (seed 5000 + 100 x draw + 10 x repeat + fold), 4
+  repeats per fold draw (20 per k in total).
+  - *recalibrate*: source model, fa10 threshold chosen on the k_lab labelled target calls (budget rule).
+  - *augment*: random forest retrained on the source training calls plus the k_lab target calls; fa10 threshold on
+    the same k_lab target calls.
+- Reported: share warned >= 3 s on the target test calls and FA/h reached, mean over the 20 repeats, with the
+  spread across repeats, beside transfer without target labels and in-app.
+
+### T11. Second-dataset check of the observation limit
+
+- Not run here: neither the MMSys 2024 challenge data nor the earlier 7-drop analysis is in this repository.
