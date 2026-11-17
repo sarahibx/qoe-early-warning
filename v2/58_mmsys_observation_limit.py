@@ -5,7 +5,7 @@ bottleneck capacity). Standalone (numpy, pandas only) so it can run isolated on 
 One step = 60 ms. Fields: true_capacity (bps), video_quality (0-5; missing skipped), observations[0] = receive rate
 of the most recent 60 ms interval (bps), observations[40] = delay of that interval (ms).
 Step drop at t0: capacity changes between t0-1 and t0; capacity at t0 and the median of the next 5 s are <= 50% of
-the median of the previous 5 s; no capacity decrease in the previous 10 s; complete data for 5 s before and 10 s after.
+the median of the previous 5 s; no other such step drop (>= 50%) in the previous 10 s; complete data for 5 s before and 10 s after.
 Reaction times from t0, searched within 10 s, each condition held for >= 3 consecutive steps (time of the first):
   delay rise        delay >= pre-drop 5 s median + 50 ms
   receive-rate fall receive rate < 70% of the pre-drop 5 s median

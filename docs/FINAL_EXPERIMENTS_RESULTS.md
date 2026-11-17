@@ -299,7 +299,7 @@ Table: `results/final/t9_stratification/onset_predictability.csv`.
 | Task | Status |
 |---|---|
 | T10 labelled target calls for transfer | Done. |
-| T11 second-dataset check of the observation limit | Blocked: the MMSys 2024 challenge data and the earlier 7-drop analysis are not in this repository. |
+| T11 second-dataset check of the observation limit | Blocked at the time; run in Round 2 as R2 (public data, new analysis). |
 
 ### T10. How many labelled target calls does transfer need? (fa10, h = 1, 20 draws per point)
 
@@ -357,6 +357,10 @@ Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 2" (committed before each
    model's false-alarm rate by 1.0 FA/h in Meet (CI reaches 0) and 1.7 FA/h in Teams [0.7, 2.9]; 13% / 19% of former
    false alarms become credited warnings. The post hoc 58% / 27% of T8 overstated the effect: most of those later
    drops do not meet the full onset rule.
+4. **On a second, public dataset the network reacts to a capacity drop about 1 s before video quality does (R2).**
+   Queuing delay rises 0.18 s after the drop and video quality falls after 1.38 s. The delay time reproduces the
+   earlier preliminary figure (0.18 s), but the receive-rate and quality times differ from it (0.42 s and 0.60 s
+   there). Those preliminary numbers came from 7 drops and are replaced by these.
 
 ## R1. Threshold grid at low budgets: done
 
@@ -442,6 +446,38 @@ Re-scoring of the stored scores and fa10 thresholds; h = 1 (`r7_baseline_floor.c
 **One sentence:** the 10 fps floor inflates the false-alarm rate modestly, by about 1-2 FA/h (10-20%; significant for
 Teams, borderline for Meet), while the extra low-baseline onsets are warned less often than the original ones, so the
 headline warned shares are not understated by the floor. RTP model: Teams -0.6 [-1.4, -0.1] FA/h, Meet no change.
+
+## R2. Observation limit on the public MMSys 2024 emulated data: done
+
+Uniform random sample of 600 of the 9,405 emulated calls (seed 2024; registered deviation, list in
+`r2_mmsys/r2_mmsys_sample.csv`), 20.6 h of calls, all files readable. 26 calls (4.3%) contain step drops, 128 drops
+in all (2-6 per call); most calls have constant or slowly stepping capacity. Median capacity 1,177 kbps before and
+228 kbps after a drop (after/before ratio 0.10-0.50, median 0.21). Times from the drop, each condition held for
+>= 180 ms, median with call-level 95% CI (`r2_mmsys_summary.csv`):
+
+| Signal | Drops | Median time | Within 1 s | Within 3 s | Not reached in 10 s | Placebo median (within 1 s) |
+|---|---|---|---|---|---|---|
+| Delay rise (>= +50 ms) | 128 | **0.18 s [0.12, 0.18]** | 90% | 95% | 2% | 7.9 s [6.1, 9.3] (5%) |
+| Receive-rate fall (< 70%) | 128 | **0.12 s [0.12, 0.21]** | 70% | 84% | 8% | not reached (6%) |
+| Video-quality drop (>= 0.5) | 125 | **1.38 s [1.14, 1.80]** | 30% | 73% | 14% | not reached (6%) |
+
+Placebo points: 528 calls (32 with enough quality values).
+
+- **The detectors are specific.** At points 10 s or more from any capacity change they fire within 1 s in only 5-6%
+  of calls, compared with 70-90% after a drop. The post-drop times are therefore reactions, not noise.
+- **The network signal comes first, by about 1 s.** Delay and receive rate react within two to three 60 ms steps.
+  Video quality follows a median of 1.08 s after the delay rise (interquartile range 0.54-1.71 s, 108 drops where
+  both were reached). The delay rise leads the quality drop by >= 3 s in 14% of these drops. This lead was computed
+  after the registered statistics, so it is descriptive.
+- **Sensitivity (descriptive).** Using only the first drop of each call (26 drops) gives 0.18 s (delay), 0.30 s
+  (receive rate) and 1.50 s (quality).
+- **Relation to the in-lab results.** This data has a different outcome measure (the dataset's video-quality score,
+  not received frame rate), sender and emulator. Even so, the same ordering holds: a passive observer sees the
+  capacity loss about a second before the quality loss, and only rarely 3 s or more before it. This agrees with the
+  12-16% of in-lab onsets warned >= 3 s and with the loss of recall from h = 1 to h = 5. The earlier preliminary
+  figures (7 drops, data not public: 0.18 / 0.42 / 0.60 s) are superseded by these.
+- **Limits.** The sample covers 6% of the calls, and the drops come from 26 calls, so the CIs reflect 26
+  independent units. The drops are emulated step changes, so gradual capacity loss is not covered.
 
 ## R5. Publication figures: done
 

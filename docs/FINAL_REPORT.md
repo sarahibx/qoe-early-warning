@@ -1298,6 +1298,10 @@ series and are skipped by this script.
 
 ### 8.6 Preliminary warning-budget finding (external, not reproduced here)
 
+**Superseded:** replaced by the reproducible analysis of 128 drops in the public MMSys 2024 emulated data
+(`FINAL_EXPERIMENTS_RESULTS.md`, R2). Medians there are 0.18 s (delay rise), 0.12 s (receive-rate fall) and 1.38 s
+(video-quality drop).
+
 Supplied by the author from a separate preliminary analysis of 24 Microsoft sample calls containing 7
 capacity drops. The data and code are **not** in this repository. After a capacity drop, the median
 delay was 0.18 s to a queuing-delay rise, 0.42 s to a receive-rate drop and 0.60 s to a video-quality

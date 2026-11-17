@@ -17,6 +17,12 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | T8 error analysis | `t8_onset_groups.csv`, `t8_onsets.csv`, `t8_false_alarms.csv`, `t8_false_alarm_summary.csv`, `t8_fa_followup_posthoc.csv` | `t8_example_{warned,missed,false_alarm}.png` | `50_error_analysis.py`, `51_fa_followup.py` |
 | T9 stratification | `t9_stratification/onset_predictability*.csv` | | `35_onset_predictability.py` |
 | T10 transfer labels | `t10_transfer_labels.csv`, `t10_transfer_reference.csv` | `t10_transfer_labels.png` | `52_transfer_labels.py` |
+| R1 low budgets | `r1_operating_curve.csv`, `r1_operating_curve_diffs.csv`, `r1_validation_hours.csv` | fig1 | `54_low_budget.py` |
+| R2 MMSys 2024 observation limit | `r2_mmsys/r2_mmsys_{drops,summary,sample}.csv`, `r2_mmsys/r2_mmsys_meta.json` | | `58_mmsys_observation_limit.py`, `remote_zip.py` |
+| R3 label-free calibration | `r3_labelfree.csv`, `r3_labelfree_subsets.csv`, `r3/*.pkl` | fig6 | `57_labelfree_calibration.py` |
+| R4 history length | `r4_history_length.csv` | | `56_history_length.py` |
+| R7 baseline floor | `r7_baseline_floor.csv` | | `55_baseline_floor.py` |
+| R5 publication figures | | `figures/fig1-fig6.{pdf,png}`, `figures/FIGURES.md` | `59_figures.py` |
 
 ## Protocol changes
 
@@ -28,6 +34,10 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | T3 test-time onset permutation and half-length circular shift | post hoc (5ecb9ab): the registered time shift is invalid for Meet (calls 37-38 s) |
 | T8 follow-up of false alarms by uncounted frame-rate drops | post hoc, after viewing the example timelines |
 | T9 categorical impairment types | not available in vcaml (confirmed from the paper); stratified by continuous profile parameters instead, as registered |
-| T11 second-dataset check | not run: data and earlier analysis not in this repository |
+| T11 second-dataset check | not run in Batch 5; run as R2 on the public data with a new analysis |
+| Round 2 plans R1-R7 | pre-registered (51dc813) |
+| R2 field mapping, 180 ms persistence, placebo noise floor | pre-registered (7895817), before any drop was analysed |
+| R2 600-call random sample instead of the full 8 GB download | pre-registered deviation (5d19253): link too slow for the full download |
+| R2 lead of delay over quality, first-drop-per-call sensitivity | post hoc, descriptive |
 
 Main-protocol deviations (before these experiments) are listed in `PROTOCOL_V2.md`, section "Deviations".

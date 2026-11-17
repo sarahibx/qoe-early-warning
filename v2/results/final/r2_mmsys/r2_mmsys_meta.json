@@ -1,0 +1,15 @@
+{
+  "task": "R2",
+  "created": "2026-11-17T21:46:28",
+  "git_commit": "25d87abdb713ab48f66366d8cb1a097be82e3d98",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "calls": 600,
+  "unreadable_files": 0,
+  "hours": 20.640533333333334,
+  "bootstrap": 2000,
+  "seed": 12345,
+  "step_s": 0.06,
+  "wall_clock_s": 2581.8
+}
