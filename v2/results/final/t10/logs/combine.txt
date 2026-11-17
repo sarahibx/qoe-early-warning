@@ -1,0 +1,24 @@
+target        mode  k_lab  repeats  share_ge3  share_p10  share_p90  share_min  share_max  fa_per_hour  fa_p10  fa_p90
+  meet     augment      5       20       30.2       15.3       44.7       11.1       57.8        67.25   30.33  124.42
+  meet     augment     10       20       14.4        6.2       24.4        0.0       26.7        20.43    5.82   36.88
+  meet     augment     20       20       12.3        6.7       20.2        4.4       22.2         9.44    2.86   15.04
+  meet     augment     40       20        9.2        4.4       15.6        2.2       17.8         4.03    1.80    5.82
+  meet recalibrate      5       20       22.9       13.1       35.8        6.7       37.8        41.25   19.17   58.57
+  meet recalibrate     10       20       14.6        4.4       22.7        2.2       26.7        16.57    8.05   26.35
+  meet recalibrate     20       20       13.7        6.7       20.0        6.7       22.2        12.86    6.16   17.03
+  meet recalibrate     40       20        8.2        6.4       11.3        0.0       13.3         8.59    4.80   11.84
+ teams     augment      5       20        6.9        0.0       16.0        0.0       18.9        12.02    0.62   29.33
+ teams     augment     10       20        2.7        0.0        5.5        0.0       11.4         3.67    0.28    6.94
+ teams     augment     20       20        1.7        0.0        3.2        0.0        5.3         1.96    0.59    3.77
+ teams     augment     40       20        2.8        0.8        5.4        0.8        9.1         2.82    1.21    5.04
+ teams recalibrate      5       20       15.3        8.2       21.6        6.1       26.5        21.58    8.59   35.50
+ teams recalibrate     10       20       11.7        6.1       16.7        6.1       18.2        15.23    7.75   21.02
+ teams recalibrate     20       20        8.4        4.5       12.2        4.5       14.4         9.12    5.29   11.99
+ teams recalibrate     40       20        7.5        4.5       10.7        3.8       12.1         7.44    4.92   11.65
+target condition  share_ge3  fa_per_hour
+  meet    in-app      0.204        9.317
+  meet  transfer      0.031        2.911
+  meet    pooled      0.120        5.047
+ teams    in-app      0.124        9.840
+ teams  transfer      0.038        2.491
+ teams    pooled      0.164       12.456

@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# One command for every table and figure of progress report 3 and the final-report experiments
+# (docs/FINAL_EXPERIMENTS_PROTOCOL.md), from the raw vcaml in-lab release listed in ../manifest.csv.
+# Fixed seeds throughout (fold draws 2000-2004, bootstrap 12345, see each *_meta.json); fold assignments are
+# rebuilt deterministically and saved to results/final/folds.csv by the last step. Per-call feature caches are built
+# from the raw files on first use. Steps whose outputs exist are skipped by the resumable runners.
+# Usage (from v2/): QOE_CACHE=<cache dir> PY=<python> bash reproduce_final.sh
+set -euo pipefail
+PY="${PY:-python}"
+C="${QOE_CACHE:?set QOE_CACHE to the feature-cache directory}"
+M=../manifest.csv
+export QOE_CACHE PY
+t0=$(date +%s)
+step() { echo "== $* ($(( $(date +%s) - t0 )) s)"; }
+
+step "main grid (protocol v2, both settings) and five-draw summary"
+bash run_main_grid.sh ipudp
+bash run_main_grid.sh rtp
+"$PY" 29_combine_settings.py --dir results/main --apps meet teams webex --draws 5
+
+step "H1, pre-onset state, event study, timelines, multiplicity"
+"$PY" 30_h1_timing.py --manifest $M --cache "$C"
+"$PY" 30_h1_timing.py --manifest $M --cache "$C" --gap 10
+"$PY" 32_pre_onset_state.py --manifest $M --cache "$C"
+"$PY" 39_event_study.py --manifest $M --cache "$C"
+for app in meet teams; do "$PY" 31_timelines.py --manifest $M --cache "$C" --app $app; done
+"$PY" 37_multiplicity.py
+
+step "ablation, transfer, matched false alarms, recalibration"
+for app in meet teams; do for s in ipudp rtp; do for r in 0 1 2 3 4; do
+  "$PY" 33_ablation.py --manifest $M --cache "$C" --app $app --setting $s --draw $r; done; done; done
+"$PY" 33_ablation.py --combine --draws 5
+for r in 0 1 2 3 4; do "$PY" 34_transfer.py --manifest $M --cache "$C" --draw $r; done
+"$PY" 34_transfer.py --combine --draws 5
+for app in meet teams; do for r in 0 1 2 3 4; do
+  "$PY" 36_matched_fa.py --scores --manifest $M --cache "$C" --app $app --draw $r; done; done
+"$PY" 36_matched_fa.py --curves --draws 5
+for r in 0 1 2 3 4; do "$PY" 38_recalibration.py --manifest $M --cache "$C" --draw $r; done
+"$PY" 38_recalibration.py --combine --draws 5
+"$PY" 35_onset_predictability.py
+
+step "sensitivity analyses and small analyses"
+bash run_sensitivity.sh
+"$PY" 41_sensitivity_summary.py
+"$PY" 40_small_analyses.py
+
+step "final-report experiments: score store (verified against the main grid)"
+bash run_final_scores.sh
+
+step "Batch 1: T1 cluster bootstrap, T2 operating curve, T3 negative controls"
+"$PY" 43_cluster_bootstrap.py
+"$PY" 44_operating_curve.py
+"$PY" 45_negative_controls.py
+
+step "Batch 2: T4 decline start, T5 precedence (+ event study with B = 2000)"
+"$PY" 46_decline_start.py
+"$PY" 47_precedence.py
+"$PY" 39_event_study.py --manifest $M --cache "$C" --boot 2000 --out results/final/event_study_b2000
+
+step "Batch 3: T6 temporal baselines, T7 model families"
+for app in meet teams; do for r in 0 1 2 3 4; do "$PY" 48_temporal_baselines.py --app $app --draw $r; done; done
+"$PY" 48_temporal_baselines.py --combine
+"$PY" 49_model_families.py
+
+step "Batch 4: T8 error analysis (+ post hoc follow-up), T9 stratification"
+"$PY" 50_error_analysis.py
+"$PY" 51_fa_followup.py
+"$PY" 35_onset_predictability.py --boot 2000 --out results/final/t9_stratification
+
+step "Batch 5: T10 labelled target calls for transfer"
+for r in 0 1 2 3 4; do "$PY" 52_transfer_labels.py --draw $r; done
+"$PY" 52_transfer_labels.py --combine
+
+step "runs.json and fold assignments"
+"$PY" 53_runs_manifest.py
+step "done"
