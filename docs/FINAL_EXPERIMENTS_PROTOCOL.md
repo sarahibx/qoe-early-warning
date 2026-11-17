@@ -255,3 +255,11 @@ Same evaluation and profile-level bootstrap (B = 2000) as above unless stated.
   10 s; not reached = censored (reported).
 - **Statistics.** Median time and call-level bootstrap CI (B = 2000; drops of a call resampled together), share
   reached within 1 s, counts.
+- **Field mapping (recorded 2026-11-17 from the format of one public sample call, before any drop was analysed).**
+  One step = 60 ms; per call `true_capacity` (bps), `video_quality` (0-5, missing values skipped),
+  `observations` (150 values; slot 0 of each feature is the most recent 60 ms interval, checked by the shift pattern
+  of the slots). Receive rate = observation 0 (bps); delay = observation 40 (ms). Because 60 ms values are noisy, each
+  condition (i)-(iii) must hold for >= 3 consecutive steps (180 ms); the time is that of the first of them. **Noise
+  floor (placebo):** the same detectors run from time points at least 10 s away from any capacity change (one per call
+  where available, the first such point after 10 s); their times give the chance-trigger distribution against which
+  the post-drop times are read.
