@@ -186,3 +186,72 @@ protocol's budget rule on validation calls; paired differences against the rando
 ### T11. Second-dataset check of the observation limit
 
 - Not run here: neither the MMSys 2024 challenge data nor the earlier 7-drop analysis is in this repository.
+
+## Round 2 (written 2026-11-17, before any Round 2 analysis was run)
+
+Same evaluation and profile-level bootstrap (B = 2000) as above unless stated.
+
+### R1. Threshold grid at low budgets
+
+- **Rule.** For budget b, first the protocol rule on the protocol grid (unchanged). Only if no protocol candidate meets
+  b on the validation calls, the search continues over every distinct validation score above the 99th percentile, up
+  to the maximum (largest validation recall with validation FA/h <= b, ties to the lower FA/h). If still no candidate
+  meets b, the fold is **budget not reachable**: the method issues no alarm in that test fold (an operator who cannot
+  meet the budget does not alarm), and the fold is counted and reported. Folds where the protocol grid met b keep their
+  threshold, so every cell that was reachable before reproduces exactly (asserted for 10 and 20 FA/h).
+- **Reported.** T2 table and figures at 1, 2, 5, 10, 20 FA/h for all four methods and h = 1, 3, 5: share warned >= 3 s,
+  FA/h reached, folds with the budget not reachable, and the monitored validation hours per fold (a budget b cannot be
+  resolved when one false alarm on the validation calls already exceeds b).
+- **Secondary.** The same shares computed only over test folds whose budget was reachable (onsets of those folds).
+
+### R3. Label-free threshold calibration for transfer
+
+- **Setting.** Transfer folds and source models of the transfer experiment (union-profile folds, seed 2000 + draw;
+  random forest trained on the source application's training calls; IP/UDP; h = 1).
+- **Method.** Unlabelled target calls = target calls outside the test fold. Target alarm rate r = alarms per monitored
+  hour that the source model's fa10 threshold produces on the source validation calls (label-free on the target).
+  The threshold is the value at which the source model's alarms on the unlabelled target calls (alarm policy with
+  cooldown, every second after the startup) come closest to r per monitored hour (ties to the higher threshold);
+  found over the distinct scores of those calls. No target label is used.
+- **Secondary.** Fixed target rate of 10 alarms per monitored hour.
+- **Unlabelled calls.** n_u in {5, 10, 20, 40, all}; subsets drawn uniformly (seed 7000 + 100 x draw + 10 x repeat +
+  fold), 4 repeats per fold draw (20 per n_u); "all" once per draw.
+- **Comparisons (same target test calls).** Source threshold as is (transfer), T10 recalibration with 20 / 40
+  labelled calls, in-application training. For n_u = all: share warned >= 3 s and FA/h reached, five-draw means with
+  profile-level CIs, paired differences label-free - transfer and label-free - in-app. For subsets: mean and 10th-90th
+  percentile over the 20 draws. The source-threshold condition must reproduce the transfer experiment exactly.
+
+### R4. History length
+
+- **Definition.** The only features reaching back 11 s are the four relative-level features (current value over the
+  median of the previous 10 s, for packets, bytes, bursts and mean inter-arrival time); every other context window is
+  <= 5 s. History H in {5, 11, 20} s: the relative-level features use the median of the previous H - 1 s (at least 3);
+  for H = 20 the rolling mean and standard deviation over 20 s of the same four series are added (40 features). H = 11
+  is the main grid (32 features; must reproduce exactly). The traffic-change rule is not changed.
+- **Run.** Random forest, IP/UDP, h = 1, fa10, Meet and Teams, the main grid's folds and five draws, thresholds on
+  validation. Reported: share warned >= 3 s, recall, FA/h, paired differences 5 - 11 and 20 - 11 s.
+
+### R7. Event definition: baseline floor
+
+- **Alternative definition.** The onset rule with the baseline floor lowered from 10 to 5 fps (everything else
+  unchanged, including episodes and masks). Secondary: no floor.
+- **Re-scoring only.** The stored main-grid scores and their fa10 thresholds (chosen on validation with the original
+  labels) are re-scored against the alternative onsets: share warned >= 3 s, recall, FA/h, onsets added, and the number
+  of former false alarms that now credit an onset. Random forest IP/UDP and RTP, traffic rule, random; Meet and Teams;
+  profile-level CIs.
+- **Statement.** The false-alarm rate is called inflated by the 10 fps floor if the FA/h under the alternative is lower
+  with a paired CI excluding 0.
+
+### R2. Observation limit on the MMSys 2024 emulated data (T11)
+
+- **Data.** The public emulated dataset of the ACM MMSys 2024 bandwidth-estimation challenge (calls with ground-truth
+  bottleneck capacity). The mapping of fields (capacity, receive rate, delay, video quality) and the step length is
+  recorded from the data format before any statistic is computed.
+- **Step drop.** A step at time t0 where the ground-truth capacity falls by >= 50% from the median of the previous 5 s
+  to the median of the following 5 s, with the drop happening within one step and no other drop in the preceding 10 s.
+- **Times.** From t0 to (i) delay rise: first step where the delay exceeds the pre-drop 5 s median by >= 50 ms;
+  (ii) receive-rate fall: first step where the receive rate is below 70% of its pre-drop 5 s median; (iii) quality
+  drop: first step where the video quality score falls below its pre-drop 5 s median by >= 0.5. Each searched within
+  10 s; not reached = censored (reported).
+- **Statistics.** Median time and call-level bootstrap CI (B = 2000; drops of a call resampled together), share
+  reached within 1 s, counts.
