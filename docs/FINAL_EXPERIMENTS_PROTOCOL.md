@@ -263,3 +263,9 @@ Same evaluation and profile-level bootstrap (B = 2000) as above unless stated.
   floor (placebo):** the same detectors run from time points at least 10 s away from any capacity change (one per call
   where available, the first such point after 10 s); their times give the chance-trigger distribution against which
   the post-drop times are read.
+- **Deviation (2026-11-17, before any drop was analysed): random sample of calls.** The emulated dataset is three zip
+  archives of 9,405 calls (8 GB); the available link delivers about 0.05-0.11 MB/s, so the full download would take
+  more than 20 hours. The analysis reads individual calls from the remote archives with HTTP range requests
+  (`v2/remote_zip.py`) and uses a uniform random sample of 600 calls (members of the three archives sorted by archive
+  and name, numpy seed 2024, without replacement). Everything else is as registered. The sample list is saved with the
+  results so the same calls can be re-read.
