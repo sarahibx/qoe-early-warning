@@ -40,7 +40,7 @@ for r in 0 1 2 3 4; do "$PY" 34_transfer.py --manifest $M --cache "$C" --draw $r
 "$PY" 34_transfer.py --combine --draws 5
 for app in meet teams; do for r in 0 1 2 3 4; do
   "$PY" 36_matched_fa.py --scores --manifest $M --cache "$C" --app $app --draw $r; done; done
-"$PY" 36_matched_fa.py --curves --draws 5
+"$PY" 36_matched_fa.py --curves --draws 5 --manifest $M --cache "$C"
 for r in 0 1 2 3 4; do "$PY" 38_recalibration.py --manifest $M --cache "$C" --draw $r; done
 "$PY" 38_recalibration.py --combine --draws 5
 "$PY" 35_onset_predictability.py

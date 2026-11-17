@@ -376,7 +376,7 @@ def rtp_second_features(dn: pd.DataFrame, t0: float, n: int, sel: dict | None = 
     vals = {c: np.full(n, np.nan) for c in RTP_BASE if c not in COUNTS}
     cnt = {c: np.zeros(n) for c in COUNTS}
     for r, sr in enumerate(selection):
-        vk = [(s, sr["video_pt"]) for s in sr["video"] if (s, sr["video_pt"]) in rows]
+        vk = [(s, sr["video_pt"]) for s in sorted(sr["video"]) if (s, sr["video_pt"]) in rows]   # fixed order
         ok = [k for k in rows if k[0] in sr["valid"] and k[1] != sr["video_pt"]]
         cnt["rtp_other_pt_pkts"][r] = sum(rows[k]["pkts"][r] for k in ok)
         cnt["rtp_other_pt_bytes"][r] = sum(rows[k]["bytes"][r] for k in ok)
