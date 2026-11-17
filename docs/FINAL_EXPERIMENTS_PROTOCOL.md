@@ -57,6 +57,14 @@ recorded close in time, so T1 adds two coarser cluster definitions as stricter c
 - **Pass criterion.** A control passes if its share warned >= 3 s is not above the random-alarm level: its point
   estimate lies within the random-alarm 95% CI, or the paired difference control - random has a CI that includes 0.
   Reported with the paired difference control - model.
+- **Amendment (post hoc, 2026-11-17, after the first T3 run).** Every Meet call that contains an onset is 37-38 s
+  long, so the +30 s shift drops all 45 Meet onsets, and the circular +30 s shift within the 27-28 s monitored part
+  moves Meet onsets by a median of only 2 s (still inside the 11 s credit window): neither version of (b) is a valid
+  control for Meet. Teams calls are 44-70 s (median circular displacement 18 s). Added, run after this note:
+  (b2) *test-time onset permutation*: the unchanged model and thresholds; in each test fold the onset lists (with
+  their episodes) are permuted across the test calls with at least one onset that have the same length (seed
+  6000 + draw); a call keeps its own onsets only if no other call of its length exists. (b3) circular shift by half
+  the monitored length. Both for Meet and Teams; same pass criterion.
 
 ## Batch 2 (written 2026-11-17, before any Batch 2 analysis was run)
 
