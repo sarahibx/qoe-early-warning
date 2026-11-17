@@ -57,3 +57,41 @@ recorded close in time, so T1 adds two coarser cluster definitions as stricter c
 - **Pass criterion.** A control passes if its share warned >= 3 s is not above the random-alarm level: its point
   estimate lies within the random-alarm 95% CI, or the paired difference control - random has a CI that includes 0.
   Reported with the paired difference control - model.
+
+## Batch 2 (written 2026-11-17, before any Batch 2 analysis was run)
+
+Both analyses use Meet and Teams (Webex: descriptive rule), label shift +1, the onsets of the main grid, and the
+profile-level bootstrap (B = 2000, seed 12345; one profile = one call, so onsets of a call are resampled together).
+
+### T4. Warning relative to the decline start
+
+- **Decline start.** For an onset at t with baseline b (the baseline in force at t), walk back from t - 1 while the
+  received frame rate is below 0.9 b. The decline start d is the earliest second of this run (d = t if fps(t - 1)
+  >= 0.9 b). The walk stops at a second without a label, at the 10 s startup, and at a second inside an earlier
+  episode; an onset whose run reaches one of these is flagged as censored. D = t - d is the visible deterioration
+  before the onset.
+- **Re-scoring.** Main model (random forest, IP/UDP, h = 1, fa10, five draws), the same credited alarms as the main
+  grid (credit rule relative to the onset, unchanged). For a credited alarm on row s: warning before the decline start
+  = d - s - 1 - 0.083 s. Reported: share of all onsets warned >= 0, >= 1 and >= 3 s before the decline start, beside
+  the share warned >= 3 s before the onset; the same for the IP/UDP + RTP model and the traffic rule; distribution of
+  D (counts per value, median, share D >= 1, share D >= 3, censored count).
+- **Reading.** The difference between "warned >= 3 s before onset" and "warned >= 3 s before decline start" is the
+  part of the reported warning that arrives after the frame rate has started to fall.
+
+### T5. Per-onset precedence test (H1 strengthening)
+
+- **Normal range.** Per call, the H1 control rows (after startup, labelled, >= 5 s from every episode second;
+  >= 5 rows needed). For each series x in {byte rate, inter-arrival std, received fps}: a row is *out of range* if
+  x < 5th or x > 95th percentile of the call's control rows (the same two-sided rule for all three series).
+- **Departure.** k_x = number of consecutive out-of-range rows immediately before the onset (rows t - 1, t - 2, ...,
+  at most 10); a row before the startup, inside an earlier episode, or (for fps) without a label ends the run. The
+  sustained departure time is t - k_x. Lead of feature f = k_f - k_fps (positive: traffic left its normal range first
+  and stayed out until the onset).
+- **Statistics per application and feature (bytes, iat_std; "either" = max(k_bytes, k_iat) as secondary):** mean and
+  median lead with profile-level CIs; share of onsets with lead > 0 (traffic first), lead < 0 (frame rate first) and
+  lead = 0.
+- **Test.** Precedence is supported for an application and feature if the CI of P(lead > 0) - P(lead < 0) lies above
+  0; it is contradicted if the CI lies below 0; otherwise not established. Primary features: bytes and iat_std (two
+  tests per application, reported without correction and with Holm over the four).
+- **Secondary.** First-exit version: the first out-of-range row in [t - 10, t - 1] (no persistence required); none
+  -> t. The event-study figure is redrawn with profile-level bands (B = 2000).
