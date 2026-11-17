@@ -95,3 +95,36 @@ profile-level bootstrap (B = 2000, seed 12345; one profile = one call, so onsets
   tests per application, reported without correction and with Holm over the four).
 - **Secondary.** First-exit version: the first out-of-range row in [t - 10, t - 1] (no persistence required); none
   -> t. The event-study figure is redrawn with profile-level bands (B = 2000).
+
+## Batch 3 (written 2026-11-17, before any Batch 3 analysis was run)
+
+Primary setting only (IP/UDP, h = 1, fa10, Meet and Teams, five fold draws, the main grid's folds), thresholds by the
+protocol's budget rule on validation calls; paired differences against the random forest with profile-level CIs
+(B = 2000). Webex is not run (descriptive rule).
+
+### T6. Temporal baselines
+
+- **(a) CUSUM change-point score (label-free, no training).** For x in {byte rate, inter-arrival std}, causal
+  reference per row s: median m_s and robust scale r_s = 1.4826 x MAD of rows s - 20 .. s - 1 (at least 5 rows,
+  r_s floored at 1e-9 and at 5% of |m_s|); standardised deviation in the degradation direction, z = (m_s - x_s) / r_s
+  for the byte rate (a drop) and z = (x_s - m_s) / r_s for the inter-arrival std (a rise); z = 0 without enough
+  history. One-sided CUSUM C_s = max(0, C_{s-1} + z_s - 0.5), no reset. Score = max(C_bytes, C_iat). Direction is set
+  by the mechanism (congestion lowers delivered bytes and spreads packet arrivals), not by results.
+- **(b) Sequence model (GRU).** Input: the 32 IP/UDP features of rows s - 10 .. s (11 rows; rows before the call
+  start are zero after standardisation, with a 0/1 padding indicator), standardised with training-fold means and
+  standard deviations. One GRU layer (hidden 32), last hidden state -> linear -> logit. Target and training rows as
+  the random forest (same targets, labelled rows of training calls); class-weighted binary cross-entropy (positive
+  weight = negatives / positives on the training rows). Adam, learning rate 1e-3, batch 256, at most 40 epochs, early
+  stopping on the weighted loss of the validation calls (patience 5, best epoch restored); torch seed 0 per fold,
+  CPU, single thread. No architecture or setting is changed after results are seen.
+- **Reported.** Share warned >= 3 s, recall, FA/h reached; paired difference vs the random forest.
+- **Reading.** If neither baseline beats the random forest (difference CI includes 0 or is below 0), the result is
+  consistent with the limit lying in the signal rather than the model family, within the tested families.
+
+### T7. Model-family robustness and fixed settings
+
+- **Models.** Logistic regression and histogram gradient boosting as already run in the main grid with fixed
+  settings (no tuning anywhere; no setting is changed in this batch). Settings recorded from the code.
+- **Reported.** Primary endpoint per model and setting; per model: model - random, H2 (model - traffic rule) and H3
+  (RTP - IP/UDP), profile-level CIs (B = 2000). A conclusion "does not depend on the model family" if all three
+  models give the same CI decision.
