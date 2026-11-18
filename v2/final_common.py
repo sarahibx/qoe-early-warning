@@ -20,7 +20,8 @@ STORE = Path("results/final/scores")
 OUT = Path("results/final")
 DRAWS = range(5)
 B = 2000                       # profile-level bootstrap (T1 onward); each profile is one call within an application
-CACHE = __import__("os").environ.get("QOE_CACHE", "C:/Users/Dell/Downloads/vcaml_cache")   # feature-cache prefix
+CACHE = __import__("os").path.expanduser(__import__("os").environ.get("QOE_CACHE", "~/Downloads/vcaml_cache"))
+# feature-cache prefix (set QOE_CACHE; reproduce_final.sh requires it)
 
 
 def load_base(app, cache=CACHE):

@@ -7,7 +7,7 @@
     "--manifest",
     "manifest.csv",
     "--cache",
-    "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache",
+    "~\\Downloads\\vcaml_cache",
     "--app",
     "meet",
     "--h",
@@ -35,7 +35,7 @@
   },
   "args": {
     "manifest": "manifest.csv",
-    "cache": "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache",
+    "cache": "~\\Downloads\\vcaml_cache",
     "app": "meet",
     "h": 1,
     "boot": 1000,

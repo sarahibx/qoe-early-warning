@@ -1,7 +1,7 @@
-C:\Users\SarahIbrahim\OneDrive - SirenAssociates\Desktop\sarah\uni\cmps342-networks\course project\project_code\v2\qoe_common.py:391: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
+~\OneDrive - SirenAssociates\Desktop\sarah\uni\cmps342-networks\course project\project_code\v2\qoe_common.py:391: FutureWarning: Downcasting behavior in `replace` is deprecated and will be removed in a future version. To retain the old behavior, explicitly call `result.infer_objects(copy=False)`. To opt-in to the future behavior, set `pd.set_option('future.no_silent_downcasting', True)`
   df["rtp_marker"].replace({"True": 1, "False": 0, True: 1, False: 0}), errors="coerce")
-received: 889 calls, 4 failures in 206 s -> C:\Users\SarahIbrahim\Downloads\vcaml_cache_down_recv
-  fail in_lab_webex_webex-chrome-92_65_27_0_0_49_106-1684200367 ValueError: C:\Users\SarahIbrahim\Downloads\vcaml_data\in_lab_data\in_lab_data\2
-  fail in_lab_meet_meet-chrome-5077_1279_36_5_0_38_1-1684283743 ValueError: C:\Users\SarahIbrahim\Downloads\vcaml_data\in_lab_data\in_lab_data\2
-  fail in_lab_teams_teams-chrome-85_19_7_1_0_47_233-1684276863 ValueError: C:\Users\SarahIbrahim\Downloads\vcaml_data\in_lab_data\in_lab_data\2
-  fail in_lab_teams_teams-chrome-9253_1453_42_5_0_41_232-1684276773 ValueError: C:\Users\SarahIbrahim\Downloads\vcaml_data\in_lab_data\in_lab_data\2
+received: 889 calls, 4 failures in 206 s -> ~\Downloads\vcaml_cache_down_recv
+  fail in_lab_webex_webex-chrome-92_65_27_0_0_49_106-1684200367 ValueError: ~\Downloads\vcaml_data\in_lab_data\in_lab_data\2
+  fail in_lab_meet_meet-chrome-5077_1279_36_5_0_38_1-1684283743 ValueError: ~\Downloads\vcaml_data\in_lab_data\in_lab_data\2
+  fail in_lab_teams_teams-chrome-85_19_7_1_0_47_233-1684276863 ValueError: ~\Downloads\vcaml_data\in_lab_data\in_lab_data\2
+  fail in_lab_teams_teams-chrome-9253_1453_42_5_0_41_232-1684276773 ValueError: ~\Downloads\vcaml_data\in_lab_data\in_lab_data\2

@@ -7,7 +7,7 @@
     "--manifest",
     "../manifest.csv",
     "--cache",
-    "C:/Users/Dell/Downloads/vcaml_cache",
+    "~/Downloads/vcaml_cache",
     "--boot",
     "2000",
     "--out",
@@ -35,7 +35,7 @@
   },
   "args": {
     "manifest": "../manifest.csv",
-    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "boot": 2000,
     "out": "results/final/event_study_b2000"
   },

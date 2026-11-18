@@ -8,3 +8,5 @@ scikit-learn==1.9.1
 scipy==1.18.1
 joblib==1.5.2
 matplotlib==3.10.9
+torch==2.15.0     # CPU build; T6 GRU baseline (48_temporal_baselines.py) only
+# optional, for v2/download_data.py: gdown

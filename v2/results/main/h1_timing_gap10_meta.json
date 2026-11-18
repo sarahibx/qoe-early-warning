@@ -7,7 +7,7 @@
     "--manifest",
     "../manifest.csv",
     "--cache",
-    "C:/Users/Dell/Downloads/vcaml_cache",
+    "~/Downloads/vcaml_cache",
     "--out",
     "results/main",
     "--gap",
@@ -35,7 +35,7 @@
   },
   "args": {
     "manifest": "../manifest.csv",
-    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "out": "results/main",
     "label_shift": 1,
     "boot": 1000,

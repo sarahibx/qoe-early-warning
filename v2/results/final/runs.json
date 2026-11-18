@@ -9,7 +9,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--boot",
    "2000",
    "--out",
@@ -345,7 +345,7 @@
    "--draw",
    "0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--horizons",
    "1",
    "3",
@@ -386,7 +386,7 @@
    "1",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2001,
@@ -422,7 +422,7 @@
    "2",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2002,
@@ -458,7 +458,7 @@
    "3",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2003,
@@ -494,7 +494,7 @@
    "4",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2004,
@@ -532,7 +532,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2000,
@@ -576,7 +576,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2001,
@@ -620,7 +620,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2002,
@@ -664,7 +664,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2003,
@@ -708,7 +708,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2004,
@@ -750,7 +750,7 @@
    "0",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2000,
@@ -786,7 +786,7 @@
    "1",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2001,
@@ -822,7 +822,7 @@
    "2",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2002,
@@ -858,7 +858,7 @@
    "3",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2003,
@@ -894,7 +894,7 @@
    "4",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2004,
@@ -930,7 +930,7 @@
    "0",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2000,
@@ -966,7 +966,7 @@
    "1",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2001,
@@ -1002,7 +1002,7 @@
    "2",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2002,
@@ -1038,7 +1038,7 @@
    "3",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2003,
@@ -1074,7 +1074,7 @@
    "4",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2004,
@@ -1112,7 +1112,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2000,
@@ -1156,7 +1156,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2001,
@@ -1200,7 +1200,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2002,
@@ -1244,7 +1244,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2003,
@@ -1288,7 +1288,7 @@
    "1",
    "--shuffle",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2004,
@@ -1330,7 +1330,7 @@
    "0",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2000,
@@ -1366,7 +1366,7 @@
    "1",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2001,
@@ -1402,7 +1402,7 @@
    "2",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2002,
@@ -1438,7 +1438,7 @@
    "3",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2003,
@@ -1474,7 +1474,7 @@
    "4",
    "--verify",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": 2004,
@@ -2360,7 +2360,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2402,7 +2402,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2444,7 +2444,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2486,7 +2486,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2528,7 +2528,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2570,7 +2570,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2612,7 +2612,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2654,7 +2654,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2696,7 +2696,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2738,7 +2738,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2780,7 +2780,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2822,7 +2822,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2864,7 +2864,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2906,7 +2906,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2948,7 +2948,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -2990,7 +2990,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3032,7 +3032,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3074,7 +3074,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3116,7 +3116,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3158,7 +3158,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3200,7 +3200,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3242,7 +3242,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3284,7 +3284,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3326,7 +3326,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3368,7 +3368,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3410,7 +3410,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3452,7 +3452,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3494,7 +3494,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3536,7 +3536,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3578,7 +3578,7 @@
    "--out",
    "results/main",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3602,7 +3602,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "python": "3.13.17",
   "numpy": "2.3.3",
@@ -3619,7 +3619,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--out",
    "results/main",
    "--gap",
@@ -3641,7 +3641,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--out",
    "results/main",
    "--gap",
@@ -3692,7 +3692,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "python": "3.13.17",
   "numpy": "2.3.3",
@@ -3731,7 +3731,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet"
   ],
@@ -3750,7 +3750,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams"
   ],
@@ -3783,7 +3783,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--draw",
    "0"
   ],
@@ -3802,7 +3802,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--draw",
    "1"
   ],
@@ -3821,7 +3821,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--draw",
    "2"
   ],
@@ -3840,7 +3840,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--draw",
    "3"
   ],
@@ -3859,7 +3859,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--draw",
    "4"
   ],
@@ -3902,7 +3902,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3950,7 +3950,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -3998,7 +3998,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4046,7 +4046,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4094,7 +4094,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4142,7 +4142,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4190,7 +4190,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4238,7 +4238,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4286,7 +4286,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4334,7 +4334,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4382,7 +4382,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4430,7 +4430,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4478,7 +4478,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4526,7 +4526,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4574,7 +4574,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4622,7 +4622,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4670,7 +4670,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4718,7 +4718,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4766,7 +4766,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4814,7 +4814,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4862,7 +4862,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4910,7 +4910,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -4958,7 +4958,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5006,7 +5006,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5054,7 +5054,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5102,7 +5102,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5150,7 +5150,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5198,7 +5198,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5246,7 +5246,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5294,7 +5294,7 @@
    "--out",
    "results/sensitivity/decoded",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5364,7 +5364,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5410,7 +5410,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5456,7 +5456,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5502,7 +5502,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5548,7 +5548,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5594,7 +5594,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5640,7 +5640,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5686,7 +5686,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5732,7 +5732,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5778,7 +5778,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5824,7 +5824,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5870,7 +5870,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5916,7 +5916,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -5962,7 +5962,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6008,7 +6008,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6054,7 +6054,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6100,7 +6100,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6146,7 +6146,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6192,7 +6192,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6238,7 +6238,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6284,7 +6284,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6330,7 +6330,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6376,7 +6376,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6422,7 +6422,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6468,7 +6468,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6514,7 +6514,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6560,7 +6560,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6606,7 +6606,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6652,7 +6652,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6698,7 +6698,7 @@
    "--out",
    "results/sensitivity/shift0",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6768,7 +6768,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6814,7 +6814,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6860,7 +6860,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6906,7 +6906,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6952,7 +6952,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -6998,7 +6998,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7044,7 +7044,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7090,7 +7090,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7136,7 +7136,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7182,7 +7182,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7228,7 +7228,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7274,7 +7274,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7320,7 +7320,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7366,7 +7366,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7412,7 +7412,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7458,7 +7458,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7504,7 +7504,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7550,7 +7550,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7596,7 +7596,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7642,7 +7642,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7688,7 +7688,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7734,7 +7734,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7780,7 +7780,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7826,7 +7826,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7872,7 +7872,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7918,7 +7918,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -7964,7 +7964,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8010,7 +8010,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8056,7 +8056,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8102,7 +8102,7 @@
    "--out",
    "results/sensitivity/shift2",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8174,7 +8174,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8222,7 +8222,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8270,7 +8270,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8318,7 +8318,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8366,7 +8366,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8414,7 +8414,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8462,7 +8462,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8510,7 +8510,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8558,7 +8558,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8606,7 +8606,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8654,7 +8654,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8702,7 +8702,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8750,7 +8750,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8798,7 +8798,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8846,7 +8846,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8894,7 +8894,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8942,7 +8942,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -8990,7 +8990,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9038,7 +9038,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9086,7 +9086,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9134,7 +9134,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9182,7 +9182,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9230,7 +9230,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9278,7 +9278,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9326,7 +9326,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9374,7 +9374,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9422,7 +9422,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9470,7 +9470,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9518,7 +9518,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9566,7 +9566,7 @@
    "--out",
    "results/sensitivity/wmax5",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "seeds": {
    "folds_and_random_scores": [
@@ -9614,7 +9614,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9637,7 +9637,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9660,7 +9660,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9683,7 +9683,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9706,7 +9706,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9729,7 +9729,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9752,7 +9752,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9775,7 +9775,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9798,7 +9798,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9821,7 +9821,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "meet",
    "--setting",
@@ -9844,7 +9844,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -9867,7 +9867,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -9890,7 +9890,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -9913,7 +9913,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -9936,7 +9936,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -9959,7 +9959,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -9982,7 +9982,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -10005,7 +10005,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -10028,7 +10028,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -10051,7 +10051,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache",
+   "~/Downloads/vcaml_cache",
    "--app",
    "teams",
    "--setting",
@@ -10075,7 +10075,7 @@
    "--manifest",
    "../manifest.csv",
    "--cache",
-   "C:/Users/Dell/Downloads/vcaml_cache"
+   "~/Downloads/vcaml_cache"
   ],
   "python": "3.13.17",
   "numpy": "2.3.3",

@@ -23,7 +23,7 @@
     "--out",
     "scratch/pilot",
     "--cache",
-    "C:/Users/Dell/Downloads/vcaml_cache",
+    "~/Downloads/vcaml_cache",
     "--setting",
     "ipudp",
     "--call-set",
@@ -61,7 +61,7 @@
     "repeats": 1,
     "boot": 1000,
     "out": "scratch/pilot",
-    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "models": null,
     "horizons": [
       1

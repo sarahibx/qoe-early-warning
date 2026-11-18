@@ -27,7 +27,7 @@
     "--out",
     "scratch/combine_smoke",
     "--cache",
-    "C:/Users/Dell/Downloads/vcaml_cache"
+    "~/Downloads/vcaml_cache"
   ],
   "python": "3.13.17",
   "numpy": "2.3.3",
@@ -62,7 +62,7 @@
     "draw": 1,
     "boot": 1000,
     "out": "scratch/combine_smoke",
-    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "models": null,
     "horizons": [
       1

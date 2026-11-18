@@ -8,10 +8,28 @@ This repository is a careful, reproducible experiment on that question, using th
 course project (CMPS 342, Advanced Computer Networks). The contribution is the **experiment design and an honest
 account of what works**, not a new model: it uses logistic regression, random forests and gradient boosting.
 
-> **Status.** Protocol **v1** is finished and frozen; its results are in [`v1/results/`](v1/results) and written up
-> in [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md). Protocol **v2** (a received-frame label, a corrected warning
-> window, extra controls, RTP features) is implemented and tested, but its final five-draw run has **not been done
-> yet**, so no v2 headline numbers exist. See [`v2/README.md`](v2/README.md).
+> **Status.** Protocol **v2** is final; its results are tagged `final-results` and reproduced from a clean checkout.
+> Plans: [`docs/FINAL_EXPERIMENTS_PROTOCOL.md`](docs/FINAL_EXPERIMENTS_PROTOCOL.md); results:
+> [`docs/FINAL_EXPERIMENTS_RESULTS.md`](docs/FINAL_EXPERIMENTS_RESULTS.md); methods:
+> [`docs/METHODS_APPENDIX.md`](docs/METHODS_APPENDIX.md). Protocol v1 is frozen ([`v1/results/`](v1/results),
+> [`docs/FINAL_REPORT.md`](docs/FINAL_REPORT.md)).
+
+## Headline results (protocol v2, h = 1, threshold for 10 false alarms per hour on validation calls)
+
+Share of frame-rate onsets warned at least 3 s ahead on held-out calls, mean of five fold draws, 95% profile-level
+bootstrap CI (`v2/results/final/paper/table_main.tex`):
+
+| Observer | Meet (45 onsets) | Teams (132 onsets) |
+|---|---|---|
+| Network, IP/UDP features | 16.4% [8.8, 24.9] | 12.4% [8.0, 17.4] |
+| Network, IP/UDP + RTP features | 19.6% [11.2, 29.4] | 11.1% [7.0, 15.9] |
+| Random alarms | 1.3% | 1.2% |
+| Receiver statistics (privileged) | 22.2% [12.5, 33.2] | 10.2% [6.1, 14.5] |
+
+A passive observer warns far above chance, but only a minority of onsets, and a privileged receiver does little
+better. The earlier v1 headline table below uses a different label and window and is kept for the record.
+
+## Earlier headline results (protocol v1, downlink features, h = 1)
 
 ## What is measured
 
@@ -50,9 +68,9 @@ quoting any number: the project corrected its own scoring and labels several tim
 │   ├── tests/            unit tests (25)
 │   └── scratch/          smoke runs of the label-free alarm policy; not results
 ├── v2/                 Protocol v2: a copy of the pipeline changed for v2, plus RTP features and findings
-│   ├── results/          audits and checks (label, RTP, checksums); no final v2 results yet
+│   ├── results/          main grid, sensitivity, transfer and final/ (final-report experiments, figures, paper table)
 │   ├── scratch/          dry runs and diagnostic grids; not results
-│   └── tests/            unit tests (85)
+│   └── tests/            unit tests (92)
 ├── archive/            Frozen result snapshots of earlier stages (see docs/TIMELINE.md)
 ├── docs/               Report, story, recap, timeline, changelog, audit findings
 ├── requirements.txt
@@ -83,11 +101,28 @@ pip install -r requirements.txt
 
 The versions are pinned on purpose: with pandas 3 one Webex call fails to build and the call set changes.
 
+### Reproduce the final (v2) results
+
+```bash
+cd v2
+pip install gdown                                   # only for the download
+python download_data.py --dest <data dir outside the repo>       # downloads, verifies SHA-256, extracts, builds ../manifest.csv
+QOE_CACHE=<cache dir> PY=python VCAML_DATA=<data dir> bash reproduce_final.sh   # about 7-8 h on 8 cores
+python -m unittest discover -s tests                # 92 tests
+```
+
+`reproduce_final.sh` regenerates every table and figure from the raw release, with fixed seeds. One step (R2)
+reads a public sample of the MMSys 2024 challenge data over the internet. The outputs are listed in
+`v2/results/final/README.md`. A clean-checkout run reproduces the committed files bit for bit
+(`docs/FINAL_EXPERIMENTS_RESULTS.md`, R6). No result file records local paths: `qoe_common.provenance` writes home
+directories as `~`, and `python scrub_paths.py --check` verifies this.
+
 ### Data
 
-The data are **not** in this repository (about 850 MB compressed). Download the vcaml release
-(`make download-data` in <https://github.com/noise-lab/vcaml>), extract it outside the repo, then build the
-manifest that pairs each packet CSV with its WebRTC stats JSON:
+The data are **not** in this repository. vcaml states no licence, so they are not redistributed;
+`v2/download_data.py` fetches the in-lab archive (200 MB) from the authors' link and checks it against the
+SHA-256 of the archive used here. By hand: `make download-data` in <https://github.com/noise-lab/vcaml>, extract it
+outside the repo, then build the manifest that pairs each packet CSV with its WebRTC stats JSON:
 
 ```bash
 python v1/00_make_manifest.py --data-root <folder containing in_lab_data and real_world_data> --out manifest.csv
@@ -116,7 +151,7 @@ replace `manifest.csv` with `../manifest.csv`. Script-level notes and the defaul
 
 ```bash
 cd v1 && python -m unittest discover -s tests      # 25 tests
-cd v2 && python -m unittest discover -s tests      # 85 tests
+cd v2 && python -m unittest discover -s tests      # 92 tests
 ```
 
 Most tests use synthetic traces and need no data. A few check real calls (for example that dropping RTP columns

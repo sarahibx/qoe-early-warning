@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Onsets warned at least 3\,s ahead (\%, 95\% profile-level CI) and false alarms per hour on held-out calls; random forest, 1\,s horizon, threshold set on validation calls for 10 false alarms per hour. Privileged observers see receiver statistics with a 1\,s reporting delay.}
+\label{tab:main}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{Meet} & \multicolumn{2}{c}{Teams} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Observer and method & Warned $\geq$3\,s & FA/h & Warned $\geq$3\,s & FA/h \\
+\midrule
+\multicolumn{5}{l}{\emph{Passive network observer}} \\
+\quad Random forest, IP/UDP (32 features) & 16.4 [8.8, 24.9] & 9.9 & 12.4 [8.0, 17.4] & 8.2 \\
+\quad Random forest, IP/UDP + RTP (98) & 19.6 [11.2, 29.4] & 9.3 & 11.1 [7.0, 15.9] & 7.6 \\
+\quad Traffic-change rule & 0.0 [0.0, 0.0] & 3.9 & 6.8 [2.9, 11.0] & 8.1 \\
+\quad Random alarms & 1.3 [0.0, 3.2] & 5.1 & 1.2 [0.5, 2.1] & 6.0 \\
+\multicolumn{5}{l}{\emph{Privileged receiver (not deployable in the network)}} \\
+\quad Frame-rate history (12) & 7.6 [2.7, 13.9] & 9.5 & 3.6 [1.8, 5.7] & 8.5 \\
+\quad Receiver statistics (42) & 22.2 [12.5, 33.2] & 8.7 & 10.2 [6.1, 14.5] & 9.3 \\
+\quad Receiver statistics + IP/UDP (74) & 25.3 [14.4, 38.1] & 7.5 & 10.6 [6.9, 14.5] & 7.7 \\
+\bottomrule
+\end{tabular}
+\end{table}

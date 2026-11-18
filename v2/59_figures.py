@@ -264,8 +264,45 @@ def fig_transfer():
          "t10_transfer_labels.csv, r3_labelfree_subsets.csv, r3_labelfree.csv")
 
 
+def fig_adaptation():
+    C = pd.read_csv(R / "s2_adaptation_curves.csv")
+    O = pd.read_csv(R / "s2_adaptation_onsets.csv")
+    sig = [("fps", "received frame rate", BLUE, "o", "-"), ("rx_bitrate", "received bit rate", ORANGE, "s", "-"),
+           ("rx_frame_bytes", "bytes per frame", AQUA, "^", "--")]
+    fig, axes = plt.subplots(1, 3, figsize=(7.2, 2.5), gridspec_kw=dict(width_ratios=[1, 1, 0.9]))
+    for ax, app in zip(axes[:2], ("meet", "teams")):
+        for k, lab, c, mk, ls in sig:
+            g = C[(C.app == app) & (C.signal == k)].sort_values("rel_s")
+            ax.fill_between(g.rel_s, g.lo, g.hi, color=c, alpha=0.15, lw=0)
+            ax.plot(g.rel_s, g["median"], color=c, lw=1.8, marker=mk, ms=2.6, ls=ls, label=lab)
+        ax.axhline(1.0, color=INK2, lw=0.7)
+        ax.axvline(0, color=INK2, lw=0.7, ls="--")
+        ax.set_ylim(0, 1.45)
+        ax.set_title(f"{app.capitalize()}: median / pre-onset level")
+        ax.set_xlabel("seconds relative to onset")
+        style(ax)
+    axes[0].legend(frameon=False, loc="lower left")
+    ax = axes[2]
+    for app, mk in (("meet", "o"), ("teams", "s")):
+        g = C[(C.app == app) & (C.signal == "share_height_below_ref")].sort_values("rel_s")
+        ax.fill_between(g.rel_s, 100 * g.lo, 100 * g.hi, color=APPC[app], alpha=0.15, lw=0)
+        ax.plot(g.rel_s, 100 * g["median"], color=APPC[app], lw=1.8, marker=mk, ms=2.6, label=app.capitalize())
+    ax.axvline(0, color=INK2, lw=0.7, ls="--")
+    ax.set_title("frame height below pre-onset (%)")
+    ax.set_xlabel("seconds relative to onset")
+    ax.legend(frameon=False, loc="upper left")
+    style(ax)
+    n = O.groupby("app").size()
+    note(fig, f"Receiver view of the remote sender around every onset (Meet {n.get('meet', 0)}, Teams "
+         f"{n.get('teams', 0)}); pre-onset level = median of seconds -15 to -6; bands 95% profile-level CI.")
+    save(fig, "fig7_adaptation", "Meet lowers frame rate and bit rate together with frame size and resolution "
+         "unchanged (gradual onsets); Teams holds the frame rate, cuts bytes per frame and, in a third of onsets, "
+         "resolution, until the frame rate collapses (S2).", "s2_adaptation_curves.csv, s2_adaptation_tests.csv")
+
+
 def main():
-    for f in (fig_operating_curve, fig_event_study, fig_decline, fig_timelines, fig_baselines, fig_transfer):
+    for f in (fig_operating_curve, fig_event_study, fig_decline, fig_timelines, fig_baselines, fig_transfer,
+              fig_adaptation):
         f()
     lines = ["# Figures", "", "Regenerate: `python 59_figures.py` (from `v2/`; also run by `reproduce_final.sh`).", "",
              "| Figure | Claim it supports | Source table(s) |", "|---|---|---|"]

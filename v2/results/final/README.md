@@ -22,7 +22,11 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | R3 label-free calibration | `r3_labelfree.csv`, `r3_labelfree_subsets.csv`, `r3/*.pkl` | fig6 | `57_labelfree_calibration.py` |
 | R4 history length | `r4_history_length.csv` | | `56_history_length.py` |
 | R7 baseline floor | `r7_baseline_floor.csv` | | `55_baseline_floor.py` |
-| R5 publication figures | | `figures/fig1-fig6.{pdf,png}`, `figures/FIGURES.md` | `59_figures.py` |
+| R5 publication figures | | `figures/fig1-fig7.{pdf,png}`, `figures/FIGURES.md` | `59_figures.py` |
+| S1 receiver-statistics observer | `s1_receiver_stats.csv`, `s1/*.pkl` (not in git) | | `60_receiver_stats.py`, `receiver_stats.py` |
+| S2 adaptation around onsets | `s2_adaptation_tests.csv`, `s2_adaptation_curves.csv`, `s2_adaptation_onsets.csv` | fig7 | `61_adaptation_event_study.py` |
+| S3 label-free calibration within an application | `s3_labelfree_inapp.csv`, `s3_labelfree_inapp_subsets.csv`, `s3/*.pkl` (not in git) | | `62_labelfree_inapp.py` |
+| S4 main table | `paper/table_main.tex` | | `63_paper_table.py` |
 
 ## Protocol changes
 
@@ -40,5 +44,8 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | R2 600-call random sample instead of the full 8 GB download | pre-registered deviation (5d19253): link too slow for the full download |
 | R2 lead of delay over quality, first-drop-per-call sensitivity | post hoc, descriptive |
 | R6 deterministic SSRC order in the RTP features (377e1e7) | fix found by the clean-checkout reproduction; Teams RTP logistic-regression outputs regenerated |
+| Round 3 plans S1-S4 | pre-registered (d2a4082) |
+| S2 mechanism (Meet frame-rate adaptation, Teams frame-size and resolution adaptation); fig7 resolution-share panel | post hoc, descriptive |
+| Home directories written as `~` in all provenance files | release preparation; tracked files rewritten by `scrub_paths.py` (paths only) |
 
 Main-protocol deviations (before these experiments) are listed in `PROTOCOL_V2.md`, section "Deviations".

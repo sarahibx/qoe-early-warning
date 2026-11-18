@@ -7,7 +7,7 @@
     "--manifest",
     "../manifest.csv",
     "--cache",
-    "C:/Users/Dell/Downloads/vcaml_cache",
+    "~/Downloads/vcaml_cache",
     "--draw",
     "2"
   ],
@@ -33,7 +33,7 @@
   },
   "args": {
     "manifest": "../manifest.csv",
-    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "draw": 2,
     "boot": 1000,
     "combine": false,

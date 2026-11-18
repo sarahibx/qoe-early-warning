@@ -84,11 +84,19 @@ step "Round 2: R1 low budgets, R7 baseline floor, R4 history length, R3 label-fr
 for r in 0 1 2 3 4; do "$PY" 57_labelfree_calibration.py --draw $r; done
 "$PY" 57_labelfree_calibration.py --combine
 
+step "Round 3: S1 receiver statistics, S2 adaptation around onsets, S3 label-free calibration within an application"
+for r in 0 1 2 3 4; do "$PY" 60_receiver_stats.py --draw $r; done
+"$PY" 60_receiver_stats.py --combine
+"$PY" 61_adaptation_event_study.py
+for r in 0 1 2 3 4; do "$PY" 62_labelfree_inapp.py --draw $r; done
+"$PY" 62_labelfree_inapp.py --combine
+
 step "Round 2: R2 observation limit on the public MMSys 2024 emulated data (600-call sample, needs internet)"
 "$PY" 58_mmsys_observation_limit.py --data none --out results/final/r2_mmsys --remote-sample 600
 
-step "R5 publication figures"
+step "R5 publication figures, S4 main LaTeX table"
 "$PY" 59_figures.py
+"$PY" 63_paper_table.py
 
 step "runs.json and fold assignments"
 "$PY" 53_runs_manifest.py

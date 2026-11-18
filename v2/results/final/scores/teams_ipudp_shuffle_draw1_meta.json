@@ -14,7 +14,7 @@
     "1",
     "--shuffle",
     "--cache",
-    "C:/Users/Dell/Downloads/vcaml_cache"
+    "~/Downloads/vcaml_cache"
   ],
   "python": "3.13.17",
   "numpy": "2.3.3",
@@ -40,7 +40,7 @@
     "app": "teams",
     "setting": "ipudp",
     "draw": 1,
-    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "horizons": [
       1
     ],

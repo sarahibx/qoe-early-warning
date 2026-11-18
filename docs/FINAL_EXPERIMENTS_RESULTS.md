@@ -532,3 +532,124 @@ committed results. Wall-clock time was about 7 h: main grid 3.5 h, everything el
 - **Also fixed.** One step of `reproduce_final.sh` lacked its data arguments (matched-FA curves). The R2 step needs
   internet access; one transient connection timeout was retried.
 - Unit tests: 92 pass. Tag: `final-results`.
+
+# Round 3
+
+Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 3" (commit d2a4082, before any Round 3 analysis was run).
+
+## Flags (Round 3)
+
+1. **A privileged receiver does little better than the network observer (S1).** With 22 WebRTC receiver statistics
+   (jitter buffer, loss, NACK/PLI, freezes, resolution, QP, decode and processing times), the random forest warns
+   22.2% of Meet and 10.2% of Teams onsets >= 3 s ahead, against 16.4% and 12.4% for IP/UDP features; neither
+   difference is significant. The limit therefore lies in the phenomenon, not in the passive vantage point.
+2. **The registered adaptation hypotheses are rejected in the opposite direction (S2).** Meet never lowered resolution
+   before an onset, while Teams did in 32% of onsets. Meet held resolution through the onset in 98% of onsets, Teams
+   in 61%. The mechanism (descriptive): Meet degrades by lowering the frame rate, so its onsets are gradual; Teams
+   holds the frame rate and cuts bytes per frame until the frame rate collapses, so its onsets are abrupt.
+3. **Validation labels are not needed (S3).** A threshold set from the training calls' out-of-bag scores, with no
+   validation calls at all, matches the labelled threshold: Meet +3.6 points [-0.4, 7.4] at +1.2 FA/h [-0.6, 2.9];
+   Teams +0.5 [-0.7, 1.7] at +0.5 FA/h [-0.5, 1.6].
+
+## S1. Receiver-statistics observer (privileged): done
+
+Same calls, folds (asserted equal to the score store), targets and fa10 rule; 1 s reporting delay; h = 1
+(`s1_receiver_stats.csv`).
+
+| App | Model (inputs) | Share >= 3 s | Recall | FA/h | Share − IP/UDP model |
+|---|---|---|---|---|---|
+| Meet | IP/UDP model (32) | 16.4 [8.8, 24.9] | 27.6 | 9.9 | |
+| Meet | **A: receiver statistics (42)** | **22.2 [12.5, 33.2]** | 27.6 | 8.7 | +5.8 [-2.1, 14.4] |
+| Meet | B: statistics + IP/UDP (74) | 25.3 [14.4, 38.1] | 38.7 | 7.5 | **+8.9 [2.0, 15.8]** |
+| Meet | frame-rate history (12) | 7.6 [2.7, 13.9] | 13.3 | 9.5 | |
+| Meet | C: statistics + frame-rate history (54) | 24.9 [13.8, 37.1] | 33.8 | 9.7 | |
+| Teams | IP/UDP model (32) | 12.4 [8.0, 17.4] | 16.7 | 8.2 | |
+| Teams | **A: receiver statistics (42)** | **10.2 [6.1, 14.5]** | 16.5 | 9.3 | -2.3 [-7.4, 2.4] |
+| Teams | B: statistics + IP/UDP (74) | 10.6 [6.9, 14.5] | 16.5 | 7.7 | -1.8 [-6.0, 1.9] |
+| Teams | frame-rate history (12) | 3.6 [1.8, 5.7] | 6.7 | 8.5 | |
+| Teams | C: statistics + frame-rate history (54) | 10.6 [7.0, 14.5] | 15.6 | 8.8 | |
+
+- **How much warning a privileged receiver gets.** At most about a quarter of Meet onsets and a tenth of Teams onsets
+  >= 3 s ahead at about 10 FA/h. Receiver statistics alone do not beat the passive observer in either application.
+  Combined with IP/UDP features they add 8.9 points in Meet (recall +11.1 [3.0, 20.0]) and nothing in Teams (B - A:
+  Meet +3.1 [-3.1, 9.0], Teams +0.5 [-2.9, 3.5]).
+- The receiver statistics carry information that the frame-rate history lacks (C - frame-rate history: Meet +17.3
+  [6.3, 29.2], Teams +7.0 [3.4, 10.9]). Still, the full privileged receiver reaches the same level as the network
+  model.
+- Statistics present for every readable call; three late-starting series (QP, frame width and height) were aligned on
+  their last samples, as registered.
+
+## S2. Application adaptation around onsets: done
+
+Receiver view of the remote sender, every onset (Meet 45 in 37 calls, Teams 132 in 87 calls); reference = median of
+seconds -15 to -6; `s2_adaptation_tests.csv`, fig7.
+
+| Test | Meet | Teams | Meet − Teams | Registered hypothesis |
+|---|---|---|---|---|
+| (a) frame height lowered in -5..-1 | 0.0% [0.0, 0.0] | 31.8% [23.8, 40.0] | -31.8 [-40.0, -23.8] | Meet more often: **rejected, opposite** |
+| (b) bit rate <= 70% of reference in -3..-1 | 53.3% [40.9, 65.9] | 38.6% [30.0, 46.9] | +14.7 [-0.7, 29.3] | Meet more often: not shown |
+| (c) frame height held through 0..+2 | 97.7% [92.2, 100] | 60.8% [52.1, 69.8] | +37.0 [27.0, 46.3] | Teams more often: **rejected, opposite** |
+
+- **Median trajectories** (signal / pre-onset level, -3 / -1 / 0 / +2 s):
+  - Meet: frame rate 0.80 / 0.65 / 0.45 / 0.45, bit rate 0.79 / 0.63 / 0.52 / 0.42, bytes per frame 1.00 / 1.01 /
+    1.16 / 1.03, resolution unchanged.
+  - Teams: frame rate 1.00 / 1.00 / 0.39 / 0.45, bit rate 0.83 / 0.77 / 0.50 / 0.58, bytes per frame 0.79 / 0.67 /
+    1.00 / 0.80. The share of onsets below their pre-onset resolution rises from about 5% at -11 s to 32% at the
+    onset (fig7).
+- **Mechanism (descriptive, not registered).**
+  - Meet's encoder answers falling capacity with fewer frames of unchanged size and resolution. The frame rate is
+    its adaptation variable, so the frame rate declines gradually and the onset is the end of a visible slide
+    (T4: 67% of Meet onsets have a visible decline).
+  - Teams keeps the frame rate and cuts bytes per frame, and in a third of onsets the resolution, from several
+    seconds before. When this is not enough, frames stop arriving and the frame rate collapses in one step (T4: 64%
+    abrupt).
+  - Teams' early bit-rate and frame-size reduction is the traffic signature the passive observer sees (fig2: byte
+    rate departs about 6 s before Teams onsets). Its abrupt end is why so few Teams onsets can be warned >= 3 s
+    ahead.
+- Secondary (registered): the pattern holds within both T4 classes. Abrupt onsets: (a) Meet 0% vs Teams 33%,
+  (c) 100% vs 59%. Gradual onsets: (a) 0% vs 29%, (c) 97% vs 65%. A frame-height drop anywhere in -15..+10 occurs
+  in 2% of Meet and 45% of Teams onsets (Teams median first drop at -9 s).
+
+## S3. Label-free calibration within an application: done
+
+Score-store models (asserted identical after refitting with out-of-bag estimation); the labelled condition reproduces
+the score store (asserted). Test-call share >= 3 s and FA/h, differences to the labelled fa10 threshold
+(`s3_labelfree_inapp.csv`):
+
+| App | Threshold | Labels needed | Share >= 3 s | FA/h | Share − labelled | FA/h − labelled |
+|---|---|---|---|---|---|---|
+| Meet | labelled fa10 | validation labels | 16.4 [8.8, 24.9] | 9.9 | | |
+| Meet | label-free, 10 alarms/h | none on validation | 12.4 [5.7, 20.0] | 5.1 | -4.0 [-7.3, -0.9] | -4.8 [-6.8, -2.8] |
+| Meet | label-free, training-set rate | none on validation | 21.8 [12.0, 32.4] | 11.9 | +5.3 [2.1, 8.9] | +2.0 [0.7, 3.5] |
+| Meet | out-of-bag training threshold | no validation calls | 20.0 [10.9, 30.0] | 11.1 | +3.6 [-0.4, 7.4] | +1.2 [-0.6, 2.9] |
+| Teams | labelled fa10 | validation labels | 12.4 [8.0, 17.4] | 8.2 | | |
+| Teams | label-free, 10 alarms/h | none on validation | 9.8 [6.1, 14.2] | 4.9 | -2.6 [-4.6, -0.9] | -3.2 [-4.4, -2.1] |
+| Teams | label-free, training-set rate | none on validation | 14.4 [9.8, 19.5] | 12.2 | +2.0 [0.2, 3.9] | +4.0 [2.9, 5.4] |
+| Teams | out-of-bag training threshold | no validation calls | 12.9 [8.4, 18.0] | 8.7 | +0.5 [-0.7, 1.7] | +0.5 [-0.5, 1.6] |
+
+- **Ten alarms per hour is conservative:** the rate counts every alarm, and only about half of them are false, so
+  false alarms fall to about 5/h and the warned share drops by 3-4 points.
+- **The training-set alarm rate** (median 19.5/h Meet, 19.9/h Teams) **overshoots the budget slightly** (12 FA/h):
+  more warnings, more false alarms; the same trade-off as moving along the operating curve.
+- **The out-of-bag training threshold matches the labelled one** with no validation calls. Within an application,
+  an operator needs no labels beyond the training set, and no separate validation set.
+- **Unlabelled calls needed** (subsets, 20 draws, share / FA/h): with 5 calls the rate cannot be resolved (one
+  alarm in 5 short calls already exceeds 10/h) and FA/h overshoots (Meet 17, Teams 20-27). From 20 calls on the
+  10/h target is stable (Meet 15.0% / 6.9, Teams 10.3% / 6.4; 40 calls: 12.4% / 5.1 and 10.2% / 5.3), as in R3.
+
+## S4. Paper support package: done
+
+- Methods appendix: `docs/METHODS_APPENDIX.md` (data, label, onset rule, scoring, features with formulas, models,
+  folds and thresholds, bootstrap).
+- Main results table in LaTeX: `v2/63_paper_table.py` -> `results/final/paper/table_main.tex`, written from the result
+  CSVs and run by `reproduce_final.sh` (booktabs).
+- Release checklist: `docs/RELEASE_CHECKLIST.md`. Done:
+  - data-download script with a SHA-256 check (`v2/download_data.py`), tested to reproduce the 893-call manifest;
+  - local paths and usernames removed from all tracked files (398 files). `qoe_common.provenance` now writes home
+    directories as `~`, guarded by a unit test and `scrub_paths.py --check`;
+  - README section for running everything;
+  - torch added to the pinned requirements.
+
+  Open for the team: the code licence, and whether to rewrite the git history (earlier commits still contain local
+  paths).
+- Unit tests: 95 pass.

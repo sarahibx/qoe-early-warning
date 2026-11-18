@@ -965,7 +965,23 @@ def provenance(extra: dict | None = None) -> dict:
     )
     if extra:
         out.update(extra)
-    return out
+    return redact_paths(out)
+
+
+HOME_RE = __import__("re").compile(r"(?i)(?<![\w.\-/\\])(?:[a-z]:|/[a-z](?=/))?[/\\]+(?:users|home)[/\\]+"
+                                   r"(?![<.~])[^/\\\"'\s,;)]+")
+
+
+def redact_paths(obj):
+    """Replace every home-directory prefix (C:\\Users\\<name>, /c/Users/<name>, /home/<name>, /Users/<name>) by '~'
+    in all strings of a nested structure, so no username or local path ends up in a written result file."""
+    if isinstance(obj, str):
+        return HOME_RE.sub("~", obj)
+    if isinstance(obj, dict):
+        return {k: redact_paths(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return type(obj)(redact_paths(v) for v in obj)
+    return obj
 
 
 # ================================================================== manifest I/O

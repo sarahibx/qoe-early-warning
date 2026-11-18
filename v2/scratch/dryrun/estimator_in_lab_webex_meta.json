@@ -7,7 +7,7 @@
     "--manifest",
     "../manifest.csv",
     "--cache",
-    "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "~/Downloads/vcaml_cache",
     "--app",
     "webex",
     "--variant",
@@ -41,7 +41,7 @@
   },
   "args": {
     "manifest": "../manifest.csv",
-    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "app": "webex",
     "variant": "down",
     "label_shift": 1,

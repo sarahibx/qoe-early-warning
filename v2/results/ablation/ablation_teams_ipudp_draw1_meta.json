@@ -7,7 +7,7 @@
     "--manifest",
     "../manifest.csv",
     "--cache",
-    "C:/Users/Dell/Downloads/vcaml_cache",
+    "~/Downloads/vcaml_cache",
     "--app",
     "teams",
     "--setting",
@@ -37,7 +37,7 @@
   },
   "args": {
     "manifest": "../manifest.csv",
-    "cache": "C:/Users/Dell/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "app": "teams",
     "setting": "ipudp",
     "draw": 1,
