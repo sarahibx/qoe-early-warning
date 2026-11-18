@@ -32,6 +32,7 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | U3 operator view | `u3_operator_view.csv`, `u3_lead_cdf.csv`, `u3_onsets.csv` | fig8 | `66_operator_view.py` |
 | U4 shift within an application | `u4_shift.csv`, `u4/*.pkl` (not in git) | | `67_throughput_shift.py` |
 | U5 processing cost (machine-dependent) | `u5_processing_cost.csv` | | `68_processing_cost.py` |
+| U6 real-world feasibility (no model) | `u6_realworld_feasibility.csv`, `u6_realworld_summary.csv` | | `69_realworld_feasibility.py` (needs the real-world archive, not in `reproduce_final.sh`) |
 
 ## Protocol changes
 

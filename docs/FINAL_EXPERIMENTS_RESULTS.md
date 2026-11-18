@@ -778,3 +778,30 @@ One process pinned to one logical CPU, one thread for every numerical library, r
   rolling standard deviation computed over a shorter series. In the remaining row, the first
   packet after two silent seconds lacks its predecessor outside the 12 s window; a deployment keeps the last packet
   time.
+
+## U6. Real-world captures: feasibility only (no model run)
+
+vcaml real-world archive (648 MB, 3,661 capture pairs, downloaded and paired outside the repository;
+`v2/69_realworld_feasibility.py`, `u6_realworld_summary.csv`):
+
+| | Meet | Teams | Webex | All |
+|---|---|---|---|---|
+| Captures | 550 | 604 | 2,507 | 3,661 |
+| With a video frame-rate label | 540 | 399 | 1,987 | 2,926 |
+| Label length, median (10th-90th percentile), s | 18 (16-18) | 23 (22-24) | 18 (16-21) | 18 (16-23) |
+| Longest capture, s | 22 | 26 | 29 | 29 |
+| Captures >= 20 s | 0.7% | 96.5% | 15.0% | 23.5% |
+| Monitored hours after the 10 s startup | 1.1 | 1.4 | 4.2 | 6.8 |
+| Baseline >= 10 fps reached | 71% | 89% | 74% | 76% |
+| Onsets (primary rule) | 0 | 7 | 9 | 16 |
+
+- 735 captures have no inbound video frame-rate statistic (most have an empty stats dump; one file is malformed).
+- For every usable capture the packet and label clocks are both epoch times and the client address is identified.
+  Downlink packets cover every label second (median), so the 1 s scoring rows and all features are computable.
+- **The onset-based endpoints are not feasible.** A baseline needs the 10 s startup plus 5 labelled seconds, and a
+  warning >= 3 s ahead needs an alarm at row >= 10. The earliest warnable onset is therefore at second 15, while the
+  median capture ends at 18 s. 16 onsets in 2,926 captures (none in Meet) cannot support a warned share.
+- **What is feasible:** the alarm and false-alarm rate of the in-lab models on real networks. The labels allow the
+  same scoring mask, giving false alarms per monitored hour on about 8 scored seconds per capture: 1.1 h (Meet),
+  1.4 h (Teams) and 4.2 h (Webex). With a 5 s cooldown a capture can hold at most two alarms. Not run, pending the
+  team's decision.
