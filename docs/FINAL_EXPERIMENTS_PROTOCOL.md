@@ -400,3 +400,20 @@ scoring, fa10 validation rule, random forest with fixed settings, h = 1, Meet an
 
 - Count captures, their lengths, and whether a 1 s scoring window and the onset rule are computable; no model is run
   until the team decides.
+
+### U6b. Alarm rate on real-world captures (written 2026-11-18 after the feasibility report, before any model was run)
+
+- **Question.** How often the alarms fire on real networks, as a check that the model does not fire constantly on
+  real traffic. Descriptive: the captures are too short for the onset rule, so alarms are **not** classified as
+  false or true, and no onset is scored.
+- **Captures.** Real-world Meet and Teams captures with a video frame-rate label (540 and 399). The label grid gives
+  only the row alignment and length. IP/UDP features are computed by the in-lab pipeline code.
+- **Models and thresholds.** For each fold draw (0-4) and fold (0-4) of the score store: the fold's random forest
+  (refitted on its training calls; its stored validation and test scores must be reproduced, asserted) and its fa10
+  threshold (h = 1). That gives 25 models per application, each scoring every capture of its application.
+- **Quantity.** Alarms per monitored hour (alarm policy unchanged: seconds >= 10, 5 s cooldown), and the share of
+  captures with at least one alarm; mean over the 25 models. 95% CI: cluster bootstrap over the archive's capture
+  folders (B = 2000, seed 12345).
+- **In-lab reference at the same thresholds:** alarms per monitored hour on the in-lab test calls (i) over the full
+  calls and (ii) over their first N seconds, N = the real-world median label length of the application (Meet 18,
+  Teams 23); profile-level CI.
