@@ -27,6 +27,11 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | S2 adaptation around onsets | `s2_adaptation_tests.csv`, `s2_adaptation_curves.csv`, `s2_adaptation_onsets.csv` | fig7 | `61_adaptation_event_study.py` |
 | S3 label-free calibration within an application | `s3_labelfree_inapp.csv`, `s3_labelfree_inapp_subsets.csv`, `s3/*.pkl` (not in git) | | `62_labelfree_inapp.py` |
 | S4 main table | `paper/table_main.tex` | | `63_paper_table.py` |
+| U1 operator-realistic visibility | `u1_visibility.csv`, `u1/*.pkl` (not in git) | | `64_visibility.py` |
+| U2 RTP equivalence (TOST) | `u2_rtp_equivalence.csv` | | `65_rtp_equivalence.py` |
+| U3 operator view | `u3_operator_view.csv`, `u3_lead_cdf.csv`, `u3_onsets.csv` | fig8 | `66_operator_view.py` |
+| U4 shift within an application | `u4_shift.csv`, `u4/*.pkl` (not in git) | | `67_throughput_shift.py` |
+| U5 processing cost (machine-dependent) | `u5_processing_cost.csv` | | `68_processing_cost.py` |
 
 ## Protocol changes
 
@@ -46,6 +51,9 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | R6 deterministic SSRC order in the RTP features (377e1e7) | fix found by the clean-checkout reproduction; Teams RTP logistic-regression outputs regenerated |
 | Round 3 plans S1-S4 | pre-registered (d2a4082) |
 | S2 mechanism (Meet frame-rate adaptation, Teams frame-size and resolution adaptation); fig7 resolution-share panel | post hoc, descriptive |
+| Round 4 plans U1-U6 | pre-registered (58b07cc) |
+| U3 truncation flag also set when an episode ends at a missing label (not only at the call end) | clarification during the run: the last labelled second is missing in every call (label shift), so episodes never reach the call end |
+| U5 streaming-row check: one row differs (first packet after silence lacks its predecessor outside the window) | found during the run; timing unaffected |
 | Home directories written as `~` in all provenance files | release preparation; tracked files rewritten by `scrub_paths.py` (paths only) |
 
 Main-protocol deviations (before these experiments) are listed in `PROTOCOL_V2.md`, section "Deviations".

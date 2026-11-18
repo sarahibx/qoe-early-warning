@@ -653,3 +653,128 @@ the score store (asserted). Test-call share >= 3 s and FA/h, differences to the 
   Open for the team: the code licence, and whether to rewrite the git history (earlier commits still contain local
   paths).
 - Unit tests: 95 pass.
+
+# Round 4
+
+Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 4" (commit 58b07cc, before any Round 4 analysis was run).
+
+## Flags (Round 4)
+
+1. **Per-second flow counters keep all the warning; packet sampling does not (U1).** With packets and bytes per second
+   only (14 inputs, no per-packet sizes or timing) the model warns 16.4% of Meet and 11.1% of Teams onsets >= 3 s
+   ahead (full visibility 16.4% / 12.4%; differences +0.0 [-4.7, 4.8] and -1.4 [-4.9, 2.0]). Random 1-in-10 sampling
+   costs 11.6 (Meet) and 5.2 (Teams) points; 1-in-100 sampling leaves almost nothing.
+2. **RTP features are equivalent to IP/UDP within 5 points for Teams, not shown for Meet (U2).** The Meet sample
+   could detect only a gain of about 10 points.
+3. **Long Teams episodes are rarely warned (U3).** The longest third of Teams onsets: 4.1% warned >= 3 s ahead, against
+   16.6% of the other onsets. The warned episodes hold 20% (Meet) and 7% (Teams) of all degraded seconds.
+4. **Teams does not generalise to unseen throughput levels (U4).** Holding out the low-throughput tertile, which holds
+   89 of 132 Teams onsets, lowers the warned share from 15.5% to 2.2% on the same calls. Meet shows no clear loss.
+
+## U1. Operator-realistic visibility: done
+
+The full view rebuilt from the raw packets equals the cached features for every call (asserted). Random forest, same
+folds, h = 1, fa10 (`u1_visibility.csv`):
+
+| View | Inputs | Meet share >= 3 s | FA/h | − full | Teams share >= 3 s | FA/h | − full |
+|---|---|---|---|---|---|---|---|
+| full capture | 32 | 16.4 [8.8, 24.9] | 9.9 | | 12.4 [8.0, 17.4] | 8.2 | |
+| sampling 1 in 10 | 32 | 4.9 [1.1, 10.0] | 6.4 | **-11.6 [-20.4, -3.6]** | 7.3 [4.4, 10.8] | 9.0 | **-5.2 [-9.7, -0.9]** |
+| sampling 1 in 100 | 32 | 0.0 [0.0, 0.0] | 4.0 | **-16.4 [-24.9, -8.8]** | 2.3 [1.2, 3.5] | 7.2 | **-10.2 [-15.1, -5.5]** |
+| flow counters (pkts, bytes per s) | 14 | 16.4 [9.1, 24.6] | 8.2 | +0.0 [-4.7, 4.8] | 11.1 [7.5, 14.9] | 10.2 | -1.4 [-4.9, 2.0] |
+| timestamps to 1 ms | 32 | 16.4 [8.0, 25.7] | 9.5 | +0.0 [-2.3, 2.2] | 12.1 [7.8, 16.9] | 9.5 | -0.3 [-2.1, 1.4] |
+| timestamps to 10 ms | 32 | 19.6 [10.7, 29.1] | 9.6 | +3.1 [0.5, 5.6] | 10.9 [7.0, 15.3] | 9.7 | -1.5 [-3.4, 0.1] |
+
+- **How much warning remains.** With per-second packet and byte counters the warning is unchanged: the signal is the
+  per-second volume, not per-packet sizes or timing. Timestamp resolution down to 10 ms does not matter.
+  Packet sampling destroys it, because a few sampled packets per second make the per-second counts too noisy. At 1 in
+  100, Meet calls keep about one packet per second.
+- **Deployment condition.** The counters must be exported every second. Typical NetFlow/IPFIX active timeouts (tens of
+  seconds to minutes) are far too coarse. Per-second counters are available from switch or host telemetry or from
+  IPFIX with 1 s intervals.
+
+## U2. Equivalence test for RTP: done
+
+H3 = share >= 3 s with RTP features - with IP/UDP features (random forest, fa10, h = 1), paired profile-level bootstrap
+of the five-draw mean; margin 5 points (`u2_rtp_equivalence.csv`):
+
+| App | H3 estimate | 90% CI | Equivalent within ±5 points (TOST) | Detectable gain (80% power) |
+|---|---|---|---|---|
+| Meet | +3.1 | [-2.6, 8.8] | no (p = 0.33) | 9.7 points |
+| Teams | -1.4 | [-4.5, 1.9] | **yes (p = 0.030)** | 5.4 points |
+
+- For Teams, the RTP features add less than 5 points: the gain is at most +1.9, and a loss of more than 4.5 points is
+  excluded. For Meet the data cannot rule out a gain of up to 8.8 points; with 45 onsets only a gain of about 10
+  points could be detected. The 95% intervals equal T1's profile-level ones.
+
+## U3. What an operator would see: done
+
+Primary operating point and random alarms at the same rule (`u3_operator_view.csv`, `u3_lead_cdf.csv`, fig8):
+
+| Quantity | Meet model | Meet random | Teams model | Teams random |
+|---|---|---|---|---|
+| (a) degraded seconds in episodes warned >= 3 s | 20.0% [11.0, 29.4] | 2.0% | 7.4% [4.3, 11.2] | 2.1% |
+| (b) share >= 3 s, all onsets | 16.4% [8.8, 24.9] | 1.3% | 12.4% [8.0, 17.4] | 1.2% |
+| (b) longest third (Meet L >= 15.3 s, 15 onsets; Teams L >= 6.3 s, 44) | 21.3% [8.3, 35.0] | 1.3% | **4.1% [0.0, 9.8]** | 1.8% |
+| (b) other two thirds by length | 14.0% [4.5, 24.9] | 1.3% | 16.6% [10.6, 23.2] | 0.9% |
+| (b) deepest third (Meet depth >= 0.86, 15; Teams depth = 1, 83) | 24.0% [8.0, 41.3] | 2.7% | 12.8% [7.5, 18.9] | 1.7% |
+| (d) precision | 38.4% [24.5, 51.6] | 5.3% | 46.2% [35.9, 56.8] | 9.0% |
+
+- **(c) Lead time** (fig8): the share warned with a delivered warning of at least x s falls steadily with x. For x =
+  0 / 3 / 5 / 7 s it is Meet 27.6 / 16.4 / 10.7 / 5.3% and Teams 16.7 / 12.4 / 8.0 / 3.8%; random alarms stay at or
+  below 1.8% for every x.
+- **Episodes.** Median length is 9 s (Meet) and 5 s (Teams). 63% of Teams onsets fall to 0 fps (depth 1), so Teams'
+  "deepest third" is in effect every full freeze (83 onsets). 31% (Meet) and 36% (Teams) of episodes end at a missing
+  label or the call end rather than at recovery, so their lengths are lower bounds.
+- **Reading.** In Meet the model does somewhat better on long and deep episodes, the ones that matter most, and covers
+  a fifth of degraded time. In Teams the long episodes are the abrupt freezes the model rarely anticipates (U3, S2),
+  so warned episodes cover only 7% of degraded time. Two in five Meet alarms and almost half of Teams alarms precede
+  an onset within the window.
+
+## U4. Shift within an application: done
+
+Held-out throughput tertile (profile mean throughput f1), trained and validated on the other two; the standard
+in-application result on the same test calls as reference (`u4_shift.csv`):
+
+| App | Held-out tertile (f1, kbit/s) | Calls (onsets) | Share >= 3 s | FA/h | Standard in-app, same calls | Difference |
+|---|---|---|---|---|---|---|
+| Meet | low (<= 539) | 100 (7) | 2.9 [0.0, 13.3] | 6.5 | 8.6 | -5.7 [-20.0, 0.0] |
+| Meet | mid (539-2,734) | 99 (19) | 16.8 [3.3, 31.4] | 10.7 | 17.9 | -1.1 [-10.0, 6.4] |
+| Meet | high (> 2,734) | 100 (19) | 24.2 [8.4, 43.0] | 8.5 | 17.9 | +6.3 [-2.7, 15.3] |
+| Teams | low (<= 575) | 97 (89) | 2.2 [0.7, 4.3] | 21.2 | 15.5 | **-13.3 [-20.5, -6.9]** |
+| Teams | mid (575-2,750) | 96 (23) | 2.6 [0.0, 8.6] | 0.4 | 3.5 | -0.9 [-3.0, 0.0] |
+| Teams | high (> 2,750) | 96 (20) | 1.0 [0.0, 3.8] | 0.2 | 9.0 | **-8.0 [-15.3, -1.4]** |
+| Meet | pooled Meet + Teams model | 299 (45) | 12.0 [4.7, 19.5] | 5.0 | 20.4 (union folds) | **-8.4 [-16.5, -1.7]** |
+| Teams | pooled Meet + Teams model | 289 (132) | 16.4 [12.1, 21.0] | 12.5 | 12.4 (union folds) | **+3.9 [1.7, 6.3]** |
+
+- **Teams depends on the throughput range it was trained on.** Its onsets concentrate in the low-throughput tertile
+  (89 of 132). A model that never saw such conditions warns 2.2% of them, against 15.5% when it did. Holding out the
+  high tertile also costs 8 points.
+- **Meet generalises across throughput levels within the CIs**, but the low tertile has only 7 onsets.
+- **Pooling the two applications** helps Teams (+3.9 points, at 2.7 more FA/h) and hurts Meet (-8.4 points, at a lower
+  FA/h of 5.0). The pooled threshold is set on both applications' validation calls, so each application gets a
+  different false-alarm rate: part of the difference is a shift along the operating curve, not a better or worse
+  ranking.
+- The false-alarm rate on a held-out tertile differs from the 10 FA/h budget (Teams low 21 FA/h, mid and high <= 0.4
+  FA/h), because the budget is met on the pooled validation tertiles; the standard model shows the same pattern on
+  these calls.
+
+## U5. Processing cost: done
+
+One process pinned to one logical CPU, one thread for every numerical library, random forest inference with n_jobs = 1;
+20 calls per application, 1,461 rows (`u5_processing_cost.csv`). Hardware: Intel Core i7-1165G7 (4 cores, 8 threads,
+2.8 GHz base), 15.7 GB RAM, Windows 11, Python 3.13, scikit-learn 1.9.
+
+| Mode | ms per call-second | Concurrent calls per core |
+|---|---|---|
+| Streaming (features of each second, one prediction per second per call), median | 30.0 | 33 |
+| Streaming, 99th percentile | 57.7 | 17 |
+| Batched (all calls' rows scored in one prediction call) | 0.45 | about 2,200 |
+
+- Streaming cost is mostly fixed per-call overhead: pandas feature code (17 ms) and a single-row forest prediction
+  (12 ms). Scoring all active calls together each second removes that overhead. One core then serves about 2,000
+  concurrent calls. Packet capture and parsing are not included.
+- Streaming rows equal the pipeline's features in 1,460 of 1,461 rows; 12 of these differ by at most 2.5e-9, from the
+  rolling standard deviation computed over a shorter series. In the remaining row, the first
+  packet after two silent seconds lacks its predecessor outside the 12 s window; a deployment keeps the last packet
+  time.

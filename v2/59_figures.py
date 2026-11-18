@@ -300,9 +300,33 @@ def fig_adaptation():
          "resolution, until the frame rate collapses (S2).", "s2_adaptation_curves.csv, s2_adaptation_tests.csv")
 
 
+def fig_lead_cdf():
+    C = pd.read_csv(R / "u3_lead_cdf.csv")
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.5), sharey=True)
+    for ax, app in zip(axes, ("meet", "teams")):
+        for m, lab, c, mk, ls in (("random_forest", "Network model, IP/UDP", BLUE, "o", "-"),
+                                  ("random", "Random alarms", GRAY, "v", ":")):
+            g = C[(C.app == app) & (C.method == m)].sort_values("warning_s")
+            ax.fill_between(g.warning_s, 100 * g.lo, 100 * g.hi, color=c, alpha=0.15, lw=0, step="post")
+            ax.step(g.warning_s, 100 * g.share, where="post", color=c, lw=1.8, ls=ls, label=lab)
+            ax.plot(g.warning_s, 100 * g.share, color=c, lw=0, marker=mk, ms=3.5)
+        ax.axvline(3, color=INK2, lw=0.7, ls="--")
+        ax.set_xlim(0, 10)
+        ax.set_xticks(range(0, 11, 2))
+        ax.set_title(app.capitalize())
+        ax.set_xlabel("delivered warning at least x seconds")
+        style(ax)
+    axes[0].set_ylabel("onsets warned (%)")
+    axes[0].legend(frameon=False, loc="upper right")
+    note(fig, "Primary operating point (random forest, IP/UDP, 1 s horizon, threshold for 10 false alarms per hour on "
+         "validation calls); five-draw mean, 95% profile-level CI. The dashed line marks the 3 s endpoint.")
+    save(fig, "fig8_lead_time", "How much lead time the alarms deliver: the share of onsets warned falls steadily with "
+         "the required lead; few onsets are warned more than 6 s ahead (U3).", "u3_lead_cdf.csv")
+
+
 def main():
     for f in (fig_operating_curve, fig_event_study, fig_decline, fig_timelines, fig_baselines, fig_transfer,
-              fig_adaptation):
+              fig_adaptation, fig_lead_cdf):
         f()
     lines = ["# Figures", "", "Regenerate: `python 59_figures.py` (from `v2/`; also run by `reproduce_final.sh`).", "",
              "| Figure | Claim it supports | Source table(s) |", "|---|---|---|"]

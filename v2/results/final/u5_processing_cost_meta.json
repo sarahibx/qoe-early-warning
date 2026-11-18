@@ -1,0 +1,78 @@
+{
+  "created": "2026-11-18T11:14:51",
+  "git_commit": "58b07cced5f1187d18a14e7aa2011a4c257e2401",
+  "git_dirty": true,
+  "argv": [
+    "68_processing_cost.py"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "U5",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 60.5,
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.17",
+    "logical_cpus": 8,
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz",
+    "ram_gb": 15.7
+  },
+  "pinned_to_one_cpu": true,
+  "threads": 1,
+  "window_rows": 13,
+  "timer": "time.perf_counter",
+  "batched": [
+    {
+      "app": "meet",
+      "calls": 20,
+      "rows": 759,
+      "feature_ms_per_row": 0.49207061918744416,
+      "infer_ms_per_row": 0.027484321467975973,
+      "total_ms_per_row": 0.5195549406554202
+    },
+    {
+      "app": "teams",
+      "calls": 20,
+      "rows": 1102,
+      "feature_ms_per_row": 0.3714892921754634,
+      "infer_ms_per_row": 0.029274682407039208,
+      "total_ms_per_row": 0.4007639745825026
+    }
+  ],
+  "not_timed": "packet capture and CSV parsing"
+}

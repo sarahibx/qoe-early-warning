@@ -91,6 +91,17 @@ for r in 0 1 2 3 4; do "$PY" 60_receiver_stats.py --draw $r; done
 for r in 0 1 2 3 4; do "$PY" 62_labelfree_inapp.py --draw $r; done
 "$PY" 62_labelfree_inapp.py --combine
 
+step "Round 4: U1 operator visibility, U2 RTP equivalence, U3 operator view, U4 shift within an application"
+"$PY" 64_visibility.py --build
+for r in 0 1 2 3 4; do "$PY" 64_visibility.py --draw $r; done
+"$PY" 64_visibility.py --combine
+"$PY" 65_rtp_equivalence.py
+"$PY" 66_operator_view.py
+for r in 0 1 2 3 4; do "$PY" 67_throughput_shift.py --draw $r; done
+"$PY" 67_throughput_shift.py --combine
+# U5 (68_processing_cost.py) measures this machine's speed; run it alone on an idle machine, it is not reproduced
+# bit for bit.
+
 step "Round 2: R2 observation limit on the public MMSys 2024 emulated data (600-call sample, needs internet)"
 "$PY" 58_mmsys_observation_limit.py --data none --out results/final/r2_mmsys --remote-sample 600
 
