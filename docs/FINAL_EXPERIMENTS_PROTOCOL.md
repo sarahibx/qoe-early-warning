@@ -336,3 +336,67 @@ on their last samples.
   numbers).
 - Release checklist: licence, data-download script instead of shipped data, local paths and usernames removed from
   every tracked file, README for running everything.
+
+## Round 4 (written 2026-11-18, before any Round 4 analysis was run)
+
+Same ground rules as Round 3: RTP-eligible calls, score-store folds (seed 2000 + draw), targets, alarm policy,
+scoring, fa10 validation rule, random forest with fixed settings, h = 1, Meet and Teams, profile-level bootstrap
+(B = 2000, seed 12345), five-draw means, primary endpoint = share of onsets warned >= 3 s.
+
+### U1. Operator-realistic visibility
+
+- **Views** (downlink direction from the full capture, as an operator classifies flows by header; labels, masks and
+  onsets unchanged):
+  (a) random packet sampling 1 in 10 and 1 in 100: every packet kept independently with probability 1/N (numpy
+  generator seeded with 4000 + N and the CRC-32 of the call id); the 32 IP/UDP features recomputed on the kept
+  packets, counts not rescaled;
+  (b) per-flow counters: packets and bytes per second only. Inputs: pkts, bytes, bytes / pkts, silent, and rel10,
+  m3, m5, std5, slope5 of pkts and bytes (14 features; no per-packet sizes or timing);
+  (c) timestamps truncated to 1 ms and to 10 ms (floor), the 32 features recomputed.
+- The full view rebuilt by the same code must equal the cached features (asserted).
+- **Endpoint.** Share >= 3 s, recall and FA/h per view; paired difference view - full visibility (score store).
+
+### U2. Equivalence test for RTP
+
+- **Quantity.** H3 = share >= 3 s (RTP setting) - share >= 3 s (IP/UDP setting), random forest, fa10, h = 1, paired
+  profile-level bootstrap of the five-draw mean (score stores), Meet and Teams.
+- **Margin** 5 percentage points. TOST at alpha = 0.05 per side: equivalence when the 90% percentile interval lies
+  inside (-5, +5) points.
+- **Detectable gain:** (z_0.975 + z_0.80) x bootstrap SD of H3, the smallest true RTP gain the two-sided 5% test of
+  H3 detects with 80% power under a normal sampling distribution.
+
+### U3. What an operator would see (primary operating point)
+
+- **Episode** of an onset = the seconds from the onset until the frame rate exceeds 0.8 x the onset baseline (the
+  scored-second mask's episode); length L in seconds (truncated at the call end, flagged); depth = 1 - (minimum
+  fps in the episode) / baseline.
+- (a) share of degraded seconds (sum of L) that belong to episodes warned >= 3 s ahead;
+- (b) share >= 3 s for the longest third and for the deepest third of onsets (onsets at or above the 2/3 quantile of
+  L, of depth, within the application);
+- (c) cumulative share of onsets warned with a delivered warning >= x s, x = 0..10, model and random alarms (fig8);
+- (d) precision = warned / (warned + false alarms).
+- Five-draw means with profile-level CIs.
+
+### U4. Shift within an application
+
+- **Throughput tertiles.** Calls split by the tertiles of their profile's mean throughput (f1) within the
+  application. For each held-out tertile: test = its calls; the profiles of the other two tertiles are split into
+  five folds by the main-grid fold rule (seed 2000 + draw); fold 0 = validation (fa10 threshold), folds 1-4 =
+  training. Comparison: the standard in-application result on the same test calls (score store), paired.
+- **Pooled Meet + Teams model:** already run in the transfer experiment (union-profile folds; trained and validated on
+  both applications, tested on each). Its stored per-call results are reported here with profile-level CIs and
+  paired against the in-application condition of the same folds.
+
+### U5. Processing cost
+
+- One process, every numerical library limited to one thread, random forest inference with n_jobs = 1.
+- (i) Streaming: for each second, the features of that row computed from the last 12 s of packets, then one
+  prediction (method of 25_processing_time.py); 20 calls per application.
+- (ii) Batched: features of whole calls, then one prediction call over all rows; cost per call-second.
+- Reported: median and 99th percentile ms per call-second, concurrent calls per core = 1000 ms / per-call-second
+  cost (median and p99), and the hardware line. Packet capture and parsing are not included.
+
+### U6. Real-world captures: feasibility only
+
+- Count captures, their lengths, and whether a 1 s scoring window and the onset rule are computable; no model is run
+  until the team decides.
