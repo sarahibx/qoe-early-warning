@@ -339,7 +339,7 @@ percentile in `t10_transfer_labels.csv`; figure `t10_transfer_labels.png`):
   time where recorded; per-run timings in `results/main/timings.csv` and `results/final/scores/timings.csv`.
 - `results/final/README.md`: one CSV per table, the figures, and every protocol change marked pre-registered or post
   hoc.
-- The unit tests pass (91 tests).
+- The unit tests pass (91 tests; 92 after R6).
 
 # Round 2
 
@@ -361,6 +361,10 @@ Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 2" (committed before each
    Queuing delay rises 0.18 s after the drop and video quality falls after 1.38 s. The delay time reproduces the
    earlier preliminary figure (0.18 s), but the receive-rate and quality times differ from it (0.42 s and 0.60 s
    there). Those preliminary numbers came from 7 drops and are replaced by these.
+5. **The clean-checkout reproduction found one non-deterministic step (R6).** RTP features of two Teams calls
+   depended on Python's per-process string hashing in the last bits. The fix moved only the Teams RTP
+   logistic-regression baseline (by at most 0.6 points). No quoted number and no registered test changes. Every
+   other output reproduces bit for bit.
 
 ## R1. Threshold grid at low budgets: done
 
@@ -493,3 +497,38 @@ chance), marker and line style as secondary encoding, embedded fonts. Included i
 | fig4_timelines | three randomly drawn annotated timelines (warned, missed, false alarm) |
 | fig5_temporal_baselines | random forest vs GRU vs CUSUM vs random |
 | fig6_transfer_calibration | transfer: labelled recalibration vs label-free calibration |
+
+## R6. Clean-checkout reproduction: done
+
+`reproduce_final.sh` was run from a fresh clone, with feature caches rebuilt from the raw in-lab release and the
+manifest rebuilt from the raw files (893 calls, identical to the existing one). The comparison is against the
+committed results. Wall-clock time was about 7 h: main grid 3.5 h, everything else 3.3 h, R2 0.4 h.
+
+| Output | Outcome |
+|---|---|
+| Main grid, IP/UDP setting (3 apps x 5 draws) and RTP setting for Meet and Webex | bit-identical |
+| Main grid, RTP setting, Teams | identical except the logistic-regression baseline (see below) |
+| Pre-onset state, event study, timelines, multiplicity, ablation, transfer, matched FA, recalibration, sensitivity | bit-identical |
+| Score store | 30 / 30 runs reproduce the main grid per call |
+| T1-T10, R1, R3, R4, R7 | bit-identical, except T7 recall and FA/h of Teams RTP logistic regression |
+| R2 (calls re-read from the public archives) | bit-identical (drops, summary, sample) |
+| Figures | PNG identical; PDF identical apart from the embedded creation date, now omitted |
+| Fold assignments (`folds.csv`) | identical |
+
+- **Non-determinism found and fixed.** Frames of several video SSRCs in the same second were gathered in Python set
+  order. That order follows per-process string hashing, so the per-second frame-gap means of two Teams calls differed
+  by <= 1.5e-15 between runs. Tree models were unaffected; logistic regression on standardised RTP features was not.
+  The SSRCs are now iterated in sorted order. A unit test runs the feature code under six hash seeds; it fails on
+  the old code (5 distinct outputs) and passes on the new code.
+- **Effect on results.** Teams RTP logistic regression only, at most 0.6 points in a warned share (h = 3 s, fa10:
+  8.6% -> 9.2%; h = 1 s: share >= 3 s unchanged at 7.7%, recall 12.6% -> 12.3%, FA/h 8.4 -> 8.2). No number quoted in
+  the reports changes. No registered test changes, because all of them use the random forest. In 5 of the secondary
+  logistic-regression comparisons in `settings_pairwise.csv`, a CI bound moves across or onto 0. Examples: RTP minus
+  IP/UDP, share >= 5 s at fa10, lower bound -0.3 -> 0.0 points; precision minus the telemetry forest at fa10, lower
+  bound +0.3 -> -0.05 points. None is reported. The committed files were replaced by the deterministic versions.
+- **Independent confirmation of the fix.** The affected outputs were regenerated a second time in the working
+  repository with its own, separately built feature cache. All 38 files are byte-identical to the clean-checkout
+  outputs.
+- **Also fixed.** One step of `reproduce_final.sh` lacked its data arguments (matched-FA curves). The R2 step needs
+  internet access; one transient connection timeout was retried.
+- Unit tests: 92 pass. Tag: `final-results`.

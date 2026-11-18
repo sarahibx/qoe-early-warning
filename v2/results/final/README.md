@@ -39,5 +39,6 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | R2 field mapping, 180 ms persistence, placebo noise floor | pre-registered (7895817), before any drop was analysed |
 | R2 600-call random sample instead of the full 8 GB download | pre-registered deviation (5d19253): link too slow for the full download |
 | R2 lead of delay over quality, first-drop-per-call sensitivity | post hoc, descriptive |
+| R6 deterministic SSRC order in the RTP features (377e1e7) | fix found by the clean-checkout reproduction; Teams RTP logistic-regression outputs regenerated |
 
 Main-protocol deviations (before these experiments) are listed in `PROTOCOL_V2.md`, section "Deviations".

@@ -45,7 +45,7 @@ def style(ax, ygrid=True):
 
 def save(fig, name, claim, source):
     OUT.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight")
+    fig.savefig(OUT / f"{name}.pdf", bbox_inches="tight", metadata={"CreationDate": None})   # byte-reproducible
     fig.savefig(OUT / f"{name}.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
     CLAIMS.append((name, claim, source))

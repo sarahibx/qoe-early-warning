@@ -1,6 +1,6 @@
 {
-  "created": "2026-11-17T18:47:09",
-  "git_commit": "c620cefb0152e17369ed316203fb0b08a8305ec7",
+  "created": "2026-11-18T05:12:17",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
     "49_model_families.py"
@@ -43,5 +43,5 @@
       "random_state": 0
     }
   },
-  "wall_clock_s": 2.8
+  "wall_clock_s": 1.7
 }

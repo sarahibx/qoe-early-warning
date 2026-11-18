@@ -21,6 +21,317 @@
   "sklearn": "1.9.1"
  },
  {
+  "file": "results/final/r1_operating_curve_meta.json",
+  "created": "2026-11-17T20:52:29",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+   "54_low_budget.py"
+  ],
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "model": {
+   "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 0
+   }
+  },
+  "wall_clock_s": 72.0,
+  "task": "R1",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1"
+ },
+ {
+  "file": "results/final/r2_mmsys/r2_mmsys_meta.json",
+  "created": "2026-11-17T21:46:28",
+  "git_commit": "25d87abdb713ab48f66366d8cb1a097be82e3d98",
+  "seed": 12345,
+  "bootstrap": 2000,
+  "wall_clock_s": 2581.8,
+  "task": "R2",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3"
+ },
+ {
+  "file": "results/final/r3/draw0_meta.json",
+  "created": "2026-11-17T20:54:59",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+   "57_labelfree_calibration.py",
+   "--draw",
+   "0"
+  ],
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "model": {
+   "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 0
+   }
+  },
+  "wall_clock_s": 19.8,
+  "task": "R3",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1"
+ },
+ {
+  "file": "results/final/r3/draw1_meta.json",
+  "created": "2026-11-17T20:55:27",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+   "57_labelfree_calibration.py",
+   "--draw",
+   "1"
+  ],
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "model": {
+   "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 0
+   }
+  },
+  "wall_clock_s": 24.7,
+  "task": "R3",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1"
+ },
+ {
+  "file": "results/final/r3/draw2_meta.json",
+  "created": "2026-11-17T20:55:58",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+   "57_labelfree_calibration.py",
+   "--draw",
+   "2"
+  ],
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "model": {
+   "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 0
+   }
+  },
+  "wall_clock_s": 26.7,
+  "task": "R3",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1"
+ },
+ {
+  "file": "results/final/r3/draw3_meta.json",
+  "created": "2026-11-17T20:56:30",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+   "57_labelfree_calibration.py",
+   "--draw",
+   "3"
+  ],
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "model": {
+   "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 0
+   }
+  },
+  "wall_clock_s": 28.8,
+  "task": "R3",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1"
+ },
+ {
+  "file": "results/final/r3/draw4_meta.json",
+  "created": "2026-11-17T20:57:03",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+   "57_labelfree_calibration.py",
+   "--draw",
+   "4"
+  ],
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "model": {
+   "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 0
+   }
+  },
+  "wall_clock_s": 28.4,
+  "task": "R3",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1"
+ },
+ {
+  "file": "results/final/r3_labelfree_meta.json",
+  "created": "2026-11-17T20:57:09",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+   "57_labelfree_calibration.py",
+   "--combine"
+  ],
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "model": {
+   "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 0
+   }
+  },
+  "wall_clock_s": 1.2,
+  "task": "R3 combine",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1"
+ },
+ {
+  "file": "results/final/r4_history_length_meta.json",
+  "created": "2026-11-17T20:58:52",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+   "56_history_length.py"
+  ],
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "model": {
+   "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 0
+   }
+  },
+  "wall_clock_s": 304.1,
+  "task": "R4",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1"
+ },
+ {
+  "file": "results/final/r7_baseline_floor_meta.json",
+  "created": "2026-11-17T20:53:12",
+  "git_commit": "7895817420f7875e362ad9bad3b05eebda96abf5",
+  "git_dirty": true,
+  "argv": [
+   "55_baseline_floor.py"
+  ],
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+   2000,
+   2001,
+   2002,
+   2003,
+   2004
+  ],
+  "model": {
+   "random_forest": {
+    "n_estimators": 200,
+    "min_samples_leaf": 5,
+    "class_weight": "balanced_subsample",
+    "n_jobs": -1,
+    "random_state": 0
+   }
+  },
+  "wall_clock_s": 4.9,
+  "task": "R7",
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1"
+ },
+ {
   "file": "results/final/scores/meet_ipudp_draw0_meta.json",
   "created": "2026-11-17T18:39:00",
   "git_commit": "98020e0f9b15772d6089a0ce9aa304e14f455399",
@@ -1006,8 +1317,8 @@
  },
  {
   "file": "results/final/scores/teams_rtp_draw0_meta.json",
-  "created": "2026-11-17T18:48:37",
-  "git_commit": "c620cefb0152e17369ed316203fb0b08a8305ec7",
+  "created": "2026-11-18T05:09:37",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "42_score_store.py",
@@ -1034,7 +1345,7 @@
     "random_state": 0
    }
   },
-  "wall_clock_s": 45.6,
+  "wall_clock_s": 35.1,
   "python": "3.13.17",
   "numpy": "2.3.3",
   "pandas": "2.3.3",
@@ -1042,8 +1353,8 @@
  },
  {
   "file": "results/final/scores/teams_rtp_draw1_meta.json",
-  "created": "2026-11-17T18:49:24",
-  "git_commit": "42c9d3ff7d3be4af5dd3793ce7c769931e1bbcad",
+  "created": "2026-11-18T05:10:16",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "42_score_store.py",
@@ -1070,7 +1381,7 @@
     "random_state": 0
    }
   },
-  "wall_clock_s": 43.6,
+  "wall_clock_s": 35.0,
   "python": "3.13.17",
   "numpy": "2.3.3",
   "pandas": "2.3.3",
@@ -1078,8 +1389,8 @@
  },
  {
   "file": "results/final/scores/teams_rtp_draw2_meta.json",
-  "created": "2026-11-17T18:50:15",
-  "git_commit": "42c9d3ff7d3be4af5dd3793ce7c769931e1bbcad",
+  "created": "2026-11-18T05:10:54",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "42_score_store.py",
@@ -1106,7 +1417,7 @@
     "random_state": 0
    }
   },
-  "wall_clock_s": 47.3,
+  "wall_clock_s": 35.2,
   "python": "3.13.17",
   "numpy": "2.3.3",
   "pandas": "2.3.3",
@@ -1114,8 +1425,8 @@
  },
  {
   "file": "results/final/scores/teams_rtp_draw3_meta.json",
-  "created": "2026-11-17T18:51:18",
-  "git_commit": "42c9d3ff7d3be4af5dd3793ce7c769931e1bbcad",
+  "created": "2026-11-18T05:11:33",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "42_score_store.py",
@@ -1142,7 +1453,7 @@
     "random_state": 0
    }
   },
-  "wall_clock_s": 59.2,
+  "wall_clock_s": 35.3,
   "python": "3.13.17",
   "numpy": "2.3.3",
   "pandas": "2.3.3",
@@ -1150,8 +1461,8 @@
  },
  {
   "file": "results/final/scores/teams_rtp_draw4_meta.json",
-  "created": "2026-11-17T18:52:43",
-  "git_commit": "42c9d3ff7d3be4af5dd3793ce7c769931e1bbcad",
+  "created": "2026-11-18T05:12:12",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "42_score_store.py",
@@ -1178,7 +1489,7 @@
     "random_state": 0
    }
   },
-  "wall_clock_s": 78.6,
+  "wall_clock_s": 35.6,
   "python": "3.13.17",
   "numpy": "2.3.3",
   "pandas": "2.3.3",
@@ -1908,8 +2219,8 @@
  },
  {
   "file": "results/final/t7_model_families_meta.json",
-  "created": "2026-11-17T18:47:09",
-  "git_commit": "c620cefb0152e17369ed316203fb0b08a8305ec7",
+  "created": "2026-11-18T05:12:17",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "49_model_families.py"
@@ -1931,7 +2242,7 @@
     "random_state": 0
    }
   },
-  "wall_clock_s": 2.8,
+  "wall_clock_s": 1.7,
   "task": "T7",
   "python": "3.13.17",
   "numpy": "2.3.3",
@@ -2443,8 +2754,8 @@
  },
  {
   "file": "results/main/cv_in_lab_teams_shift1_rtp_draw0_meta.json",
-  "created": "2026-11-12T17:12:56",
-  "git_commit": "9e1b9d26d761e7ec92bc7ffa47028a8d368b4926",
+  "created": "2026-11-18T04:42:42",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "05_cv_eval.py",
@@ -2485,8 +2796,8 @@
  },
  {
   "file": "results/main/cv_in_lab_teams_shift1_rtp_draw1_meta.json",
-  "created": "2026-11-12T17:23:11",
-  "git_commit": "9e1b9d26d761e7ec92bc7ffa47028a8d368b4926",
+  "created": "2026-11-18T04:49:22",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "05_cv_eval.py",
@@ -2527,8 +2838,8 @@
  },
  {
   "file": "results/main/cv_in_lab_teams_shift1_rtp_draw2_meta.json",
-  "created": "2026-11-12T17:32:29",
-  "git_commit": "9e1b9d26d761e7ec92bc7ffa47028a8d368b4926",
+  "created": "2026-11-18T04:56:05",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "05_cv_eval.py",
@@ -2569,8 +2880,8 @@
  },
  {
   "file": "results/main/cv_in_lab_teams_shift1_rtp_draw3_meta.json",
-  "created": "2026-11-12T17:42:15",
-  "git_commit": "9e1b9d26d761e7ec92bc7ffa47028a8d368b4926",
+  "created": "2026-11-18T05:02:25",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "05_cv_eval.py",
@@ -2611,8 +2922,8 @@
  },
  {
   "file": "results/main/cv_in_lab_teams_shift1_rtp_draw4_meta.json",
-  "created": "2026-11-12T17:52:18",
-  "git_commit": "9e1b9d26d761e7ec92bc7ffa47028a8d368b4926",
+  "created": "2026-11-18T05:08:46",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "05_cv_eval.py",
@@ -3390,8 +3701,8 @@
  },
  {
   "file": "results/main/settings_meta.json",
-  "created": "2026-11-12T18:37:46",
-  "git_commit": "9e1b9d26d761e7ec92bc7ffa47028a8d368b4926",
+  "created": "2026-11-18T05:08:59",
+  "git_commit": "658638fe5e209d573ee94cede7761d80aa15ad6f",
   "git_dirty": true,
   "argv": [
    "29_combine_settings.py",
