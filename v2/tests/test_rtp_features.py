@@ -305,6 +305,39 @@ class CausalSelection(unittest.TestCase):
         self.assertEqual(a["rtp_sel_same_video"], 40 - 21)
 
 
+_TWO_VIDEO_SSRCS = r'''
+import hashlib, sys
+import numpy as np, pandas as pd
+sys.path.insert(0, sys.argv[1])
+import rtp_features as RF
+rng = np.random.default_rng(3)
+rows = []
+for j, s in enumerate(["0x1f00a", "0x2b11c", "0x3c22e", "0x4d330"]):      # four video SSRCs active in the same seconds
+    t, ts = 1000.0 + j * 0.003, 0
+    for k in range(400):
+        t += rng.uniform(0.02, 0.09)
+        ts += int(rng.integers(1500, 6000))
+        rows.append(dict(time=t, length=1100.0, ssrc=s, seq=k, ts=ts, pt=102.0, marker=1.0))
+dn = pd.DataFrame(rows).sort_values("time", kind="stable").reset_index(drop=True)
+R = RF.rtp_second_features(dn, 1000.0, 20)
+print(hashlib.sha1(np.nan_to_num(R.to_numpy(float), nan=-1.0).tobytes()).hexdigest())
+'''
+
+
+class HashSeedIndependence(unittest.TestCase):
+    def test_features_do_not_depend_on_string_hashing(self):
+        """Found in the clean-checkout reproduction (2026-11-18): frames of several video SSRCs were gathered in set
+        order, which follows Python's per-process string hashing, so the per-second gap means differed in the last
+        bits between runs. The features must be bit-identical under every hash seed."""
+        import subprocess
+        out = set()
+        for seed in ("0", "1", "2", "3", "4", "5"):
+            r = subprocess.run([sys.executable, "-c", _TWO_VIDEO_SSRCS, str(ROOT)], capture_output=True, text=True,
+                               env=dict(os.environ, PYTHONHASHSEED=seed), check=True)
+            out.add(r.stdout.strip())
+        self.assertEqual(len(out), 1, out)
+
+
 class MixedPayloadTypes(unittest.TestCase):
     def test_one_ssrc_two_payload_types_share_one_sequence_space(self):
         """Bug found while checking the restart rule (2026-10-21): Meet sends payload types 99 and 46 on one SSRC
