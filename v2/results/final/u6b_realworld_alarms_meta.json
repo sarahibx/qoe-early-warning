@@ -1,0 +1,53 @@
+{
+  "created": "2026-11-18T12:07:27",
+  "git_commit": "db38e80b718b5193c4ad19bc54f613c87ffd174f",
+  "git_dirty": true,
+  "argv": [
+    "70_realworld_alarms.py",
+    "--manifest",
+    "~/AppData/Local/Temp/claude/d814289318ffc518/9206a2b4-606a-4f82-94df-a567d0599b41/scratchpad/rw_manifest.csv"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "U6b",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 172.5,
+  "models_per_app": 25,
+  "rule": "fa10",
+  "horizon": 1,
+  "note": "descriptive alarm rate; alarms not classified as false"
+}

@@ -805,3 +805,30 @@ vcaml real-world archive (648 MB, 3,661 capture pairs, downloaded and paired out
   same scoring mask, giving false alarms per monitored hour on about 8 scored seconds per capture: 1.1 h (Meet),
   1.4 h (Teams) and 4.2 h (Webex). With a 5 s cooldown a capture can hold at most two alarms. Not run, pending the
   team's decision.
+
+## U6b. Alarm rate on real-world captures: done (descriptive)
+
+Plan registered after the feasibility report (commit db38e80). The 25 fold models per application (stored scores
+reproduced, asserted) with their fa10 thresholds score every real-world Meet and Teams capture. Alarms are counted,
+not classified: the captures are too short for the onset rule (`u6b_realworld_alarms.csv`).
+
+| | Meet | Teams |
+|---|---|---|
+| Real-world captures (folders) | 540 (12) | 399 (12) |
+| Monitored hours | 1.10 | 1.44 |
+| **Real-world alarms per monitored hour** | **0.0 [0.0, 0.0]** | **0.1 [0.0, 0.4]** |
+| Captures with >= 1 alarm (mean of 25 models) | 0.0% | < 0.1% |
+| In-lab test calls, alarms per hour, full calls | 16.5 [12.4, 20.9] | 14.9 [11.2, 18.8] |
+| In-lab test calls, first 18 s (Meet) / 23 s (Teams) | 34.3 [23.8, 45.5] | 8.1 [4.6, 12.3] |
+
+- **The model does not fire constantly on real traffic.** Over 25 models it raised no alarm on 540 real Meet captures,
+  and a handful on 399 Teams captures. In-lab calls of the same length at the same thresholds draw 8-34 alarms per
+  hour.
+- **Why (post hoc diagnostic, one fold model per application):** the real-world calls ran on unconstrained networks.
+  - Median downlink rates are 189 kB/s (Meet) and 312 kB/s (Teams), against 19 and 81 kB/s in the throttled lab.
+  - 70% of real Meet seconds lie above the in-lab 90th percentile; the other 30% are very low-rate seconds, as with
+    video off.
+  - The highest real-world score was 0.40 against a threshold of 0.61 (Meet) and 0.67 against 0.77 (Teams).
+- **Limit.** Most real traffic lies outside the conditions the model was trained on, and the in-lab alarms concentrate
+  in low-throughput calls (U4). This check therefore shows that the model stays quiet on healthy real traffic; it says
+  nothing about whether it would warn on real degradations.

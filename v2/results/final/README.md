@@ -32,6 +32,7 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | U3 operator view | `u3_operator_view.csv`, `u3_lead_cdf.csv`, `u3_onsets.csv` | fig8 | `66_operator_view.py` |
 | U4 shift within an application | `u4_shift.csv`, `u4/*.pkl` (not in git) | | `67_throughput_shift.py` |
 | U5 processing cost (machine-dependent) | `u5_processing_cost.csv` | | `68_processing_cost.py` |
+| U6b real-world alarm rate (descriptive) | `u6b_realworld_alarms.csv` | | `70_realworld_alarms.py` (needs the real-world archive) |
 | U6 real-world feasibility (no model) | `u6_realworld_feasibility.csv`, `u6_realworld_summary.csv` | | `69_realworld_feasibility.py` (needs the real-world archive, not in `reproduce_final.sh`) |
 
 ## Protocol changes
@@ -53,6 +54,7 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | Round 3 plans S1-S4 | pre-registered (d2a4082) |
 | S2 mechanism (Meet frame-rate adaptation, Teams frame-size and resolution adaptation); fig7 resolution-share panel | post hoc, descriptive |
 | Round 4 plans U1-U6 | pre-registered (58b07cc) |
+| U6b real-world alarm rate | registered after the feasibility report, before running (db38e80); feature-distribution diagnostic post hoc |
 | U3 truncation flag also set when an episode ends at a missing label (not only at the call end) | clarification during the run: the last labelled second is missing in every call (label shift), so episodes never reach the call end |
 | U5 streaming-row check: one row differs (first packet after silence lacks its predecessor outside the window) | found during the run; timing unaffected |
 | Home directories written as `~` in all provenance files | release preparation; tracked files rewritten by `scrub_paths.py` (paths only) |
