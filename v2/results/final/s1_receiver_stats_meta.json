@@ -1,6 +1,6 @@
 {
-  "created": "2026-11-18T10:18:03",
-  "git_commit": "d2a40825e65b5d9ec1a901db8f6af2ec74a4ac2c",
+  "created": "2026-11-18T10:30:04",
+  "git_commit": "9962bdae10732cb4a8935eb6cd3979a4a2bf690b",
   "git_dirty": true,
   "argv": [
     "60_receiver_stats.py",
@@ -44,5 +44,5 @@
       "random_state": 0
     }
   },
-  "wall_clock_s": 3.0
+  "wall_clock_s": 2.8
 }
