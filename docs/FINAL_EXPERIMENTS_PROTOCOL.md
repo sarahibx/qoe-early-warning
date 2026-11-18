@@ -269,3 +269,70 @@ Same evaluation and profile-level bootstrap (B = 2000) as above unless stated.
   (`v2/remote_zip.py`) and uses a uniform random sample of 600 calls (members of the three archives sorted by archive
   and name, numpy seed 2024, without replacement). Everything else is as registered. The sample list is saved with the
   results so the same calls can be re-read.
+
+## Round 3 (written 2026-11-18, before any Round 3 analysis was run)
+
+Same calls (RTP-eligible set), folds (seed 2000 + draw), targets, alarm policy, scoring and fa10 validation rule as
+the main grid; random forest with the fixed settings; h = 1; Meet and Teams; profile-level bootstrap (B = 2000, seed
+12345); five-draw means. Inspection before this plan, without outcomes: every in-lab Meet and Teams call with a
+readable label file has the statistics listed in S1 on the label track. qpSum, frameWidth and frameHeight start one
+or more samples later than the frame counter (67 Meet calls, all Teams calls) with the same end time; they are aligned
+on their last samples.
+
+### S1. Receiver-statistics observer (privileged)
+
+- **Statistics** (inbound video track of the label, webrtc-internals samples placed on the label grid by their real
+  sample times as the label is; per-sample values averaged within a grid second):
+  rates from cumulative counters (increment / real sample spacing): packetsReceived, packetsLost, bytesReceived
+  (bit/s), framesDropped, keyFramesDecoded, nackCount, pliCount, firCount, freezeCount, totalFreezesDuration,
+  pauseCount, totalPausesDuration; per-frame interval values: jitter-buffer delay per emitted frame,
+  decode time, processing delay, inter-frame delay mean and standard deviation (per decoded frame), QP per decoded
+  frame, bytes per received frame; current values: jitter, frameWidth, frameHeight. Counter decreases and undefined
+  ratios (no frame in the interval) are missing.
+- **Reporting delay 1 s**, exactly as the telemetry baseline: the series are shifted with the label (+1) and row s
+  sees values up to s - 1 only. Context transforms of the IP/UDP features (rel10, m3, m5, std5, slope5) are applied to
+  bit rate, packets lost, jitter-buffer delay and bytes per frame; missing values become 0, as for the traffic
+  features.
+- **Models.** (A, primary) receiver statistics alone, with no frame-counter series (framesReceived, framesDecoded,
+  framesPerSecond); (B) receiver statistics + the 32 IP/UDP features; (C, secondary) receiver statistics + the
+  telemetry baseline's frame-rate-history inputs (the full privileged receiver).
+- **Endpoint.** Share of onsets warned >= 3 s at the fa10 validation threshold, with recall and FA/h; paired
+  differences A - IP/UDP model, B - IP/UDP model, B - A, C - telemetry baseline (frame-rate history only), on the same
+  test calls.
+
+### S2. Application adaptation around onsets (Meet vs Teams)
+
+- **Signals** (receiver view of the remote sender, label grid, shifted with the label): received bit rate, frame
+  height, bytes per received frame, QP per decoded frame, received frame rate (the label).
+- **Windows.** Every onset of the RTP-eligible calls, seconds -15 to +10 around the onset second (truncated at call
+  edges). Reference = median over -15 to -6 (>= 5 values present, else the onset is skipped for that signal).
+- **Figure.** Median of signal / reference per second with profile-level bootstrap CI bands, per application.
+- **Registered tests (per onset; shares with profile-level CIs, difference Meet - Teams):**
+  (a) resolution lowered before the onset: the minimum frame height over -5 to -1 is below the reference;
+  (b) bit rate lowered before the onset: the mean bit rate over -3 to -1 is <= 70% of the reference;
+  (c) resolution held through the onset: the frame height over 0 to +2 never falls below the reference (onsets with
+  these seconds present). Hypotheses: (a) and (b) more frequent in Meet; (c) more frequent in Teams.
+- Secondary: (a)-(c) split by the T4 abrupt / gradual classification; median time of the first frame-height drop
+  relative to the onset.
+
+### S3. Label-free calibration within an application
+
+- **Setting.** Score store of the primary setting (random forest, IP/UDP, h = 1): same models, validation and test
+  scores. The labelled fa10 threshold is replaced by a threshold set on the validation calls without their labels:
+  the value whose alarm rate per monitored hour on those calls is closest to the target rate (rate matching of R3).
+- **Target rates.** (i) 10 alarms per monitored hour; (ii) the training-set alarm rate: alarms per monitored hour on
+  the training calls at the threshold that meets 10 FA/h on the training calls, computed from out-of-bag scores of
+  the same random forest (refitted with out-of-bag estimation; its validation and test scores must equal the stored
+  ones, asserted). Secondary (iii): that out-of-bag training threshold used directly, with no validation calls.
+- **Unlabelled calls.** All validation calls, and subsets n_u in {5, 10, 20, 40} drawn with the R3 seeds (7000 + 100 x
+  draw + 10 x repeat + fold, 4 repeats).
+- **Comparison.** Share >= 3 s and FA/h reached on the test calls; paired differences against the labelled fa10
+  threshold.
+
+### S4. Paper support package
+
+- Methods appendix (plain text): onset rule, scoring rule, features with formulas, model settings, bootstrap.
+- Main results table in LaTeX, written by a script in `reproduce_final.sh` from the result CSVs (no hand-copied
+  numbers).
+- Release checklist: licence, data-download script instead of shipped data, local paths and usernames removed from
+  every tracked file, README for running everything.
