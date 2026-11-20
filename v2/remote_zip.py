@@ -80,3 +80,31 @@ def read_member(url, info, retries=5):
     if info.compress_type == 8:
         return zlib.decompress(data, -15)
     raise ValueError(f"compression {info.compress_type} not supported")
+
+
+class CurlRangeFile(HttpRangeFile):
+    """Same as HttpRangeFile, but each range is fetched by the system curl (operating-system certificate store), for
+    servers whose certificate chain Python's own store does not verify (W6)."""
+
+    def __init__(self, url, retries=5):
+        import re
+        import subprocess
+        self.url, self.pos, self.retries, self._sp = url, 0, retries, subprocess
+        head = subprocess.run(["curl", "-sIL", url], capture_output=True, text=True, check=True).stdout
+        self.size = int(re.findall(r"(?i)content-length:\s*(\d+)", head)[-1])
+
+    def read(self, n=-1):
+        if n is None or n < 0:
+            n = self.size - self.pos
+        if n == 0 or self.pos >= self.size:
+            return b""
+        end = min(self.size, self.pos + n) - 1
+        for k in range(self.retries):
+            data = self._sp.run(["curl", "-sfL", "-r", f"{self.pos}-{end}", self.url], capture_output=True).stdout
+            if len(data) == end - self.pos + 1:
+                break
+            if k == self.retries - 1:
+                raise IOError(f"range {self.pos}-{end}: got {len(data)} bytes")
+            time.sleep(2 * (k + 1))
+        self.pos += len(data)
+        return data

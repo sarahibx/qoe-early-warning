@@ -832,3 +832,41 @@ not classified: the captures are too short for the onset rule (`u6b_realworld_al
 - **Limit.** Most real traffic lies outside the conditions the model was trained on, and the in-lab alarms concentrate
   in low-throughput calls (U4). This check therefore shows that the model stays quiet on healthy real traffic; it says
   nothing about whether it would warn on real degradations.
+
+# Round 6
+
+Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 6". Round 5 (V1-V4) was not run, so no V rows appear below.
+
+## W6. Search for an existing public dataset
+
+**Verdict: partly.** No public dataset gives Meet or Teams calls on real networks with packet traces and per-second
+video labels. One dataset meets all five criteria with a different application (Domino-IMC-Data: a WebRTC client on
+commercial 5G), but it is small and the session checked has no onset. One dataset matches our label and packet format
+for four applications, including Meet and Teams, but uses an emulated bottleneck (Purdue VCA dataset).
+
+Criteria: (a) per-packet data; (b) per-second or finer video labels; (c) real networks; (d) calls >= 2 min;
+(e) licence allows research use and publication. "Verified" = fields read from a sample of the released archive
+(`v2/71_dataset_samples.py`, output `results/final/w6_dataset_samples.json`); otherwise from the paper or release page.
+Searched 2026-11-20, within the 4 h time box.
+
+| Dataset | Applications | Network | Packet data | Labels | Calls | Licence | a b c d e | Meets | Note |
+|---|---|---|---|---|---|---|---|---|---|
+| vcaml real-world part ([Sharma et al., IMC 2023](https://github.com/noise-lab/vcaml)) | Meet, Teams, Webex | 15 home networks | per-packet CSV | webrtc-internals, 1 s | 3,661 captures, median 18 s | none found in the repository | ✓ ✓ ✓ ✗ ? | partly | Our in-lab source; too short for the onset rule (U6). |
+| [Domino-IMC-Data](https://doi.org/10.34770/wrnz-fz39) (Yi et al., IMC 2025) | custom libwebrtc client (AV1), looped recording of a Zoom meeting | commercial 5G (T-Mobile 15 and 100 MHz), two private 5G cells, wired | pcap at both ends; per-packet join with one-way delay | WebRTC receiver statistics every ~100 ms: frames received, frame rate, freezes, jitter-buffer delay | 21 sessions (~5 min; 307 s checked), 2 receivers each; 72 GB | CC BY 4.0 | ✓ ✓ ✓ ✓ ✓ (verified) | yes, not our applications | Session 0416 (T-Mobile 15 MHz): median 22 received fps, 0 freezes, **0 onsets**. |
+| [Purdue VCA dataset](https://www.cs.purdue.edu/homes/fahmy/datasets/VCAPurdue/) (Cherian, Prasad, Fahmy, PAM 2026) | Meet 659, Teams 617, Webex 635, Zoom 608 | lab testbed, bottleneck set by a software switch (bandwidth, queue size); background TCP/UDP | per-packet CSV with RTP header; queue logs | QR code per displayed frame (gives per-second frame rate); SSIM, PSNR, VIF | 2,519 calls, ~4 min (242 s checked); 380 bandwidth steps | none stated | ✓ ✓ ✗ ✓ ? (verified) | partly | Meet 2.5 -> 0.5 Mbit/s call: median 29 fps, frame rate collapses after the step, **1 onset** (s 83). |
+| [MMSys 2024 challenge, testbed set](https://github.com/microsoft/RL4BandwidthEstimationChallenge) | Teams (P2P) | real ISPs, wired and wireless | no: 150 aggregated features per 60 ms step | predicted video MOS per step | 18,859 calls | "as is"; no named dataset licence | ✗ ✓ ✓ ? ? | no | The emulated sibling was used in R2. |
+| [WebRTC-QoE](https://zenodo.org/records/15836614) (Zenodo 2025) | two-party WebRTC | emulated delay, jitter, loss | no | webrtc-internals dumps; per-call ACR | 300 calls | CC BY 4.0 | ✗ ✓ ✗ ? ✓ | no | |
+| [Sidorov et al., Sensors 2025](https://github.com/mchlsdrv/qoe) | Zoom | lab, bandwidth limiter | per-second features | FPS, resolution, NIQE per s | 716 sessions | none stated | ? ✓ ✗ ? ? | no | |
+| [WhatsApp / Zoom sets](https://arxiv.org/abs/2601.06862) (arXiv 2504.14720, 2601.06862) | WhatsApp, Zoom | Internet path, impairments imposed in the lab | packet sizes and headers | FPS per 1 s; BRISQUE, MOS | 107 x 4 min (WhatsApp) | release stated, no link found | ✓ ✓ ✗ ✓ ? | no | |
+| [Uplink 4G/5G streaming](https://doaj.org/article/55c8d206524548c594e3712997aa2fcd) (IEEE Access 2025) | WebRTC and RTMP uplink streaming, not calls | commercial 4G/5G, driving | IP packet data | per-frame VMAF, PSNR, SSIM | 30 s videos | no link found | ✓ ✓ ✓ ✗ ? | no | |
+| [VU Amsterdam VCS benchmark](https://zenodo.org/record/4449679) (2021) | Zoom, Teams, Discord | Ethernet, WiFi, 4G | not described | utilisation; no per-second video labels | not stated | open | ? ✗ ✓ ? ✓ | no | |
+| Michel et al., IMC 2022; MacMillan et al., IMC 2021 | Zoom; Meet, Teams, Zoom | campus; lab | — | — | — | not released | — | no | No data release found. |
+
+**Recommendation.** None replaces collecting real-network Meet and Teams calls. Two datasets are useful for narrower
+questions:
+- **Purdue VCA**: the best second dataset for the primary endpoint. It has our packet format and our label (frame rate,
+  from QR codes), 380 bandwidth-step calls and four applications. It is emulated, so it tests replication, not real
+  networks. No licence is stated, so the authors' permission is needed before publishing results on it.
+- **Domino-IMC-Data**: real commercial 5G with per-packet one-way delay, jitter-buffer delay and frame rate at about
+  10 Hz, CC BY 4.0. It suits the mechanism of W3 (does delay rise before the frame rate falls?) rather than the warned
+  share: 21 five-minute sessions of a non-commercial client, and the session checked has no onset.
