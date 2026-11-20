@@ -597,3 +597,31 @@ combinations. The fold models are refitted (stored scores reproduced at float32,
   changelog.
 - **Done when** a new user can install, download and evaluate the example model with three commands from the
   README.
+
+### V1. Features relative to the call's own last 10 seconds (registered 2026-11-20, before running; V2-V4 not run)
+
+- **Why.** W2 found source and target traffic almost separable (domain AUC 0.92-0.995), so re-weighting had no
+  overlap to work with. V1 removes each call's absolute level, so that traffic is described by how it changes, not by
+  how much there is.
+- **Features.** For each of the 32 IP/UDP features x at row s, with m_s = the median of x over rows s−10 .. s−1 of the
+  same call (the rows that exist; none: r_s = 0): r_s = (x_s − m_s) / (|x_s| + |m_s| + 1e-12). This is the symmetric
+  relative change, bounded in [−1, 1], 0 when both are 0, and causal (the median uses only earlier rows). V1 = these
+  32 features only. Secondary: V1 + the 32 absolute features (64).
+- **Model and rules.** Random forest with the fixed settings, h = 1, the main grid's targets, masks, alarm policy and
+  scoring. IP/UDP (32 features) is the comparison, on the same folds and calls.
+- **Settings.**
+  (a) In-application: score-store folds (25 fold-draw combinations), fa10 threshold on validation calls.
+  (b) Cross-application (primary): R3 folds and source splits. Threshold = source fa10 (as the transfer experiment);
+  secondary = R3 rate matching on the unlabelled target calls outside the test fold.
+  (c) Throughput hold-out: U4's split; threshold = source fa10 (as U4); secondary = rate matching on the held-out
+  tertile's other calls (W2's split, seed 3000 + draw).
+  (d) Real-world captures (U6b, all 939): alarms per monitored hour of the 25 fold models at their fa10 thresholds,
+  cluster bootstrap over folders.
+- **Overlap diagnostic.** Domain-classifier AUC (W2 method: logistic, five call-grouped folds) for IP/UDP and V1 on
+  the same rows, in (b), (c) and (d).
+- **Reported.** Share warned >= 3 s, recall, FA/h; paired differences V1 − IP/UDP (five-draw means, profile-level CIs);
+  for (d) the alarm rate and its difference.
+- **Verdict rule.** Worked: in (b), V1 − IP/UDP has a CI above 0 in both directions. Partly: in one direction, or only in
+  (c) (CI above 0 in at least two of the six held-out tertiles). Did not work: neither. The in-application difference
+  (a) is reported as the cost; a CI below 0 there is flagged with the verdict. The AUC change is reported whatever the
+  verdict.
