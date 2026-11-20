@@ -417,3 +417,26 @@ scoring, fa10 validation rule, random forest with fixed settings, h = 1, Meet an
 - **In-lab reference at the same thresholds:** alarms per monitored hour on the in-lab test calls (i) over the full
   calls and (ii) over their first N seconds, N = the real-world median label length of the application (Meet 18,
   Teams 23); profile-level CI.
+
+## Round 6 (written 2026-11-20; each plan before its task is run)
+
+Same calls, onset rule, scoring rule (s + h + 1 <= t <= s + 11), 5 s cooldown, one-to-one matching, five fold draws
+(seed 2000 + draw) and profile-level 95% CIs (B = 2000, seed 12345) as the main grid unless stated. Thresholds and
+any tuning use training or validation calls only. Each task is reported under its own heading with a one-line verdict
+("worked", "partly", "did not work") and the reason. Round 5 (V1-V4) was not run; references to it in the task list
+are noted where they apply.
+
+### W6. Search for an existing public dataset (time box 4 h; registered before searching)
+
+- **Target.** Real-network video calls with packet traces and per-second video-quality labels.
+- **Sources, in order.** Dataset and artifact sections of IMC, PAM, MMSys (Open Dataset and Software track), NOSSDAV,
+  CoNEXT and SIGCOMM workshops, 2019 onwards; Zenodo, Figshare, GitHub, IEEE DataPort (queries "WebRTC QoE dataset
+  pcap", "video conferencing traffic dataset frame rate", "Zoom Teams Meet packet trace QoE"); papers citing Sharma et
+  al. (IMC 2023) and the MMSys 2024 bandwidth-estimation challenge.
+- **Criteria.** (a) per-packet data or pcap, not only flow summaries; (b) per-second or finer video labels (frame rate,
+  freezes or a quality score); (c) real networks, not only emulation; (d) calls >= 2 min; (e) a licence that allows
+  research use and publication.
+- **Verification.** For each candidate meeting (a)-(c) on paper, a small sample is downloaded (or the release listing
+  inspected) to confirm that the fields exist.
+- **Verdict.** "Use <dataset>" if one meets (a)-(e) with verified fields; "partly" if one meets (a)-(c) but fails (d) or
+  (e); otherwise "nothing suitable found". The vcaml real-world captures (U6) are listed as the known reference.
