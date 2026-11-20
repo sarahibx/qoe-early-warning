@@ -660,3 +660,61 @@ No model is run in step 1. Step 2 (the main evaluation) is planned separately an
   and probing packet shares); needs sender timestamps, endpoint only (queuing delay, delay, minimum seen delay, delay
   ratio, delay average-minimum difference). Layout (R2): feature f occupies observations 10f..10f+9; slots 0-4 are 60 ms
   intervals (slot 0 the most recent), slots 5-9 are 600 ms intervals.
+
+### X1 step 2. Early warning on the real-network Teams calls (registered 2026-11-20, after step 1, before any feature or model was computed on these calls)
+
+Step 1 met its bar (981 onsets in 585 of 1,500 calls at the 0.5 drop). Step 2 uses the same 1,500 calls (`x1_sample.csv`)
+and the per-second data saved in step 1; no call is re-read. The step 1 onset rule is unchanged. Everything below is
+fixed before any feature, label lag or score is computed.
+
+- **Stage A, label lag (computed and committed before any model is fitted).** The quality score comes from a model that
+  may smooth over time, so its drops can lag the network. Per call, first differences of the per-second receiving rate
+  (Δr) and of the per-second quality (Δq) over seconds >= 10 where both exist. For L = −5..5, the Pearson correlation of
+  Δq(t) with Δr(t − L), pooling the (t, t − L) pairs of all 1,500 calls. L* = the L with the largest correlation.
+  Primary label shift S = max(L*, 0): the label of second t becomes the quality of second t + S (as the vcaml shift). This
+  lag mixes any delay of the score with any true lead of the network over the score, so shifting by it is conservative.
+  Descriptive only: the per-call best lag (`best_lag`, 5 s range) distribution. Registered sensitivities: shifts 0,
+  S − 1 and S + 1 (each one that differs from S; a negative shift moves the label later).
+- **Labels and masks.** Onsets from the (shifted) per-second quality with the step 1 rule (drop 0.5; startup 10 s;
+  baseline median of the last 10 non-degraded seconds, >= 5, >= 2.5; >= 2 degraded seconds; episode until quality >
+  baseline − 0.25). Scored seconds: >= 10 s, labelled, outside an episode. Alarms run on every second >= 10 s (label-free),
+  as in vcaml; an alarm in an unscored second is not a false alarm. Sensitivity: drop 1.0 labels (recovery margin 0.5).
+- **Features (per second s, from the 60 ms steps that fall in second s; missing values 0).** IP/UDP setting: the mean of
+  the most recent 60 ms value (slot 0) of the five IP/UDP features (receiving rate, received packets, received bytes,
+  mean inter-arrival time, inter-arrival standard deviation), plus the main pipeline's history transforms (`add_context`:
+  relative to the median of the previous 10 s, 3 s and 5 s means, 5 s standard deviation, 4 s slope) applied to the
+  analogues of the columns they are applied to in vcaml (packets, bytes, mean inter-arrival time; vcaml's fourth column,
+  bursts, has no analogue): 20 features. RTP setting: the same plus the five RTP-equivalent base features (loss ratio,
+  average lost packets, video, audio and probing packet shares): 25. The five delay features (sender timestamps,
+  endpoint only) and the 600 ms slots are never used.
+- **Model, folds, thresholds, scoring.** Random forest with the main settings (200 trees, min_samples_leaf 5,
+  balanced_subsample, random_state 0). Targets and credit window as vcaml (corrected window, WMAX 10), h = 1, 3, 5 s.
+  Groups = blocks of 100 consecutive call numbers (the closest proxy to a testbed path; true paths are unknown); each
+  block lies in one fold. Five folds balanced by onsets (`make_folds`), five draws (seeds 2000-2004); test fold k,
+  validation fold k + 1, training the rest. Thresholds on validation calls: fa10 (largest validation recall with <= 10
+  false alarms/h); fa5 and fa20 secondary. Cooldown 5 s, one-to-one matching, processing time 0.083 s, as vcaml.
+- **Primary endpoint.** Share of onsets warned with >= 3 s delivered warning, random forest, IP/UDP, h = 1, fa10, shift S,
+  all policies pooled; five-draw mean. Secondary: each policy (v1 named: the challenge paper calls it the
+  best-performing behaviour policy; neither the challenge documents nor the paper say which ID is the stock WebRTC
+  estimator, so that group cannot be formed), h = 3 and 5, fa5 and fa20, recall, test false alarms/h.
+- **Comparisons (paired, same resamples).** (i) Random alarms: uniform random scores (seeded with the folds), threshold
+  by the same fa10 rule. (ii) Byte-rate rule (H2 analogue): score = clip(1 − bytes relative to the previous 10 s median,
+  0, 1), same threshold rule. (iii) RTP minus IP/UDP (H3 analogue). (iv) Negative control: the onset lists permuted
+  across training calls in every fold (seeds 3000 + 10 r + k, as T3a), h = 1, IP/UDP.
+- **Decline start (T4 analogue).** For each onset t with baseline b, walk back from t − 1 while quality < b − 0.25; the
+  decline start d is the earliest second of that run (d = t if quality(t − 1) >= b − 0.25; the walk stops at a missing
+  label, the startup or an earlier episode). For credited alarms (fa10, h = 1), warning before the decline start =
+  d − s − 1 − 0.083 s; shares of onsets with >= 0, >= 1 and >= 3 s, for the IP/UDP and RTP models, the byte-rate rule
+  and random alarms.
+- **Intervals.** Primary: block bootstrap (blocks of 100 call numbers resampled, B = 2000, seed 12345) of the five-draw
+  mean. Call-level bootstrap reported alongside. Per-policy intervals resample the blocks of that policy's calls.
+- **Verdict rule.** Worked: primary share minus random alarms has a block-bootstrap 95% CI above 0 at shift S. Partly:
+  the CI is above 0 at shift 0 only, or with call-level intervals only. Did not work: otherwise. The byte-rate and RTP
+  comparisons are reported as estimates with CIs, not part of the verdict.
+- **Not run: training on vcaml Teams and testing here.** It needs per-second packet and byte counts defined identically.
+  They are not: vcaml counts every downlink packet in a capture with its captured length; the testbed counts what the
+  receiving endpoint reports per 60 ms interval (units stated only as bps and bytes, no packet-level definition), and its
+  inter-arrival times are endpoint receive times, not capture times. By the condition given, the test is skipped.
+- **Limits stated in the write-up.** The label is a predicted quality score (0-5), not frame rate; the data are 60 ms
+  interval summaries, not packets (the paper's 32 IP/UDP features cannot be built); true network paths are unknown;
+  no licence is stated for these data.
