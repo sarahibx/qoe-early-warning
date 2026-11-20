@@ -994,3 +994,73 @@ runs out.
 rate) and a reason why Teams onsets with more buffered delay are more warnable. It does not give the size of the lead:
 filling a queue to a few hundred milliseconds of slack takes tens of milliseconds after a 50-90% capacity drop. The
 remaining second is the "a" term of the model, which was left unspecified.
+
+## W5. An operator's view: cost-benefit and a reason for each alarm
+
+**Verdict: partly.** Under the assumed values, a correct warning saves at most a few degraded seconds per false alarm
+(0.1-7.5 s across the grid). The benefit exceeds the cost only if acting on an alarm costs about one degraded
+second or less and the action usually works. At an assumed cost of 5 s per alarm, no combination pays off. The
+per-alarm reasons are plausible and differ by application in the way S2 predicts: Meet alarms are byte-rate drops,
+Teams alarms are changes in packet sizes and timing. They do not separate correct from false alarms, and in Teams
+they agree across fold draws only half the time.
+
+Script `v2/75_operator_value.py`; outputs `results/final/w5_*.csv`; figures `fig11_costbenefit` and an updated
+`fig4_timelines`. Random forest, IP/UDP, h = 1, R1 rule. All rates here are per monitored hour (every second after
+the startup), so false alarms are slightly lower than the standard FA/h, which counts only unmasked hours.
+
+### Part A. Measured inputs (five-draw means, profile-level CIs)
+
+| App | Budget | Alarms / h | False alarms / h | Correct alarms (>= 3 s) / h | Precision | Mean warned episode (s) | Warned episodes truncated |
+|---|---|---|---|---|---|---|---|
+| Meet | 2 | 2.9 [1.6, 4.3] | 1.3 | 0.9 [0.2, 1.8] | 55% | 11.6 | 50% |
+| Meet | 5 | 11.2 [8.0, 14.5] | 5.5 | 2.4 [1.0, 4.0] | 42% | 14.0 | 46% |
+| Meet | 10 | 16.5 [12.4, 20.9] | 8.8 | 3.2 [1.6, 5.0] | 38% | 13.4 | 43% |
+| Meet | 20 | 24.4 [19.1, 29.9] | 13.8 | 4.7 [2.3, 7.3] | 36% | 13.1 | 43% |
+| Teams | 2 | 5.6 [3.9, 7.6] | 2.1 | 2.3 [1.3, 3.5] | 59% | 5.0 | 64% |
+| Teams | 5 | 9.6 [7.1, 12.7] | 4.4 | 3.4 [2.0, 5.1] | 51% | 5.1 | 63% |
+| Teams | 10 | 14.9 [11.2, 18.8] | 7.2 | 4.5 [2.8, 6.5] | 46% | 4.9 | 57% |
+| Teams | 20 | 25.5 [20.3, 31.3] | 14.0 | 6.3 [4.3, 8.6] | 37% | 5.7 | 50% |
+
+Meet at 1 FA/h equals 2 FA/h (the same thresholds). Half of the warned episodes end at the call end or at a missing
+label rather than at recovery, so episode lengths and savings are lower bounds (calls last 38 and 56 s).
+
+### Part A. Cost-benefit under ASSUMED q, f, c (fig11; full grid in `w5_costbenefit_grid.csv`)
+
+Saved degraded seconds per false alarm, over the whole assumed grid (q x f from 0.05 to 0.8): Meet 0.2-7.5 s,
+Teams 0.1-4.4 s, falling as the budget rises. At the central assumption (q = f = 0.5): Meet 2.4 s at 2 FA/h and 1.2 s
+at 10 FA/h; Teams 1.4 s and 0.8 s.
+
+Net degraded seconds saved per monitored hour, ASSUMED q = f = 0.5:
+
+| App | Budget | c = 0 | c = 1 s per alarm | c = 5 s per alarm |
+|---|---|---|---|---|
+| Meet | 2 | +3.1 [0.7, 5.9] | +0.2 [−1.8, 2.5] | −11.2 |
+| Meet | 10 | +10.7 [5.0, 17.2] | −5.8 [−11.5, −0.1] | −71.9 |
+| Teams | 2 | +2.9 [1.4, 4.6] | −2.8 [−4.3, −1.3] | −25.4 |
+| Teams | 10 | +5.5 [3.2, 8.1] | −9.4 [−12.5, −6.7] | −69.0 |
+
+At c = 1, 22 of the 90 (app, budget, q, f) cells are positive (16 in Meet). All but two have f = 1 or q = 0.8;
+the exceptions are Meet at 1-2 FA/h with q = f = 0.5 (+0.2 s per hour). Only Meet with q = 0.8 and f = 1 has a CI above 0 (+6.9 to +24.3 s per hour across budgets). At c = 5
+no cell is positive.
+
+### Part B. A reason for each alarm (TreeSHAP; 191 Meet and 272 Teams alarms over 25 fold-draw combinations)
+
+| App | Alarm kind | Alarms | byte rate fell | packet rate fell | packet timing changed | packet sizes changed | other |
+|---|---|---|---|---|---|---|---|
+| Meet | correct | 62 | 89% | 2% | 10% | 0% | 0% |
+| Meet | false | 102 | 79% | 0% | 21% | 0% | 0% |
+| Meet | during degradation | 27 | 100% | 0% | 0% | 0% | 0% |
+| Teams | correct | 110 | 5% | 5% | 44% | 45% | 0% |
+| Teams | false | 131 | 8% | 11% | 40% | 39% | 2% (packet rate rose) |
+| Teams | during degradation | 31 | 6% | 6% | 45% | 42% | 0% |
+
+No alarm had bursts or silence as its top family, and none had "byte rate rose". **Stability:** of the alarms
+raised in two or more fold draws, the same reason was given in 74% of draw pairs in Meet (46 alarms, 147 pairs) and
+49% in Teams (59 alarms, 146 pairs). The reason is determined by the top family here, so family agreement is the
+same. fig4 now labels each example alarm: the warned Teams onset is "packet sizes changed", the false alarm "packet
+timing changed".
+
+**Reading.** The reasons follow the applications' adaptation (S2). Meet lowers its bit rate with the frame rate, so
+its alarms are byte-rate drops. Teams first cuts bytes per frame and resolution, so its alarms are size and timing
+changes. An operator would see the same reason for correct and false alarms in similar proportions, so the reason
+explains an alarm but does not help to triage it.

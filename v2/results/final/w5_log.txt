@@ -1,0 +1,66 @@
+  part A done (9 s)
+  reasons meet draw 0 (38 alarms so far)
+  reasons meet draw 1 (74 alarms so far)
+  reasons meet draw 2 (109 alarms so far)
+  reasons meet draw 3 (133 alarms so far)
+  reasons meet draw 4 (191 alarms so far)
+  reasons teams draw 0 (250 alarms so far)
+  reasons teams draw 1 (301 alarms so far)
+  reasons teams draw 2 (338 alarms so far)
+  reasons teams draw 3 (402 alarms so far)
+  reasons teams draw 4 (463 alarms so far)
+  app  budget  share_ge3  precision  warned3_onsets_truncated_share  alarms_per_hour  false_alarms_per_hour  correct3_per_hour  correct_any_per_hour  warned3_episode_s_per_hour  mean_warned3_episode_s  warned_any_episode_s_per_hour
+ meet       1      0.044      0.550                           0.500            2.856                  1.298              0.866                 1.472                      12.205                  11.567                         22.592
+ meet       2      0.044      0.550                           0.500            2.856                  1.298              0.866                 1.472                      12.205                  11.567                         22.592
+ meet       5      0.124      0.424                           0.464           11.166                  5.540              2.424                 4.155                      34.104                  13.997                         56.869
+ meet      10      0.164      0.384                           0.432           16.533                  8.829              3.203                 5.367                      42.933                  13.439                         70.805
+ meet      20      0.240      0.363                           0.426           24.410                 13.849              4.674                 7.790                      60.938                  13.104                        106.208
+teams       1      0.029      0.604                           0.684            2.574                  0.986              1.041                 1.369                       4.820                   4.573                          6.299
+teams       2      0.064      0.594                           0.643            5.642                  2.081              2.300                 3.013                      11.393                   5.014                         14.898
+teams       5      0.094      0.510                           0.629            9.640                  4.382              3.396                 4.382                      16.651                   5.122                         23.114
+teams      10      0.124      0.462                           0.573           14.898                  7.175              4.491                 6.025                      21.909                   4.911                         31.166
+teams      20      0.174      0.367                           0.504           25.525                 14.022              6.299                 8.216                      36.205                   5.724                         49.242
+  app  budget  q_assumed  f_assumed  c_assumed  saved_s_per_hour  cost_s_per_hour  net_s_per_hour  net_lo  net_hi  saved_s_per_false_alarm  net_positive
+ meet       1        0.5        0.5          0              3.05             0.00            3.05    0.74    5.91                     2.35          True
+ meet       1        0.5        0.5          1              3.05             2.86            0.19   -1.83    2.51                     2.35          True
+ meet       1        0.5        0.5          5              3.05            14.28          -11.23  -17.44   -6.19                     2.35         False
+ meet       2        0.5        0.5          0              3.05             0.00            3.05    0.74    5.91                     2.35          True
+ meet       2        0.5        0.5          1              3.05             2.86            0.19   -1.83    2.51                     2.35          True
+ meet       2        0.5        0.5          5              3.05            14.28          -11.23  -17.44   -6.19                     2.35         False
+ meet       5        0.5        0.5          0              8.53             0.00            8.53    3.68   14.19                     1.54          True
+ meet       5        0.5        0.5          1              8.53            11.17           -2.64   -7.27    2.23                     1.54         False
+ meet       5        0.5        0.5          5              8.53            55.83          -47.30  -62.95  -33.27                     1.54         False
+ meet      10        0.5        0.5          0             10.73             0.00           10.73    4.99   17.20                     1.22          True
+ meet      10        0.5        0.5          1             10.73            16.53           -5.80  -11.46   -0.06                     1.22         False
+ meet      10        0.5        0.5          5             10.73            82.66          -71.93  -92.13  -53.61                     1.22         False
+ meet      20        0.5        0.5          0             15.23             0.00           15.23    7.29   24.25                     1.10          True
+ meet      20        0.5        0.5          1             15.23            24.41           -9.18  -17.04   -1.34                     1.10         False
+ meet      20        0.5        0.5          5             15.23           122.05         -106.81 -132.32  -82.93                     1.10         False
+teams       1        0.5        0.5          0              1.21             0.00            1.21    0.52    2.04                     1.22          True
+teams       1        0.5        0.5          1              1.21             2.57           -1.37   -2.32   -0.57                     1.22         False
+teams       1        0.5        0.5          5              1.21            12.87          -11.67  -17.32   -6.74                     1.22         False
+teams       2        0.5        0.5          0              2.85             0.00            2.85    1.42    4.61                     1.37          True
+teams       2        0.5        0.5          1              2.85             5.64           -2.79   -4.29   -1.34                     1.37         False
+teams       2        0.5        0.5          5              2.85            28.21          -25.36  -34.11  -17.76                     1.37         False
+teams       5        0.5        0.5          0              4.16             0.00            4.16    2.31    6.47                     0.95          True
+teams       5        0.5        0.5          1              4.16             9.64           -5.48   -7.62   -3.52                     0.95         False
+teams       5        0.5        0.5          5              4.16            48.20          -44.04  -57.81  -32.45                     0.95         False
+teams      10        0.5        0.5          0              5.48             0.00            5.48    3.19    8.13                     0.76          True
+teams      10        0.5        0.5          1              5.48            14.90           -9.42  -12.46   -6.72                     0.76         False
+teams      10        0.5        0.5          5              5.48            74.49          -69.01  -86.91  -52.24                     0.76         False
+teams      20        0.5        0.5          0              9.05             0.00            9.05    5.96   12.70                     0.65          True
+teams      20        0.5        0.5          1              9.05            25.52          -16.47  -21.21  -11.93                     0.65         False
+teams      20        0.5        0.5          5              9.05           127.62         -118.57 -146.11  -93.32                     0.65         False
+label                     bursts  bytes fell  bytes rose  packets fell  packets rose  silent second  sizes  timing
+app   kind                                                                                                        
+meet  all                    0.0       0.853         0.0         0.005         0.000            0.0  0.000   0.141
+      correct                0.0       0.887         0.0         0.016         0.000            0.0  0.000   0.097
+      during degradation     0.0       1.000         0.0         0.000         0.000            0.0  0.000   0.000
+      false                  0.0       0.794         0.0         0.000         0.000            0.0  0.000   0.206
+teams all                    0.0       0.066         0.0         0.085         0.007            0.0  0.419   0.423
+      correct                0.0       0.055         0.0         0.055         0.000            0.0  0.455   0.436
+      during degradation     0.0       0.065         0.0         0.065         0.000            0.0  0.419   0.452
+      false                  0.0       0.076         0.0         0.115         0.015            0.0  0.389   0.405
+  app  alarms  distinct_alarms  alarms_in_2plus_draws  draw_pairs  same_reason  same_family
+ meet     191              104                     46         147        0.735        0.735
+teams     272              176                     59         146        0.493        0.493

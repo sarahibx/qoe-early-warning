@@ -157,6 +157,14 @@ def fig_timelines():
     base, _, cids, cols = F.s42.load_app("teams", "ipudp", F.CACHE)
     st = F.load_store("teams", "ipudp", 0)
     ib, ii = cols.index("bytes"), cols.index("iat_std")
+    rs = R / "w5_alarm_reasons.csv"                 # W5: a reason per alarm (Teams, draw 0 = partition 0)
+    why = {}
+    if rs.exists():
+        A = pd.read_csv(rs)
+        A = A[(A.app == "teams") & (A.draw == 0)]
+        short = {1: "bytes fell", 2: "bytes rose", 3: "packets fell", 4: "packets rose", 5: "timing", 6: "bursts",
+                 7: "sizes", 8: "silent second"}
+        why = {(r.call_id, int(r.second)): short[int(r.reason_id)] for r in A.itertuples()}
     fig, axes = plt.subplots(4, 3, figsize=(7.2, 6.0), sharex="col")
     titles = {"warned": "Warned onset", "missed": "Missed onset", "false_alarm": "False alarm"}
     for j, kind in enumerate(("warned", "missed", "false_alarm")):
@@ -183,13 +191,17 @@ def fig_timelines():
                 ax.axvline(t, color=INK, lw=1.0, ls="-.")
             for s in al:
                 ax.axvline(s, color=ORANGE, lw=1.3)
+                if i == 3 and (c, int(s)) in why:
+                    ax.text(s + 0.6, 0.98, why[(c, int(s))], transform=ax.get_xaxis_transform(), rotation=90,
+                            fontsize=6, color=INK, va="top", ha="left")
             ax.axvspan(0, 10, color=GRID, alpha=0.5, lw=0)
             if j == 0:
                 ax.set_ylabel(lab)
             style(ax)
     note(fig, "Teams, partition 0, examples drawn at random (seed 7). Dash-dot: onsets; orange: alarms; "
              "dashed / dotted: baseline and 0.6 x baseline (top) or the 10 FA/h threshold (bottom); shaded: first 10 s, "
-             "not monitored.")
+             "not monitored. Text at an alarm (bottom): its reason, from the feature family with the largest TreeSHAP "
+             "contribution (W5).")
     save(fig, "fig4_timelines", "What hits, misses and false alarms look like: a warned collapse, a short dip with no "
          "traffic signature, and a 'false' alarm before a freeze the onset rule ignores (T8).",
          "t8_error_analysis_meta.json (examples), score store")
@@ -324,12 +336,23 @@ def fig_lead_cdf():
          "the required lead; few onsets are warned more than 6 s ahead (U3).", "u3_lead_cdf.csv")
 
 
+ROUND6 = [("fig9_guaranteed_threshold", "Guaranteed thresholds keep the per-call false-alarm rate within budget but "
+            "allow pooled rates above it; realised against target rate (W1).", "w1_guaranteed.csv (72_guaranteed_threshold.py)"),
+           ("fig10_lead_model", "Jitter-buffer delay rises before the frame rate falls; the queue model underpredicts the "
+            "lead (W3).", "w3_mmsys_drops.csv, w3_event_study.csv (73_lead_model.py)"),
+           ("fig11_costbenefit", "Net degraded seconds saved per hour under ASSUMED action success, savings and cost "
+            "(W5).", "w5_costbenefit_grid.csv (75_operator_value.py)")]
+
+
 def main():
     for f in (fig_operating_curve, fig_event_study, fig_decline, fig_timelines, fig_baselines, fig_transfer,
               fig_adaptation, fig_lead_cdf):
         f()
     lines = ["# Figures", "", "Regenerate: `python 59_figures.py` (from `v2/`; also run by `reproduce_final.sh`).", "",
              "| Figure | Claim it supports | Source table(s) |", "|---|---|---|"]
+    for n, c, s in ROUND6:                                   # drawn by their own scripts (Round 6)
+        if (OUT / f"{n}.pdf").exists():
+            CLAIMS.append((n, c, s))
     lines += [f"| `{n}.pdf` | {c} | `{s}` |" for n, c, s in CLAIMS]
     (OUT / "FIGURES.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))

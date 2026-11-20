@@ -1,0 +1,65 @@
+app,kind,reason_id,label,alarms,share
+meet,correct,1,bytes fell,55,0.8870967741935484
+meet,correct,2,bytes rose,0,0.0
+meet,correct,3,packets fell,1,0.016129032258064516
+meet,correct,4,packets rose,0,0.0
+meet,correct,5,timing,6,0.0967741935483871
+meet,correct,6,bursts,0,0.0
+meet,correct,7,sizes,0,0.0
+meet,correct,8,silent second,0,0.0
+meet,during degradation,1,bytes fell,27,1.0
+meet,during degradation,2,bytes rose,0,0.0
+meet,during degradation,3,packets fell,0,0.0
+meet,during degradation,4,packets rose,0,0.0
+meet,during degradation,5,timing,0,0.0
+meet,during degradation,6,bursts,0,0.0
+meet,during degradation,7,sizes,0,0.0
+meet,during degradation,8,silent second,0,0.0
+meet,false,1,bytes fell,81,0.7941176470588235
+meet,false,2,bytes rose,0,0.0
+meet,false,3,packets fell,0,0.0
+meet,false,4,packets rose,0,0.0
+meet,false,5,timing,21,0.20588235294117646
+meet,false,6,bursts,0,0.0
+meet,false,7,sizes,0,0.0
+meet,false,8,silent second,0,0.0
+meet,all,1,bytes fell,163,0.8534031413612565
+meet,all,2,bytes rose,0,0.0
+meet,all,3,packets fell,1,0.005235602094240838
+meet,all,4,packets rose,0,0.0
+meet,all,5,timing,27,0.14136125654450263
+meet,all,6,bursts,0,0.0
+meet,all,7,sizes,0,0.0
+meet,all,8,silent second,0,0.0
+teams,correct,1,bytes fell,6,0.05454545454545454
+teams,correct,2,bytes rose,0,0.0
+teams,correct,3,packets fell,6,0.05454545454545454
+teams,correct,4,packets rose,0,0.0
+teams,correct,5,timing,48,0.43636363636363634
+teams,correct,6,bursts,0,0.0
+teams,correct,7,sizes,50,0.45454545454545453
+teams,correct,8,silent second,0,0.0
+teams,during degradation,1,bytes fell,2,0.06451612903225806
+teams,during degradation,2,bytes rose,0,0.0
+teams,during degradation,3,packets fell,2,0.06451612903225806
+teams,during degradation,4,packets rose,0,0.0
+teams,during degradation,5,timing,14,0.45161290322580644
+teams,during degradation,6,bursts,0,0.0
+teams,during degradation,7,sizes,13,0.41935483870967744
+teams,during degradation,8,silent second,0,0.0
+teams,false,1,bytes fell,10,0.07633587786259542
+teams,false,2,bytes rose,0,0.0
+teams,false,3,packets fell,15,0.11450381679389313
+teams,false,4,packets rose,2,0.015267175572519083
+teams,false,5,timing,53,0.40458015267175573
+teams,false,6,bursts,0,0.0
+teams,false,7,sizes,51,0.3893129770992366
+teams,false,8,silent second,0,0.0
+teams,all,1,bytes fell,18,0.0661764705882353
+teams,all,2,bytes rose,0,0.0
+teams,all,3,packets fell,23,0.08455882352941177
+teams,all,4,packets rose,2,0.007352941176470588
+teams,all,5,timing,115,0.4227941176470588
+teams,all,6,bursts,0,0.0
+teams,all,7,sizes,114,0.41911764705882354
+teams,all,8,silent second,0,0.0
