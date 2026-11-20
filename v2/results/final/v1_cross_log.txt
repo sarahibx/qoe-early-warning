@@ -1,0 +1,31 @@
+  cross meet draw 0 (22 s)
+  cross meet draw 1 (42 s)
+  cross meet draw 2 (62 s)
+  cross meet draw 3 (81 s)
+  cross meet draw 4 (101 s)
+  cross teams draw 0 (116 s)
+  cross teams draw 1 (131 s)
+  cross teams draw 2 (145 s)
+  cross teams draw 3 (159 s)
+  cross teams draw 4 (174 s)
+        auc_IP/UDP  auc_V1
+target                    
+meet         0.979   0.755
+teams        0.976   0.753
+          setting   app    threshold                                  condition  share_ge3  fa_per_hour  recall  share_ge3_minus_indomain  fa_per_hour_minus_indomain  share_ge3_minus_ipudp  fa_per_hour_minus_ipudp
+cross-application  meet  source fa10                                     IP/UDP        3.1         2.91     4.9                     -17.3                       -6.41                    NaN                      NaN
+cross-application  meet  source fa10                                         V1        1.3         2.33     1.8                     -19.1                       -6.99                   -1.8                    -0.58
+cross-application  meet  source fa10                              V1 + absolute        1.3         1.94     1.8                     -19.1                       -7.38                   -1.8                    -0.97
+cross-application  meet  source fa10 in-domain training (IP/UDP, labelled fa10)       20.4         9.32    34.2                       NaN                         NaN                   17.3                     6.41
+cross-application  meet rate-matched                                     IP/UDP       11.6        11.65    16.4                      -8.9                        2.33                    NaN                      NaN
+cross-application  meet rate-matched                                         V1        3.6         6.41     4.9                     -16.9                       -2.91                   -8.0                    -5.24
+cross-application  meet rate-matched                              V1 + absolute        8.9         9.70    12.9                     -11.6                        0.39                   -2.7                    -1.94
+cross-application  meet rate-matched in-domain training (IP/UDP, labelled fa10)       20.4         9.32    34.2                       NaN                         NaN                    8.9                    -2.33
+cross-application teams  source fa10                                     IP/UDP        3.8         2.49     5.0                      -8.6                       -7.35                    NaN                      NaN
+cross-application teams  source fa10                                         V1        1.4         4.48     2.3                     -11.1                       -5.36                   -2.4                     1.99
+cross-application teams  source fa10                              V1 + absolute        1.5         1.12     2.4                     -10.9                       -8.72                   -2.3                    -1.37
+cross-application teams  source fa10 in-domain training (IP/UDP, labelled fa10)       12.4         9.84    17.7                       NaN                         NaN                    8.6                     7.35
+cross-application teams rate-matched                                     IP/UDP        8.0         8.16     9.8                      -4.4                       -1.68                    NaN                      NaN
+cross-application teams rate-matched                                         V1        4.5        13.95     7.4                      -7.9                        4.11                   -3.5                     5.79
+cross-application teams rate-matched                              V1 + absolute        7.7        10.09    11.2                      -4.7                        0.25                   -0.3                     1.93
+cross-application teams rate-matched in-domain training (IP/UDP, labelled fa10)       12.4         9.84    17.7                       NaN                         NaN                    4.4                     1.68

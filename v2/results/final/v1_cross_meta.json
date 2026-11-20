@@ -1,0 +1,55 @@
+{
+  "created": "2026-11-20T15:44:29",
+  "git_commit": "337cb4c53d87fd107ddecc9c9fe185ba41651223",
+  "git_dirty": true,
+  "argv": [
+    "76_relative_features.py",
+    "--setting",
+    "cross"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "V1 cross",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 174.0,
+  "feature": "(x - median of previous 10 rows) / (|x| + |median| + 1e-12)",
+  "feature_sets": [
+    "IP/UDP",
+    "V1",
+    "V1 + absolute"
+  ]
+}

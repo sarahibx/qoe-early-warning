@@ -33,6 +33,7 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | U4 shift within an application | `u4_shift.csv`, `u4/*.pkl` (not in git) | | `67_throughput_shift.py` |
 | U5 processing cost (machine-dependent) | `u5_processing_cost.csv` | | `68_processing_cost.py` |
 | U6b real-world alarm rate (descriptive) | `u6b_realworld_alarms.csv` | | `70_realworld_alarms.py` (needs the real-world archive) |
+| V1 relative features | `v1_{inapp,cross,u4,realworld}.csv`, `v1_*_auc.csv` | | `76_relative_features.py` (realworld needs the U6b cache) |
 | W1 guaranteed thresholds | `w1_guaranteed.csv`, `w1_monotonicity.csv`, `w1_sample_size.csv`, `w1_folds.csv` | fig9 | `72_guaranteed_threshold.py` |
 | W2 unlabelled adaptation | `w2_{cross,u4,realworld}.csv`, `w2_*_diagnostics.csv` | | `74_unlabelled_adaptation.py` (realworld needs the U6b cache) |
 | W3 queue model of the lead | `w3_predictions.csv`, `w3_mmsys_drops.csv`, `w3_vcaml_onsets.csv`, `w3_event_study.csv` | fig10 | `73_lead_model.py` (model: `docs/W3_LEAD_MODEL.md`) |
@@ -63,6 +64,7 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | U6b real-world alarm rate | registered after the feasibility report, before running (db38e80); feature-distribution diagnostic post hoc |
 | U3 truncation flag also set when an episode ends at a missing label (not only at the call end) | clarification during the run: the last labelled second is missing in every call (label shift), so episodes never reach the call end |
 | U5 streaming-row check: one row differs (first packet after silence lacks its predecessor outside the window) | found during the run; timing unaffected |
+| V1 plan (Round 5 item, run alone) | pre-registered (337cb4c) |
 | Round 6 plans W1-W6 | pre-registered (f09f86b W6; 1820fb1 W1, W3 with the model and predictions; ec54a7a W2, W5; 7432d5d W4) |
 | W1 transfer refit compared with R3 to 1e-9 (thread-order summation in the forest changes the last bit) | found during the run |
 | W5 mean warned episode length pooled over draws with NaN draws skipped (a draw without a warned onset at 1-2 FA/h) | found during the run |

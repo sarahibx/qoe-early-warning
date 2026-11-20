@@ -861,6 +861,10 @@ Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 6". Round 5 (V1-V4) was n
 6. **A guarantee needs a minimum number of unlabelled calls (W1; qualifies R3).** Conformal risk control cannot
    certify any threshold with fewer than 5, 11 or 29 calibration calls at 10, 5 or 2 FA/h. R3's small subsets
    (5-10 calls) reached their rates by matching, with no guarantee.
+8. **Relative features fix the overlap, not the transfer (V1).** Domain AUC between applications falls from 0.98 to 0.75, yet transfer
+   warns fewer onsets (Teams target −2.4 [−4.7, −0.3] points). The transfer failure is a difference in how each
+   application degrades, not only a difference in traffic level. In Teams, removing the absolute level costs 5.6 points
+   in-application.
 7. **Environment rebuilt (no result changed).** The analysis environment was reinstalled from `requirements.txt`
    after its files were lost to a temporary-folder cleanup. Checks after the rebuild: every earlier figure
    regenerates byte for byte; R3, U4 and the score-store refits reproduce on 100% of calls; the benchmark
@@ -1193,3 +1197,54 @@ Round 5 final pipeline (V3) is absent because Round 5 was not run. Not published
 | GRU (11 s window) | 8.0 [3.9, 12.9] | 3.6 [2.0, 5.4] |
 | Traffic-change rule | 0.0 [0.0, 0.0] | 6.8 [2.9, 11.0] |
 | Random alarms | 1.3 [0.0, 3.2] | 1.2 [0.5, 2.1] |
+
+## V1. Features relative to the call's own last 10 seconds
+
+**Verdict: did not work.** Relative features did what they were meant to do for the inputs: source and target traffic
+now overlap much more (domain AUC between applications 0.98 -> 0.75). Warnings still did not transfer. Between
+applications, V1 warned fewer onsets than IP/UDP in both directions (Meet target −1.8 [−4.9, 0.9], Teams target −2.4
+[−4.7, −0.3] points). No held-out throughput tertile improved with a CI above 0. In-application, V1 costs Teams 5.6
+points [1.5, 10.3]. So the transfer failure is not only an input-distribution problem. The link between traffic
+changes and frame-rate drops differs between the applications (S2: Meet lowers bit rate together with the frame rate;
+Teams cuts bytes per frame and holds the frame rate). Making the inputs overlap cannot repair a difference in that
+link. Round 5's V2-V4 were not run.
+
+Plan: `FINAL_EXPERIMENTS_PROTOCOL.md`, V1 (337cb4c). Script `v2/76_relative_features.py`; outputs
+`results/final/v1_{inapp,cross,u4,realworld}.csv` and `_auc.csv`. Feature: (x − median of the previous 10 rows) /
+(|x| + |median| + 1e-12) for each of the 32 IP/UDP features. Random forest, h = 1. IP/UDP reproduces the score store,
+the transfer experiment and U4 exactly (asserted).
+
+**Overlap** (domain-classifier AUC, same rows; 0.5 = indistinguishable):
+
+| Setting | IP/UDP | V1 |
+|---|---|---|
+| Teams -> Meet / Meet -> Teams | 0.979 / 0.976 | 0.755 / 0.753 |
+| Meet hold-out low / mid / high | 0.90 / 0.69 / 0.77 | 0.67 / 0.55 / 0.61 |
+| Teams hold-out low / mid / high | 0.995 / 0.92 / 0.96 | 0.81 / 0.66 / 0.73 |
+| Real-world Meet / Teams | 0.997 / 0.930 | 0.813 / 0.922 |
+
+**Warned >= 3 s at 10 FA/h** (paired differences against IP/UDP on the same calls and folds):
+
+| Setting | Threshold | IP/UDP, % | V1, % | V1 − IP/UDP, pp | V1 + absolute − IP/UDP, pp |
+|---|---|---|---|---|---|
+| In-application, Meet | validation fa10 | 16.4 | 21.8 | +5.3 [−2.3, 13.8] | +3.1 [−1.5, 7.6] |
+| In-application, Teams | validation fa10 | 12.4 | 6.8 | **−5.6 [−10.3, −1.5]** | +2.4 [−1.0, 5.4] (FA/h +2.6 [1.0, 4.3]) |
+| Teams -> Meet (primary) | source fa10 | 3.1 | 1.3 | −1.8 [−4.9, 0.9] | −1.8 [−4.1, 0.0] |
+| Meet -> Teams (primary) | source fa10 | 3.8 | 1.4 | **−2.4 [−4.7, −0.3]** | −2.3 [−3.7, −0.8] |
+| Teams -> Meet | rate-matched | 11.6 | 3.6 | −8.0 [−14.5, −2.5] | −2.7 [−8.6, 2.8] |
+| Meet -> Teams | rate-matched | 8.0 | 4.5 | −3.5 [−7.2, 0.1] | −0.3 [−2.5, 2.0] |
+
+Throughput hold-out, source fa10, V1 − IP/UDP: Meet low +8.6 [0.0, 40.0] (7 onsets), mid −4.2 [−13.8, 6.2], high −9.5
+[−26.7, 5.3]; Teams low +1.8 [−1.3, 5.1], mid 0.0, high +1.0 [−3.5, 4.6]. None has a CI above 0. V1 + absolute in
+Teams' low tertile warns 23.6% (+21.3 [15.3, 27.5]), but at 88.7 FA/h: its source threshold does not hold the budget
+there, so this is not a gain. With rate matching, the same cell is +3.6 [1.3, 6.4] at 10.9 FA/h.
+
+**Real-world captures** (all 939; 25 models per application, fa10 thresholds): V1 raises 0.36 alarms per hour in Meet
+[0.07, 0.70] (IP/UDP 0.0) and 0.08 in Teams (IP/UDP 0.11). In-lab test calls at the same thresholds give 20.3 and
+14.2 per hour. Relative features did not make the models fire on real traffic.
+
+**Reading.** In Teams the absolute level carries information that V1 removes. Low-throughput Teams calls hold 89 of
+its 132 onsets (U4), so knowing that a call is in a low-throughput state helps in-application. Between applications,
+the features now overlap, but the same relative change means different things: a byte-rate drop precedes a Meet
+frame-rate drop, while Teams first shrinks its frames and keeps its frame rate (S2, W3, W5). Transfer needs either
+labelled target data (T10) or features of the application's adaptation, not of the traffic level.

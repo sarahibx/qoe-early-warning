@@ -1,0 +1,21 @@
+  realworld meet draw 0 (17 s)
+  realworld meet draw 1 (34 s)
+  realworld meet draw 2 (50 s)
+  realworld meet draw 3 (67 s)
+  realworld meet draw 4 (84 s)
+  realworld teams draw 0 (108 s)
+  realworld teams draw 1 (132 s)
+  realworld teams draw 2 (156 s)
+  realworld teams draw 3 (180 s)
+  realworld teams draw 4 (204 s)
+       auc_IP/UDP  auc_V1
+app                      
+meet        0.997   0.813
+teams       0.930   0.922
+   setting   app     condition  captures  folders  monitored_hours  alarms_per_hour   lo   hi  share_captures_with_alarm  inlab_test_alarms_per_hour
+real-world  meet        IP/UDP       540       12             1.10             0.00 0.00 0.00                        0.0                       16.55
+real-world  meet            V1       540       12             1.10             0.36 0.07 0.70                        0.0                       20.28
+real-world  meet V1 + absolute       540       12             1.10             0.00 0.00 0.00                        0.0                       17.59
+real-world teams        IP/UDP       399       12             1.44             0.11 0.00 0.36                        0.0                       14.93
+real-world teams            V1       399       12             1.44             0.08 0.00 0.27                        0.0                       14.17
+real-world teams V1 + absolute       399       12             1.44             0.36 0.00 1.19                        0.0                       17.54

@@ -111,6 +111,7 @@ step "Round 6: W1 guaranteed thresholds, W3 lead model (re-reads the MMSys drop 
 "$PY" 74_unlabelled_adaptation.py --setting cross
 "$PY" 74_unlabelled_adaptation.py --setting u4
 "$PY" 75_operator_value.py
+for s in inapp cross u4; do "$PY" 76_relative_features.py --setting $s; done   # V1
 # W2 --setting realworld needs the U6b real-world feature cache (70_realworld_alarms.py and the real-world archive);
 # W6 (71_dataset_samples.py) reads two remote archives. Both are run by hand. The W4 benchmark has its own
 # reproduction: benchmark/make_reference.py.
