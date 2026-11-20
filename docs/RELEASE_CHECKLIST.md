@@ -4,7 +4,7 @@ Status on 2026-11-18. "Open" items need a decision by the team before the reposi
 
 | # | Item | Status | How to check |
 |---|---|---|---|
-| 1 | Licence for the code | **Open**: no LICENSE file yet. A permissive licence (MIT or BSD-3) is usual for artifact review. | `ls LICENSE` |
+| 1 | Licence for the code | Done (2026-11-20): MIT, in `LICENSE` and `benchmark/LICENSE`; copyright line names "the qoe-early-warning authors". Awaiting the co-author's confirmation. | `ls LICENSE` |
 | 2 | Data licence | vcaml states no licence and the MMSys 2024 data have their own terms, so neither is redistributed. Both are cited, and each is fetched from its publisher. | README "Data" |
 | 3 | Data-download script instead of shipped data | Done. `v2/download_data.py` fetches the vcaml in-lab archive and checks it against the SHA-256 of the archive used here (`22ab6356...d453`, 200,160,956 bytes). It then extracts the archive and builds the manifest; tested to give the same 893-call manifest. R2 reads the MMSys sample remotely; its list is `results/final/r2_mmsys/r2_mmsys_sample.csv`. | `python v2/download_data.py --dest <dir>` |
 | 4 | Local paths and usernames removed from every tracked file | Done in the working tree: 398 files, all provenance or log files except one default in `v2/final_common.py`, now `~`. `qoe_common.provenance` writes home directories as `~`, so new result files stay clean. | `cd v2 && python scrub_paths.py --check` |

@@ -1,6 +1,6 @@
 # Early-warning benchmark: video frame-rate drops from passive network traffic
 
-Version 0.1.0 (not released). Task definition: [TASK.md](TASK.md). Licence: not yet chosen, see [LICENSE](LICENSE).
+Version 0.1.0 (not released). Task definition: [TASK.md](TASK.md). Licence: MIT, see [LICENSE](LICENSE).
 
 A passive observer sees only the IP/UDP headers of a video call's downlink. Can it warn before the received frame
 rate drops? This folder fixes the task (calls, labels, onset rule, scoring rule, folds, budgets) and evaluates any

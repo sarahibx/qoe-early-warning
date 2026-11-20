@@ -1176,7 +1176,7 @@ U6b explanation (real traffic lies outside the in-lab training range) is therefo
 
 **Verdict: worked, with two gaps.** A new user can install, download and evaluate the example model with the three
 commands in `benchmark/README.md`. The scorer equals the paper's code on every call, and all 50 reference checks
-reproduce the paper's numbers exactly. Gaps: the licence is still undecided (`benchmark/LICENSE` says so), and the
+reproduce the paper's numbers exactly. Gaps: the licence was undecided at the time (since chosen: MIT, 2026-11-20), and the
 Round 5 final pipeline (V3) is absent because Round 5 was not run. Not published; no archive DOI.
 
 - **Contents** (`benchmark/`): `TASK.md` (fixed task), `qoe_bench/scoring.py` (standalone scorer, numpy only),
