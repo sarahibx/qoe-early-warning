@@ -625,3 +625,38 @@ combinations. The fold models are refitted (stored scores reproduced at float32,
   (c) (CI above 0 in at least two of the six held-out tertiles). Did not work: neither. The in-application difference
   (a) is reported as the cost; a CI below 0 there is flagged with the verdict. The AUC change is reported whatever the
   verdict.
+
+### X1. Real-network Teams calls (MMSys 2024 testbed set): step 1, feasibility only (registered 2026-11-20, before any label was read)
+
+No model is run in step 1. Step 2 (the main evaluation) is planned separately and runs only if the bar below is met.
+
+- **Data.** Testbed set of the ACM MMSys 2024 bandwidth-estimation challenge: 18,860 peer-to-peer Microsoft Teams
+  calls between testbed nodes on real ISPs (wired and wireless), 5 archives, 35.5 GB. Per call: `policy_id`, 150
+  observations every 60 ms, bandwidth predictions, video and audio quality (predicted 0-5 score per 60 ms step). The
+  probe before this plan read 3 calls (fields and lengths only) and the `policy_id` of 60 other calls; no label
+  statistic was computed.
+- **Sample.** 1,500 calls drawn uniformly without replacement (numpy seed 2026) from all JSON members, sorted by archive
+  then name, read with HTTP range requests (as R2). The list is saved before any label is read.
+- **Grouping.** The data carry no node or node-pair identifier, so pairs cannot be counted or used. Unit = the call.
+  Sensitivity: clusters of 100 consecutive call numbers (a proxy for collection batches; unverified). Possible
+  correlation between calls on the same path is a stated limitation.
+- **Primary group.** Policies are opaque (v0-v5). The documentation says Kalman-filter, WebRTC and ML estimators were
+  used, but not which is which, so the stock estimator cannot be identified. Primary = all policies pooled.
+  Secondary = the policy with the most calls in the sample (decided by count, label-free). Every policy is reported.
+- **Per-second label.** The mean of the 60 ms video-quality values whose step falls in the second (step i in second
+  floor(0.06 i)), if >= 50% of that second's steps have a value; otherwise missing.
+- **Onset rule** (mirrors vcaml): first 10 s ignored; baseline = median of the last 10 non-degraded labelled seconds
+  (>= 5 needed), and >= 2.5; a second is degraded if quality <= baseline − 0.5; onset = first second of >= 2 consecutive
+  degraded seconds; the episode lasts until quality > baseline − 0.25. Registered sensitivity: drop 1.0 (degraded if
+  <= baseline − 1.0; recovery above baseline − 0.5). No label shift: the score is computed on received video for that
+  60 ms step (stated as an assumption).
+- **Bar for step 2:** at the 0.5 drop, >= 100 onsets in >= 50 calls in the primary group.
+- **Reported.** Onsets and calls with onsets, per policy and in total, at both drops; call lengths; share of missing
+  per-second quality (all seconds; within ±5 s of onsets). Label timing around onsets: (i) share of onsets with a
+  missing second in t−3..t+1; (ii) share of abrupt onsets (quality falls >= 0.5 between second t−1 and t); (iii) median
+  number of seconds from the last second within 0.1 of the baseline to the onset. Feature groups (mapping table): of the
+  15 features, observable from IP/UDP headers (receiving rate, received packets, received bytes, mean inter-arrival
+  time, inter-arrival standard deviation "jitter"); needs RTP headers (loss ratio, average lost packets, video, audio
+  and probing packet shares); needs sender timestamps, endpoint only (queuing delay, delay, minimum seen delay, delay
+  ratio, delay average-minimum difference). Layout (R2): feature f occupies observations 10f..10f+9; slots 0-4 are 60 ms
+  intervals (slot 0 the most recent), slots 5-9 are 600 ms intervals.
