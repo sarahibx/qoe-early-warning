@@ -1,0 +1,7 @@
+version,setting,app,calibration_calls,neighbouring_pairs,increases,calls_with_increase
+labelled,in-app,meet,1495,33029,266,140
+labelled,in-app,teams,1445,58540,641,284
+label-free,in-app,meet,1495,33029,0,0
+label-free,in-app,teams,1445,58540,0,0
+label-free,transfer,meet,5980,160377,0,0
+label-free,transfer,teams,5780,245935,0,0

@@ -870,3 +870,127 @@ questions:
 - **Domino-IMC-Data**: real commercial 5G with per-packet one-way delay, jitter-buffer delay and frame rate at about
   10 Hz, CC BY 4.0. It suits the mechanism of W3 (does delay rise before the frame rate falls?) rather than the warned
   share: 21 five-minute sessions of a non-commercial client, and the session checked has no onset.
+
+## W1. Thresholds with a guaranteed false-alarm rate
+
+**Verdict: partly.** The guaranteed quantity, the expected per-call false-alarm rate capped at 60 FA/h, stayed within
+budget in every cell. The current threshold also stayed within it in every cell, so the guarantee adds little: calls
+are short, and one false alarm already reaches the cap. Fold-wise budget keeping improved at 2 and 5 FA/h, by alarming
+less, and became worse at 10 FA/h (4 of 6 cells). The label-free version is the useful part. In transfer it raised
+the warned share from 3.1% to 19.1% (Meet), close to in-application training (20.4%), with no target label. The cost
+is a pooled false-alarm rate about twice the budget.
+
+Script `v2/72_guaranteed_threshold.py`; outputs `results/final/w1_*.csv`, `fig9_guaranteed_threshold`. Random forest,
+IP/UDP, h = 1. Five-draw means with profile-level 95% CIs. Cap B = 60 FA/h, α = b / 60, δ = 0.1 for LTT.
+
+**Method chosen by the monotonicity check** (`w1_monotonicity.csv`):
+
+| Version | Calibration calls checked | Neighbouring threshold pairs | Count increases | Method |
+|---|---|---|---|---|
+| labelled (false alarms) | 2,940 (in-app) | 91,569 | 907 (in 424 calls) | Learn-then-Test |
+| label-free (all alarms) | 14,700 (in-app and transfer) | 497,881 | 0 | conformal risk control |
+
+False alarms can rise with the threshold because removing an alarm that credited an onset lets a later, unmatched alarm
+fire after the cooldown. The alarm count itself never rises. With a 5 s cooldown the greedy alarm sequence is the
+largest spaced subset of the seconds above the threshold, and raising the threshold only removes seconds.
+
+**In-application** (validation calls as calibration; 25 fold-draw combinations; diff = paired difference against
+the current threshold):
+
+| App | Budget | Version | Warned >= 3 s, % | FA/h pooled | FA/h per-call mean (capped) | Folds within budget (pooled) | Diff warned, pp | Diff FA/h |
+|---|---|---|---|---|---|---|---|---|
+| Meet | 2 | current (R1 rule) | 4.4 [1.1, 8.4] | 1.5 | 0.6 | 68% | | |
+| Meet | 2 | guaranteed, labelled | 0.0 (no threshold certifiable) | 0.0 | 0.0 | 100% | −4.4 [−8.4, −1.1] | −1.5 |
+| Meet | 2 | guaranteed, label-free | 2.2 [0.5, 4.1] | 0.5 | 0.2 | 80% | −2.2 [−5.1, 0.0] | −1.0 |
+| Meet | 5 | current | 12.4 [5.8, 19.6] | 6.2 | 2.6 | 40% | | |
+| Meet | 5 | guaranteed, labelled | 8.9 [3.5, 14.9] | 3.9 | 1.6 | 68% | −3.6 [−7.5, −0.4] | −2.3 |
+| Meet | 5 | guaranteed, label-free | 12.0 [5.3, 19.2] | 4.9 | 2.0 | 64% | −0.4 [−2.6, 1.5] | −1.4 |
+| Meet | 10 | current | 16.4 [8.8, 24.9] | 9.9 | 3.9 | 72% | | |
+| Meet | 10 | guaranteed, labelled | 21.3 [11.5, 32.3] | 12.0 | 4.8 | 56% | +4.9 [1.0, 8.9] | +2.1 [1.1, 3.2] |
+| Meet | 10 | guaranteed, label-free | 22.7 [12.9, 32.8] | 13.3 | 5.3 | 44% | +6.2 [2.8, 9.6] | +3.4 [2.0, 4.9] |
+| Teams | 2 | current | 6.4 [3.8, 9.4] | 2.4 | 1.5 | 64% | | |
+| Teams | 2 | both guaranteed versions | 0.0 (no threshold certifiable) | 0.0 | 0.0 | 100% | −6.4 [−9.4, −3.8] | −2.4 |
+| Teams | 5 | current | 9.4 [5.8, 13.4] | 5.0 | 2.8 | 72% | | |
+| Teams | 5 | guaranteed, labelled | 6.8 [4.0, 9.9] | 2.9 | 1.7 | 84% | −2.6 [−4.0, −1.3] | −2.1 |
+| Teams | 5 | guaranteed, label-free | 6.5 [3.8, 9.7] | 1.7 | 1.2 | 100% | −2.9 [−4.5, −1.5] | −3.2 |
+| Teams | 10 | current | 12.4 [8.0, 17.4] | 8.2 | 4.5 | 64% | | |
+| Teams | 10 | guaranteed, labelled | 12.7 [8.4, 17.7] | 9.5 | 5.1 | 60% | +0.3 [−1.1, 1.8] | +1.3 [0.5, 2.2] |
+| Teams | 10 | guaranteed, label-free | 12.4 [8.1, 17.4] | 8.8 | 4.8 | 72% | 0.0 [−1.9, 1.7] | +0.6 [−0.3, 1.6] |
+
+**Transfer** (label-free; unlabelled target calls outside the test fold; diff against the source threshold):
+
+| Target | Budget | Version | Warned >= 3 s, % | FA/h pooled | Per-call mean | Folds within budget | Diff warned, pp |
+|---|---|---|---|---|---|---|---|
+| Meet | 10 | source threshold (R1 rule) | 3.1 [0.9, 6.0] | 2.9 | 1.1 | 96% | |
+| Meet | 10 | guaranteed, label-free | 19.1 [10.9, 27.9] | 19.8 [15.7, 24.2] | 7.2 | 4% | +16.0 [9.7, 22.5] |
+| Meet | 10 | R3 rate-matched (reference) | 11.6 [5.5, 18.3] | 11.6 | 4.4 | 36% | +8.4 [4.2, 13.2] |
+| Meet | 10 | in-application training (reference) | 20.4 [11.2, 31.1] | 9.3 | 3.8 | 72% | |
+| Meet | 5 | guaranteed, label-free | 8.9 [3.6, 15.1] | 8.5 | 3.2 | 28% | +6.7 [2.6, 11.4] |
+| Meet | 2 | guaranteed, label-free | 3.6 [0.5, 7.6] | 3.4 | 1.3 | 36% | +3.1 [0.0, 7.0] |
+| Teams | 10 | source threshold (R1 rule) | 3.8 [1.8, 6.2] | 2.5 | 1.5 | 92% | |
+| Teams | 10 | guaranteed, label-free | 9.7 [6.3, 13.5] | 9.6 [6.9, 12.5] | 5.6 | 64% | +5.9 [3.6, 8.4] |
+| Teams | 10 | R3 rate-matched (reference) | 8.0 [5.0, 11.6] | 8.2 | 4.7 | 68% | +4.2 [2.5, 6.3] |
+| Teams | 10 | in-application training (reference) | 12.4 [8.5, 16.8] | 9.8 | 5.3 | 60% | |
+| Teams | 5 | guaranteed, label-free | 4.7 [2.1, 7.8] | 4.3 | 2.7 | 68% | +1.5 [−0.2, 3.4] |
+| Teams | 2 | guaranteed, label-free | 2.3 [0.6, 4.3] | 1.4 | 0.9 | 76% | +2.0 [0.5, 3.8] |
+
+**Number of unlabelled calibration calls** (transfer, label-free, 20 subsets x 5 folds per cell; `w1_sample_size.csv`).
+Even with zero loss, conformal risk control needs 1 / (n + 1) <= α, so n >= 5, 11 and 29 calls for 10, 5 and 2 FA/h.
+With fewer calls no finite threshold is certified and the method does not alarm:
+
+| Target | Budget | n = 5 | n = 10 | n = 20 | n = 40 |
+|---|---|---|---|---|---|
+| Meet | 10 | no alarm | no alarm | 12.9% warned; budget kept in 50% of folds | 15.8%; 25% |
+| Meet | 5 | no alarm | no alarm | no alarm | 6.3%; 61% |
+| Teams | 10 | no alarm | no alarm | 6.9%; 76% | 8.3%; 77% |
+| Teams | 5 | no alarm | no alarm | no alarm | 3.4%; 85% |
+| both | 2 | no alarm | no alarm | no alarm | no alarm |
+
+**What the guarantee means here.** Calls are short (monitored 28 s in Meet, 46 s in Teams), so a single false alarm
+already gives a per-call rate of 78-128 FA/h, above the 60 FA/h cap. The capped loss is then close to "the call had a
+false alarm". Its mean on test calls was 35-60% of the pooled rate. A guarantee on it still allows a pooled rate of
+about twice the budget (transfer, Meet: 19.8 FA/h at a 10 FA/h budget). At 2 FA/h, Learn-then-Test cannot certify any
+finite threshold from about 60 calibration calls: (1 − 1/30)^60 = 0.13 > δ even with zero observed loss. These
+properties follow from the registered cap and call lengths; B and α were not changed.
+
+## W3. A queue model of the one-second lead
+
+**Verdict: partly.** The model explains the order of events but not the timing. The receiver's jitter-buffer delay
+leaves its normal range before the frame rate falls in both applications (prediction 2). In Teams, onsets with more
+jitter-buffer delay are more often warned (prediction 3). The queue-filling time the model predicts is 10-70 times
+shorter than the measured lead, and the lead does not depend on the size of the drop (predictions 1 and 4). Most of
+the one-second lead is therefore not queue build-up. It is a reaction time the model does not specify: the
+application's adaptation, or the quality score's own response.
+
+Model and predictions: `docs/W3_LEAD_MODEL.md`, committed before the data were opened (1820fb1). Script
+`v2/73_lead_model.py`; outputs `results/final/w3_*.csv`, figure `fig10_lead_model`. The MMSys quality score is a
+predicted video quality, not frame rate. The two datasets are reported separately.
+
+| Prediction | Data | Result | Verdict |
+|---|---|---|---|
+| 1. Larger drops give shorter leads | MMSys, 108 drops in 25 calls with both times observed (of 128; quality drop censored in 17, not measurable in 3, delay rise censored in 3) | Spearman(ρ, lead) = −0.09 [−0.32, 0.19]; ρ from 0.10 to 0.50 (median 0.24) | not supported |
+| 2. Jitter-buffer delay departs before the frame rate | vcaml Meet, 27 onsets with both series | jitter buffer first 44%, frame rate first 15%, same second 41%; difference +0.30 [0.03, 0.60] | supported |
+| | vcaml Teams, 121 onsets | 36% vs 16%, same second 49%; +0.20 [0.05, 0.34] | supported |
+| 3. More jitter-buffer delay, more often warned (mean over −5..−1 s, warned minus missed) | vcaml Meet, 44 onsets (7 warned per draw) | −2.4 ms [−15.5, 10.8] | not supported |
+| | vcaml Teams, 130 onsets (16 warned per draw) | +28.7 ms [7.4, 48.8] | supported |
+| 4. Queue term of the right order of magnitude | MMSys | measured median lead 1.08 s [0.90, 1.38]; predicted median queue term 16, 47 and 109 ms for S = 100, 200 and 400 ms (measured / predicted 10-68) | not supported |
+
+**Secondary and model checks (MMSys, descriptive).**
+- With the pre-drop receive rate as the sender rate, the queue term is 35, 105 and 245 ms (measured / predicted
+  4.4-31). Before the drop the sender used a median 72% of the capacity, above it in only 4% of drops.
+- The delay rise itself comes later than the model predicts: measured median 0.18 s after the drop, predicted
+  13 ms. The queue builds more slowly than "sender at full capacity" assumes.
+- Prediction 3, reference level (median over −15..−6 s, before the rise): Meet −1.4 ms [−13.9, 11.3], Teams
+  +51.7 ms [26.2, 78.2]. In Teams the difference is present before the rise begins, so it reflects slack rather than
+  the rise.
+
+**Event study (fig10, vcaml).** In Meet the median jitter-buffer delay rises from about 8 s before the onset (+20% by
+−3 s, +35% at −1 s) while the frame rate declines from −4 s, consistent with S2 (Meet lowers frame rate and bit rate
+together). In Teams the jitter-buffer delay rises slowly (+8% by −3 s, +11% at −1 s) while the frame rate holds at its
+reference until the onset second and then collapses to 39%. This fits Teams protecting its frame rate until the buffer
+runs out.
+
+**What the model does and does not explain.** It gives the right order (network delay, then jitter buffer, then frame
+rate) and a reason why Teams onsets with more buffered delay are more warnable. It does not give the size of the lead:
+filling a queue to a few hundred milliseconds of slack takes tens of milliseconds after a 50-90% capacity drop. The
+remaining second is the "a" term of the model, which was left unspecified.
