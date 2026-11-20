@@ -1,0 +1,31 @@
+  cross meet draw 0 (24 s); R3 reproduced in 100.0% of calls
+  cross meet draw 1 (47 s); R3 reproduced in 100.0% of calls
+  cross meet draw 2 (71 s); R3 reproduced in 100.0% of calls
+  cross meet draw 3 (98 s); R3 reproduced in 100.0% of calls
+  cross meet draw 4 (135 s); R3 reproduced in 100.0% of calls
+  cross teams draw 0 (173 s); R3 reproduced in 100.0% of calls
+  cross teams draw 1 (203 s); R3 reproduced in 100.0% of calls
+  cross teams draw 2 (228 s); R3 reproduced in 100.0% of calls
+  cross teams draw 3 (256 s); R3 reproduced in 100.0% of calls
+  cross teams draw 4 (293 s); R3 reproduced in 100.0% of calls
+          auc  ess_share  clipped_share  clip_at
+target                                          
+meet    0.979      0.065          0.017   10.000
+teams   0.976      0.096          0.010    5.581
+          setting target          threshold                          condition  share_ge3  fa_per_hour  recall  share_ge3_minus_indomain  fa_per_hour_minus_indomain  share_ge3_minus_none  fa_per_hour_minus_none
+cross-application   meet       rate-matched                      no adaptation       11.6        11.65    16.4                      -8.9                        2.33                   NaN                     NaN
+cross-application   meet       rate-matched               importance weighting        4.9        12.62     6.2                     -15.6                        3.30                  -6.7                    0.97
+cross-application   meet       rate-matched         per-domain standardisation        0.9        12.91     2.2                     -19.6                        3.59                 -10.7                    1.26
+cross-application   meet       rate-matched in-domain training (labelled fa10)       20.4         9.32    34.2                       NaN                         NaN                   8.9                   -2.33
+cross-application   meet W1 label-free 10/h                      no adaptation       19.1        19.80    26.2                      -1.3                       10.48                   NaN                     NaN
+cross-application   meet W1 label-free 10/h               importance weighting        8.9        26.49    13.8                     -11.6                       17.18                 -10.2                    6.70
+cross-application   meet W1 label-free 10/h         per-domain standardisation        1.8        26.30     5.8                     -18.7                       16.98                 -17.3                    6.50
+cross-application   meet W1 label-free 10/h in-domain training (labelled fa10)       20.4         9.32    34.2                       NaN                         NaN                   1.3                  -10.48
+cross-application  teams       rate-matched                      no adaptation        8.0         8.16     9.8                      -4.4                       -1.68                   NaN                     NaN
+cross-application  teams       rate-matched               importance weighting        8.0         9.65    12.0                      -4.4                       -0.19                  -0.0                    1.49
+cross-application  teams       rate-matched         per-domain standardisation        0.2        15.51     2.3                     -12.3                        5.67                  -7.9                    7.35
+cross-application  teams       rate-matched in-domain training (labelled fa10)       12.4         9.84    17.7                       NaN                         NaN                   4.4                    1.68
+cross-application  teams W1 label-free 10/h                      no adaptation        9.7         9.59    12.9                      -2.7                       -0.25                   NaN                     NaN
+cross-application  teams W1 label-free 10/h               importance weighting        8.8        11.40    12.6                      -3.6                        1.56                  -0.9                    1.81
+cross-application  teams W1 label-free 10/h         per-domain standardisation        0.5        23.73     2.7                     -12.0                       13.89                  -9.2                   14.14
+cross-application  teams W1 label-free 10/h in-domain training (labelled fa10)       12.4         9.84    17.7                       NaN                         NaN                   2.7                    0.25

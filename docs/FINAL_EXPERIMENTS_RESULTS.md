@@ -1064,3 +1064,72 @@ timing changed".
 its alarms are byte-rate drops. Teams first cuts bytes per frame and resolution, so its alarms are size and timing
 changes. An operator would see the same reason for correct and false alarms in similar proportions, so the reason
 explains an alarm but does not help to triage it.
+
+## W2. Adapting the model with unlabelled target traffic
+
+**Verdict: partly (registered rule), in effect did not work.** Of eight settings (two transfer directions, six
+held-out throughput tertiles), one adaptation reduced the gap. Per-domain standardisation raised Teams' low-throughput
+tertile from 0.2% to 2.9% warned >= 3 s (+2.7 [0.4, 5.8] points), against 15.5% with in-domain training. Everywhere
+else the two methods were neutral or harmful. Between applications they lowered the warned share (Meet target:
+importance weighting −6.7 points, standardisation −10.7). The diagnostics explain why. Source and target rows are
+almost perfectly separable (domain AUC 0.92-0.995 for transfer, Teams and real traffic), so the weights rest on
+4-16% of the training rows. Re-weighting or re-scaling cannot create training examples of conditions the source
+never contains. On real-world captures, adaptation did not make the models fire.
+
+Script `v2/74_unlabelled_adaptation.py`; outputs `results/final/w2_{cross,u4,realworld}.csv` and `_diagnostics.csv`.
+Round 5 (V1-V3) was not run, so no V row appears. Reproduction checks: no adaptation with rate matching reproduces R3
+on 100% of calls; U4's labelled-source condition reproduces U4 on 100% of calls.
+
+**Diagnostics** (means over folds and draws; ESS = effective sample size of the clipped weights as a share of the
+source training rows):
+
+| Setting | Domain AUC | ESS share | Weights clipped |
+|---|---|---|---|
+| Teams -> Meet | 0.979 | 6.5% | 1.7% |
+| Meet -> Teams | 0.976 | 9.6% | 1.0% |
+| Meet hold-out low / mid / high | 0.90 / 0.68 / 0.77 | 15% / 66% / 46% | 1-2% |
+| Teams hold-out low / mid / high | 0.995 / 0.92 / 0.97 | 4% / 15% / 8% | 1-2% |
+| Real-world Meet / Teams | 0.995 / 0.923 | 10% / 16% | 1% / 2% |
+
+**Cross-application** (primary threshold: rate matching on the unlabelled target calls):
+
+| Target | Method | Warned >= 3 s, % | FA/h | Minus no adaptation, pp | Minus in-domain, pp |
+|---|---|---|---|---|---|
+| Meet | no adaptation | 11.6 [5.5, 18.3] | 11.6 | | −8.9 [−20.0, 1.5] |
+| Meet | importance weighting | 4.9 [2.2, 7.8] | 12.6 | −6.7 [−13.0, −1.0] | −15.6 [−26.8, −5.4] |
+| Meet | per-domain standardisation | 0.9 [0.0, 3.1] | 12.9 | −10.7 [−17.5, −4.3] | −19.6 [−30.7, −10.0] |
+| Meet | in-domain training (labelled) | 20.4 [11.2, 31.1] | 9.3 | | |
+| Teams | no adaptation | 8.0 [5.0, 11.6] | 8.2 | | −4.4 [−9.1, 0.3] |
+| Teams | importance weighting | 8.0 [4.9, 11.5] | 9.7 | 0.0 [−1.9, 1.8] | −4.4 [−9.2, 0.2] |
+| Teams | per-domain standardisation | 0.2 [0.0, 0.5] | 15.5 | −7.9 [−11.3, −4.9] | −12.3 [−16.7, −8.3] |
+| Teams | in-domain training (labelled) | 12.4 [8.5, 16.8] | 9.8 | | |
+
+With the W1 label-free threshold the ordering is the same: importance weighting −10.2 / −0.9 and standardisation
+−17.3 / −9.2 points against no adaptation (Meet / Teams target).
+
+**Throughput hold-out** (rate matching; differences against no adaptation):
+
+| App | Held-out tertile | No adaptation | Importance weighting | Per-domain standardisation | In-domain (labelled) |
+|---|---|---|---|---|---|
+| Meet | low | 5.7 | −2.9 [−26.7, 5.7] | −2.9 [−26.7, 5.7] | 8.6 |
+| Meet | mid | 6.3 | 0.0 [−6.2, 4.5] | −3.2 [−16.7, 8.6] | 17.9 |
+| Meet | high | 15.8 | −6.3 [−14.4, −1.0] | −10.5 [−26.3, 3.0] | 17.9 |
+| Teams | low | 0.2 | +0.7 [0.0, 1.6] | **+2.7 [0.4, 5.8]** (FA/h +8.1 [−0.6, 19.2]) | 15.5 |
+| Teams | mid | 13.9 | −1.7 [−6.7, 1.8] | −6.1 [−25.6, 10.7] | 3.5 |
+| Teams | high | 25.0 | 0.0 [0.0, 0.0] | −17.0 [−37.3, 7.1] | 9.0 |
+
+The rate-matched thresholds operate at a different point than the labelled in-domain reference. In Teams' mid and
+high tertiles, rate matching on the held-out calls gives about 10 FA/h, where the labelled threshold gives 0.2-0.4
+FA/h on these calls. The warned shares in those two rows are therefore not comparable across columns, only within
+the adaptation columns.
+
+**Real-world captures** (adaptation on one half of the capture folders, alarms counted on the other half; 25 models
+per application, source fa10 threshold of each method):
+
+| App | Evaluation captures (h) | No adaptation | Importance weighting | Per-domain standardisation |
+|---|---|---|---|---|
+| Meet | 282 (0.60 h) | 0.0 alarms/h | 0.5 [0.0, 0.9] | 0.0 |
+| Teams | 191 (0.71 h) | 0.0 | 0.0 | 0.0 |
+
+Standardising the real traffic to its own mean and spread did not bring its scores up to the in-lab thresholds. The
+U6b explanation (real traffic lies outside the in-lab training range) is therefore not only a shift in level.

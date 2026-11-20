@@ -1,0 +1,106 @@
+{
+  "created": "2026-11-20T15:12:31",
+  "git_commit": "7432d5ddd75423bb0596f90aa1462bf56bf57429",
+  "git_dirty": true,
+  "argv": [
+    "74_unlabelled_adaptation.py",
+    "--setting",
+    "cross"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "W2 cross",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 292.8,
+  "clip": "min(p99, 10)",
+  "logistic_C": 1.0,
+  "auc": "out-of-fold, five call-grouped folds",
+  "tertile_split_seed": "3000 + draw",
+  "realworld_split_seed": 6000,
+  "r3_reproduction": [
+    {
+      "target": "meet",
+      "draw": 0,
+      "share_calls_identical_to_R3": 1.0
+    },
+    {
+      "target": "meet",
+      "draw": 1,
+      "share_calls_identical_to_R3": 1.0
+    },
+    {
+      "target": "meet",
+      "draw": 2,
+      "share_calls_identical_to_R3": 1.0
+    },
+    {
+      "target": "meet",
+      "draw": 3,
+      "share_calls_identical_to_R3": 1.0
+    },
+    {
+      "target": "meet",
+      "draw": 4,
+      "share_calls_identical_to_R3": 1.0
+    },
+    {
+      "target": "teams",
+      "draw": 0,
+      "share_calls_identical_to_R3": 1.0
+    },
+    {
+      "target": "teams",
+      "draw": 1,
+      "share_calls_identical_to_R3": 1.0
+    },
+    {
+      "target": "teams",
+      "draw": 2,
+      "share_calls_identical_to_R3": 1.0
+    },
+    {
+      "target": "teams",
+      "draw": 3,
+      "share_calls_identical_to_R3": 1.0
+    },
+    {
+      "target": "teams",
+      "draw": 4,
+      "share_calls_identical_to_R3": 1.0
+    }
+  ]
+}

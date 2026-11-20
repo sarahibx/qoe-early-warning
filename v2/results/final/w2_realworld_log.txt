@@ -1,0 +1,21 @@
+  realworld meet draw 0 (20 s)
+  realworld meet draw 1 (39 s)
+  realworld meet draw 2 (57 s)
+  realworld meet draw 3 (74 s)
+  realworld meet draw 4 (95 s)
+  realworld teams draw 0 (127 s)
+  realworld teams draw 1 (157 s)
+  realworld teams draw 2 (182 s)
+  realworld teams draw 3 (204 s)
+  realworld teams draw 4 (232 s)
+         auc  ess_share  clipped_share  clip_at
+app                                            
+meet   0.995      0.101          0.010    0.906
+teams  0.923      0.164          0.021   10.000
+   setting   app                  condition  evaluation_captures  evaluation_folders  adaptation_captures  monitored_hours  alarms_per_hour  lo   hi  share_captures_with_alarm  inlab_test_alarms_per_hour  minus_none
+real-world  meet              no adaptation                  282                   6                  258             0.60             0.00 0.0 0.00                        0.0                       16.55         NaN
+real-world  meet       importance weighting                  282                   6                  258             0.60             0.47 0.0 0.94                        0.0                       13.60        0.47
+real-world  meet per-domain standardisation                  282                   6                  258             0.60             0.00 0.0 0.00                        0.0                       16.55        0.00
+real-world teams              no adaptation                  191                   6                  208             0.71             0.00 0.0 0.00                        0.0                       14.93         NaN
+real-world teams       importance weighting                  191                   6                  208             0.71             0.00 0.0 0.00                        0.0                       14.94        0.00
+real-world teams per-domain standardisation                  191                   6                  208             0.71             0.00 0.0 0.00                        0.0                       16.00        0.00

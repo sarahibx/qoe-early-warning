@@ -1,0 +1,236 @@
+{
+  "created": "2026-11-20T15:21:24",
+  "git_commit": "eff77076313d67be0254820ae894daef0cc2ceea",
+  "git_dirty": true,
+  "argv": [
+    "74_unlabelled_adaptation.py",
+    "--setting",
+    "u4"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "W2 u4",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 526.6,
+  "clip": "min(p99, 10)",
+  "logistic_C": 1.0,
+  "auc": "out-of-fold, five call-grouped folds",
+  "tertile_split_seed": "3000 + draw",
+  "realworld_split_seed": 6000,
+  "u4_reproduction": [
+    {
+      "app": "meet",
+      "tertile": "low",
+      "draw": 0,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "low",
+      "draw": 1,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "low",
+      "draw": 2,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "low",
+      "draw": 3,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "low",
+      "draw": 4,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "mid",
+      "draw": 0,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "mid",
+      "draw": 1,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "mid",
+      "draw": 2,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "mid",
+      "draw": 3,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "mid",
+      "draw": 4,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "high",
+      "draw": 0,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "high",
+      "draw": 1,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "high",
+      "draw": 2,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "high",
+      "draw": 3,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "meet",
+      "tertile": "high",
+      "draw": 4,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "low",
+      "draw": 0,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "low",
+      "draw": 1,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "low",
+      "draw": 2,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "low",
+      "draw": 3,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "low",
+      "draw": 4,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "mid",
+      "draw": 0,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "mid",
+      "draw": 1,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "mid",
+      "draw": 2,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "mid",
+      "draw": 3,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "mid",
+      "draw": 4,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "high",
+      "draw": 0,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "high",
+      "draw": 1,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "high",
+      "draw": 2,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "high",
+      "draw": 3,
+      "share_calls_identical_to_U4": 1.0
+    },
+    {
+      "app": "teams",
+      "tertile": "high",
+      "draw": 4,
+      "share_calls_identical_to_U4": 1.0
+    }
+  ]
+}
