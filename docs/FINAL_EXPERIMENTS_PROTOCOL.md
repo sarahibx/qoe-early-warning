@@ -568,3 +568,32 @@ combinations. The fold models are refitted (stored scores reproduced at float32,
 - *Reported*: reason shares for correct alarms (crediting an onset), false alarms and alarms during degradation;
   stability = for alarms (call, second) raised in two or more fold draws, the share of draw pairs giving the same
   reason; the three example timelines (fig4) annotated with their alarms' reasons.
+
+### W4. Benchmark package (registered before building)
+
+- **Location and layout.** `benchmark/` at the repository root, self-contained so it can be copied unchanged into a
+  fresh public repository (release checklist item 5). Not published, no archive DOI. The licence remains open
+  (checklist item 1); `benchmark/LICENSE` states that until the team decides.
+- **Task definition** (`benchmark/TASK.md`): vcaml in-lab Meet and Teams calls (download script, SHA-256 checked),
+  the R2 MMSys sample list, received-frame-rate label with shift +1, the onset rule, the scoring rule s + h + 1 <= t
+  <= s + 11, 5 s cooldown, one-to-one matching, the masked-alarm rule, budgets 2, 5, 10, 20 FA/h (R1 rule), horizons 1,
+  3, 5 s, the five fold assignments (`folds.csv`, seeds 2000-2004, test = k, validation = k + 1), the primary
+  endpoint (share warned >= 3 s at 10 FA/h, h = 1) and profile-level CIs (B = 2000, seed 12345).
+- **Score format.** CSV with columns draw, fold, call_id, second, score (optionally horizon): for fold k, the
+  scores of the model trained without folds k and k + 1, on the calls of folds k (test) and k + 1 (validation).
+- **One evaluation command** (`evaluate.py --scores <csv> --app <app> [--horizon h]`): thresholds per fold from the
+  validation calls only (R1 rule), scoring on the test calls; prints and writes the standard table per budget:
+  share warned >= 3 s, recall, FA/h, median delivered warning, with five-draw means and profile-level CIs.
+- **Scoring code.** A standalone copy of the onset, mask, alarm and scoring functions (numpy and pandas only).
+  Equality with `v2/qoe_common.py` is tested on every in-lab call.
+- **Reference results**, produced by the same command from exported scores: random alarms, traffic-change rule,
+  random forest IP/UDP and IP/UDP + RTP (score store), histogram gradient boosting and logistic regression (T7
+  settings, refitted on the score-store folds), the GRU (T6 settings). V3 is absent (Round 5 not run). Acceptance:
+  the random forest, traffic rule and random alarms reproduce the score-store results exactly, and the GRU matches
+  T6's per-call results.
+- **Example model.** Logistic regression in under 30 lines, from a features file written by `prepare.py`.
+- **Quality.** Unit tests for the scoring rule on hand-made cases: a hit, a late warning, a false alarm, two alarms
+  for one onset, an alarm during an episode, the cooldown; plus the equality test above. Version 0.1.0 and a
+  changelog.
+- **Done when** a new user can install, download and evaluate the example model with three commands from the
+  README.
