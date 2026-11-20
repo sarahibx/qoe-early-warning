@@ -502,3 +502,69 @@ are noted where they apply.
   which measures slack before the rise begins.
 - **Verdict per prediction:** supported, not supported, or not testable (with the number behind it). The two
   datasets are reported separately: the MMSys quality score is not frame rate.
+
+### W2. Adapting the model with unlabelled target traffic (registered before running)
+
+Round 5 (V1-V3) was not run, so the "better of V1/V2" reference row is absent. Random forest, IP/UDP, h = 1.
+
+- **Methods** (labelled source data plus unlabelled target rows only; target labels used only for evaluation):
+  (1) *importance weighting*: logistic regression (C = 1, features standardised over source and target rows
+  together) separates source training rows (the rows the forest trains on) from target adaptation rows (monitored
+  seconds, no label used); w = p(target | x) / p(source | x) x n_source / n_target, clipped at min(99th percentile of
+  w, 10); the forest is retrained with these sample weights. (2) *per-domain standardisation*: every feature is
+  z-scored with the mean and SD of its own domain (source: monitored rows of the source training calls; target:
+  monitored rows of the adaptation calls); the forest trains on standardised source rows; source validation calls use
+  the source statistics. (3) *no adaptation* (reference).
+- **Thresholds.** Primary: R3 rate matching (target rate = the model's alarm rate on the source validation calls at
+  its fa10 threshold; matched on the unlabelled adaptation calls). Secondary: W1 label-free conformal threshold at
+  10 FA/h on the adaptation calls. Each method gets its own source threshold and rate (its own model).
+- **Settings.**
+  (a) Cross-application, Meet -> Teams and Teams -> Meet: R3 folds and source splits; adaptation calls = target calls
+  outside the test fold; evaluation = the target test fold. In-domain reference: in-application training on the
+  same folds (transfer experiment, labelled fa10).
+  (b) Throughput hold-out (U4): source split exactly as U4 (seed 2000 + draw). The held-out tertile's profiles are
+  split into five folds by the main-grid fold rule (seed 3000 + draw); per fold k: evaluation = fold k calls,
+  adaptation = the tertile's other calls. In-domain reference: the score store's in-application result on the
+  same calls (labelled fa10). U4's own labelled-source fa10 threshold is shown as a further row.
+  (c) Real-world captures (U6b): capture folders shuffled (seed 6000) and split into halves; adaptation = first half,
+  evaluation = second half. Source = the 25 score-store fold models' training calls (refitted). Alarm rate only
+  (alarms per monitored hour on the evaluation half, at the source fa10 threshold of each method), cluster bootstrap
+  over folders; no onset is scored.
+- **Diagnostics (reported before the results).** Domain-classifier AUC, out-of-fold over five call-grouped folds;
+  effective sample size of the clipped weights, (Σw)² / Σw², as a share of the source training rows; share of
+  weights clipped.
+- **Reported.** Per setting and method: share warned >= 3 s and FA/h (five-draw means, profile-level CIs), paired
+  differences against no adaptation and against in-domain training; for (c) alarm rate per hour and its difference
+  from no adaptation.
+- **Verdict rule.** A method reduces the gap in a setting if its share warned >= 3 s minus no adaptation (primary
+  threshold) has a CI above 0. Worked: some method reduces the gap in both cross-application directions and in at
+  least two of the three held-out tertiles per application; partly: in some setting; did not work: in none. Weights
+  are never re-clipped after the results are seen.
+
+### W5. An operator's view: cost-benefit and a reason for each alarm (registered before running)
+
+**Part A (cost-benefit).** Per application, random forest IP/UDP, h = 1, budgets 1, 2, 5, 10, 20 FA/h (R1 rule).
+- *Measured inputs* (five-draw means, profile-level CIs): alarms per monitored hour, FA/h, precision, share warned
+  >= 3 s, correct alarms per monitored hour (alarms that credit an onset with a delivered warning >= 3 s; secondary:
+  every crediting alarm), mean episode length of the onsets they warn (U3 episode, truncation flagged).
+- *Assumed inputs* (stated as assumptions, never as measured): q = chance that acting on a correct alarm prevents or
+  shortens the episode (0.2, 0.5, 0.8); f = share of the episode's degraded seconds saved when it works (0.25, 0.5,
+  1.0); c = cost of acting on any alarm, in degraded-second equivalents (0, 1, 5).
+- Per monitored hour: saved = correct alarms x q x f x mean warned-episode length; cost = alarms x c;
+  net = saved − cost; saved per false alarm = saved / false alarms. The full 27-point grid per budget, and the cells
+  where net > 0. Every figure and table built on q, f or c carries "assumed" in its title.
+
+**Part B (a reason for each alarm).** Every alarm of the primary model (fa10) on the test calls of all 25 fold-draw
+combinations. The fold models are refitted (stored scores reproduced at float32, asserted). TreeSHAP values
+(shap.TreeExplainer, alarm class) are computed for the alarm rows.
+- *Families* (fixed here): byte rate (bytes and its five context features), packet rate (pkts + 5), bursts
+  (bursts + 5), packet timing (iat_mean, iat_std, iat_max + 5 context features of iat_mean), packet size (len_mean,
+  len_std, len_min, len_max, len_med), silence (silent). Top family = the largest summed SHAP value.
+- *Reasons* (eight templates, the value change taken from the row's own features): (1) byte rate fell X% below its
+  10-s median (byte family, bytes_rel10 < 1); (2) byte rate rose X% above it (>= 1); (3) packet rate fell; (4) packet
+  rate rose (pkts_rel10); (5) packet timing changed: mean gap between packets X% above or below its 10-s median
+  (iat_mean_rel10); (6) burst count changed by X% (bursts_rel10); (7) packet sizes changed: mean size X% from the
+  median of the previous 10 s; (8) a second without downlink packets (silence).
+- *Reported*: reason shares for correct alarms (crediting an onset), false alarms and alarms during degradation;
+  stability = for alarms (call, second) raised in two or more fold draws, the share of draw pairs giving the same
+  reason; the three example timelines (fig4) annotated with their alarms' reasons.
