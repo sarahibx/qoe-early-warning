@@ -1,0 +1,7 @@
+# Python 3.13. Evaluation needs numpy and pandas only; prepare.py, the example and the reference models need the rest.
+numpy==2.3.3
+pandas==2.3.3
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.5.2
+matplotlib==3.10.9

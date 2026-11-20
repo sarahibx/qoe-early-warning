@@ -105,6 +105,16 @@ for r in 0 1 2 3 4; do "$PY" 67_throughput_shift.py --draw $r; done
 step "Round 2: R2 observation limit on the public MMSys 2024 emulated data (600-call sample, needs internet)"
 "$PY" 58_mmsys_observation_limit.py --data none --out results/final/r2_mmsys --remote-sample 600
 
+step "Round 6: W1 guaranteed thresholds, W3 lead model (re-reads the MMSys drop calls, needs internet), W2 adaptation, W5 operator view"
+"$PY" 72_guaranteed_threshold.py
+"$PY" 73_lead_model.py
+"$PY" 74_unlabelled_adaptation.py --setting cross
+"$PY" 74_unlabelled_adaptation.py --setting u4
+"$PY" 75_operator_value.py
+# W2 --setting realworld needs the U6b real-world feature cache (70_realworld_alarms.py and the real-world archive);
+# W6 (71_dataset_samples.py) reads two remote archives. Both are run by hand. The W4 benchmark has its own
+# reproduction: benchmark/make_reference.py.
+
 step "R5 publication figures, S4 main LaTeX table"
 "$PY" 59_figures.py
 "$PY" 63_paper_table.py

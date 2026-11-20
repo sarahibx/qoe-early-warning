@@ -1,0 +1,4 @@
+data/
+reference/scores/
+logreg_scores_*.csv
+__pycache__/

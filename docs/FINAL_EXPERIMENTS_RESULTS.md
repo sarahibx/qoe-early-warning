@@ -837,6 +837,35 @@ not classified: the captures are too short for the onset rule (`u6b_realworld_al
 
 Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 6". Round 5 (V1-V4) was not run, so no V rows appear below.
 
+## Flags (Round 6): results that contradict or qualify earlier claims
+
+1. **"At 10 FA/h" is a pooled rate, not a per-fold guarantee (W1).** At the validated 10 FA/h threshold, the test-fold
+   rate exceeded 10 FA/h in 28% of fold-draw combinations in Meet and 36% in Teams (maximum 41 and 27 FA/h). Every
+   claim stated "at 10 FA/h" holds on average over folds, not in each deployment. A guaranteed (conformal)
+   threshold does not fix this. It bounds the per-call rate, which allows about twice the budget pooled.
+2. **The one-second lead is not explained by queue build-up (W3; qualifies R2 flag 4).** A bottleneck queue reaches
+   100-400 ms of slack 16-109 ms after the drop. The measured lead is 1.08 s and does not depend on the size of the
+   drop (Spearman −0.09 [−0.32, 0.19]). What is supported is the order: the receiver's jitter-buffer delay rises
+   before the frame rate falls, in both Meet and Teams. Text that attributes the lead to the queue filling up should
+   be changed.
+3. **A public real-network dataset with packet traces and frame-rate statistics does exist (W6).** Domino-IMC-Data
+   (IMC 2025, CC BY 4.0) has commercial 5G calls with pcaps at both ends and WebRTC receiver statistics every
+   ~100 ms. It is not Meet or Teams, and it is small (21 five-minute sessions). Any statement that no such dataset
+   exists should be narrowed to "none for Meet or Teams".
+4. **Unlabelled adaptation does not repair the shifts (W2).** Neither importance weighting nor per-domain
+   standardisation narrows the transfer gap; both lower the warned share between applications. Standardising real
+   traffic to its own level does not make the models fire on it, so the U6b quiet on real traffic is not only a
+   level shift.
+5. **Alarm reasons explain but do not triage (W5).** Correct and false alarms carry the same reasons in similar
+   proportions. In Teams the reason for the same alarm agrees across fold draws only 49% of the time.
+6. **A guarantee needs a minimum number of unlabelled calls (W1; qualifies R3).** Conformal risk control cannot
+   certify any threshold with fewer than 5, 11 or 29 calibration calls at 10, 5 or 2 FA/h. R3's small subsets
+   (5-10 calls) reached their rates by matching, with no guarantee.
+7. **Environment rebuilt (no result changed).** The analysis environment was reinstalled from `requirements.txt`
+   after its files were lost to a temporary-folder cleanup. Checks after the rebuild: every earlier figure
+   regenerates byte for byte; R3, U4 and the score-store refits reproduce on 100% of calls; the benchmark
+   reproduces R1 and T7 exactly.
+
 ## W6. Search for an existing public dataset
 
 **Verdict: partly.** No public dataset gives Meet or Teams calls on real networks with packet traces and per-second
@@ -1133,3 +1162,34 @@ per application, source fa10 threshold of each method):
 
 Standardising the real traffic to its own mean and spread did not bring its scores up to the in-lab thresholds. The
 U6b explanation (real traffic lies outside the in-lab training range) is therefore not only a shift in level.
+
+## W4. Benchmark package
+
+**Verdict: worked, with two gaps.** A new user can install, download and evaluate the example model with the three
+commands in `benchmark/README.md`. The scorer equals the paper's code on every call, and all 50 reference checks
+reproduce the paper's numbers exactly. Gaps: the licence is still undecided (`benchmark/LICENSE` says so), and the
+Round 5 final pipeline (V3) is absent because Round 5 was not run. Not published; no archive DOI.
+
+- **Contents** (`benchmark/`): `TASK.md` (fixed task), `qoe_bench/scoring.py` (standalone scorer, numpy only),
+  `qoe_bench/data.py`, `evaluate.py` (one command; validation thresholds, five-draw means, profile-level CIs),
+  `prepare.py` (download with SHA-256 check, features, labels, folds), `examples/logreg.py` (complete model in 24
+  lines), `make_reference.py`, version 0.1.0, `CHANGELOG.md`.
+- **Tests** (16, pass): scoring rules on hand-made cases (hit, late warning, early alarm, false alarm, two alarms for one
+  onset, alarm during an episode, horizon, cooldown and startup, onset rule, recovery mask, unreachable budget) and
+  equality with `v2` on every in-lab Meet and Teams call (onsets, masks, alarms, per-call scoring, thresholds at all
+  budgets).
+- **Acceptance** (`benchmark/reference/acceptance.csv`): random forest IP/UDP (h = 1, 3, 5) and IP/UDP + RTP,
+  traffic-change rule and random alarms equal `r1_operating_curve.csv` at every budget (48 of 48). The GRU equals T6 at
+  10 FA/h (2 of 2). Logistic regression and gradient boosting, refitted with the T7 settings, equal T7 (13.8 / 10.8%
+  and 8.9 / 7.4%). The example model, trained on the rounded feature file, gives the same 8.9% for Meet as T7's
+  logistic regression.
+
+| Model (warned >= 3 s at 10 FA/h, h = 1) | Meet | Teams |
+|---|---|---|
+| Random forest, IP/UDP | 16.4 [8.8, 24.9] | 12.4 [8.0, 17.4] |
+| Random forest, IP/UDP + RTP | 19.6 [11.2, 29.4] | 11.1 [7.0, 15.9] |
+| Gradient boosting (histogram) | 13.8 [6.5, 21.7] | 10.8 [7.2, 14.8] |
+| Logistic regression | 8.9 [2.8, 16.5] | 7.4 [3.6, 11.5] |
+| GRU (11 s window) | 8.0 [3.9, 12.9] | 3.6 [2.0, 5.4] |
+| Traffic-change rule | 0.0 [0.0, 0.0] | 6.8 [2.9, 11.0] |
+| Random alarms | 1.3 [0.0, 3.2] | 1.2 [0.5, 2.1] |

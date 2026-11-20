@@ -22,7 +22,7 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | R3 label-free calibration | `r3_labelfree.csv`, `r3_labelfree_subsets.csv`, `r3/*.pkl` | fig6 | `57_labelfree_calibration.py` |
 | R4 history length | `r4_history_length.csv` | | `56_history_length.py` |
 | R7 baseline floor | `r7_baseline_floor.csv` | | `55_baseline_floor.py` |
-| R5 publication figures | | `figures/fig1-fig7.{pdf,png}`, `figures/FIGURES.md` | `59_figures.py` |
+| R5 publication figures | | `figures/fig1-fig11.{pdf,png}`, `figures/FIGURES.md` | `59_figures.py` |
 | S1 receiver-statistics observer | `s1_receiver_stats.csv`, `s1/*.pkl` (not in git) | | `60_receiver_stats.py`, `receiver_stats.py` |
 | S2 adaptation around onsets | `s2_adaptation_tests.csv`, `s2_adaptation_curves.csv`, `s2_adaptation_onsets.csv` | fig7 | `61_adaptation_event_study.py` |
 | S3 label-free calibration within an application | `s3_labelfree_inapp.csv`, `s3_labelfree_inapp_subsets.csv`, `s3/*.pkl` (not in git) | | `62_labelfree_inapp.py` |
@@ -33,6 +33,12 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | U4 shift within an application | `u4_shift.csv`, `u4/*.pkl` (not in git) | | `67_throughput_shift.py` |
 | U5 processing cost (machine-dependent) | `u5_processing_cost.csv` | | `68_processing_cost.py` |
 | U6b real-world alarm rate (descriptive) | `u6b_realworld_alarms.csv` | | `70_realworld_alarms.py` (needs the real-world archive) |
+| W1 guaranteed thresholds | `w1_guaranteed.csv`, `w1_monotonicity.csv`, `w1_sample_size.csv`, `w1_folds.csv` | fig9 | `72_guaranteed_threshold.py` |
+| W2 unlabelled adaptation | `w2_{cross,u4,realworld}.csv`, `w2_*_diagnostics.csv` | | `74_unlabelled_adaptation.py` (realworld needs the U6b cache) |
+| W3 queue model of the lead | `w3_predictions.csv`, `w3_mmsys_drops.csv`, `w3_vcaml_onsets.csv`, `w3_event_study.csv` | fig10 | `73_lead_model.py` (model: `docs/W3_LEAD_MODEL.md`) |
+| W4 benchmark | `benchmark/reference/results.csv`, `benchmark/reference/acceptance.csv` | | `benchmark/` |
+| W5 operator view | `w5_costbenefit_inputs.csv`, `w5_costbenefit_grid.csv`, `w5_alarm_reasons.csv`, `w5_reason_summary.csv`, `w5_reason_stability.csv` | fig11, fig4 (reasons) | `75_operator_value.py` |
+| W6 public dataset search | `w6_dataset_samples.json` | | `71_dataset_samples.py` (reads remote archives) |
 | U6 real-world feasibility (no model) | `u6_realworld_feasibility.csv`, `u6_realworld_summary.csv` | | `69_realworld_feasibility.py` (needs the real-world archive, not in `reproduce_final.sh`) |
 
 ## Protocol changes
@@ -57,6 +63,10 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | U6b real-world alarm rate | registered after the feasibility report, before running (db38e80); feature-distribution diagnostic post hoc |
 | U3 truncation flag also set when an episode ends at a missing label (not only at the call end) | clarification during the run: the last labelled second is missing in every call (label shift), so episodes never reach the call end |
 | U5 streaming-row check: one row differs (first packet after silence lacks its predecessor outside the window) | found during the run; timing unaffected |
+| Round 6 plans W1-W6 | pre-registered (f09f86b W6; 1820fb1 W1, W3 with the model and predictions; ec54a7a W2, W5; 7432d5d W4) |
+| W1 transfer refit compared with R3 to 1e-9 (thread-order summation in the forest changes the last bit) | found during the run |
+| W5 mean warned episode length pooled over draws with NaN draws skipped (a draw without a warned onset at 1-2 FA/h) | found during the run |
+| Analysis environment reinstalled from `requirements.txt` (temporary-folder cleanup removed its files); all earlier figures regenerate byte for byte | 2026-11-20 |
 | Home directories written as `~` in all provenance files | release preparation; tracked files rewritten by `scrub_paths.py` (paths only) |
 
 Main-protocol deviations (before these experiments) are listed in `PROTOCOL_V2.md`, section "Deviations".

@@ -19,3 +19,4 @@ Status on 2026-11-18. "Open" items need a decision by the team before the reposi
 | 13 | Main table generated, not hand-copied | Done. `v2/63_paper_table.py` writes `results/final/paper/table_main.tex`. | |
 | 14 | Pre-registration trail | Done. `docs/FINAL_EXPERIMENTS_PROTOCOL.md`, each plan committed before its analysis; post hoc work is labelled. | `git log docs/FINAL_EXPERIMENTS_PROTOCOL.md` |
 | 15 | Large or derived files | Score store, feature caches and receiver-series caches are not tracked; they are rebuilt by the scripts. | `git ls-files '*.pkl'` (empty) |
+| 16 | Benchmark package (W4) | Built, not published. `benchmark/`: task definition, standalone scorer, `evaluate.py`, reference results for seven models (50 of 50 checks equal the paper's results), tests. Uses the same open licence decision (item 1). | `python -m unittest discover -s benchmark/tests` |
