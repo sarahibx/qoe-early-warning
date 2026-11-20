@@ -8,7 +8,7 @@ per-second video quality (mean of the 60 ms values in the second, >= 50% present
 cache (last observation vector of each second, 150 values, and the mean of the 15 most-recent-60-ms values) is kept
 for step 2 (<cache>_testbed.pkl, not in git).
 
-Usage (from v2/): python 77_testbed_feasibility.py --sample ; python 77_testbed_feasibility.py --run
+Usage (from v2/): python 77_testbed_feasibility.py --sample ; ... --run ; ... --summary (tables only, from the CSVs)
 Outputs: results/final/x1_testbed/x1_sample.csv, x1_calls.csv, x1_onsets.csv, x1_summary.csv, x1_features.csv (+ meta)
 """
 import argparse
@@ -145,6 +145,14 @@ def run():
     C, O = pd.DataFrame(calls), pd.DataFrame(ons)
     C.to_csv(OUT / "x1_calls.csv", index=False)
     O.to_csv(OUT / "x1_onsets.csv", index=False)
+    summarise(C, O, t0)
+
+
+def summarise(C=None, O=None, t0=None):
+    """Summary tables from the per-call and per-onset files (no data is re-read)."""
+    t0 = time.time() if t0 is None else t0
+    C = pd.read_csv(OUT / "x1_calls.csv") if C is None else C
+    O = pd.read_csv(OUT / "x1_onsets.csv") if O is None else O
     top = C.policy.value_counts().idxmax()
     rows = []
     groups = [("all policies (primary)", C)] + [(f"policy {p}" + (" (secondary: most calls)" if p == top else ""),
@@ -154,7 +162,7 @@ def run():
         r = dict(group=name, calls=len(g), seconds_median=g.seconds.median(), seconds_p10=g.seconds.quantile(.1),
                  seconds_p90=g.seconds.quantile(.9), missing_share=g.missing_share.mean())
         for drop, col in ((0.5, "onsets_05"), (1.0, "onsets_10")):
-            oo = o[o.drop == drop]
+            oo = o[o["drop"] == drop]
             r.update({f"onsets_{drop}": int(g[col].sum()), f"calls_with_onset_{drop}": int((g[col] > 0).sum()),
                       f"share_missing_near_{drop}": float(oo.missing_near.mean()) if len(oo) else np.nan,
                       f"share_abrupt_{drop}": float(oo.abrupt.mean()) if len(oo) else np.nan,
@@ -168,22 +176,73 @@ def run():
     pd.DataFrame([dict(feature=f, index=i, observations=f"{10 * i}-{10 * i + 9}", group=GROUP[i])
                   for i, f in enumerate(FEATURES)]).to_csv(OUT / "x1_features.csv", index=False)
     blocks = C.number // 100
-    F.write_meta(OUT / "x1_meta.json", "X1 step 1", t0, dict(sample=N, seed=SEED, distinct_call_blocks=int(blocks.nunique()),
-                                                            node_pairs="not identifiable (no node identifiers)"))
+    F.write_meta(OUT / "x1_meta.json", "X1 step 1", t0, dict(
+        sample=N, seed=SEED, distinct_call_blocks=int(blocks.nunique()), node_pairs="not identifiable (no node identifiers)",
+        x1_onset_rule=dict(label="per-second mean of 60 ms video quality (>= 50% present)", startup=STARTUP,
+                           base_win=BASE_WIN, base_min=BASE_MIN, base_floor=FLOOR, persist=PERSIST,
+                           drop_to_recovery_margin={str(k): v for k, v in DROPS.items()}, label_shift=0),
+        note="'constants' are the vcaml defaults of final_common and do not apply to X1"))
     pd.set_option("display.width", 250)
     print(T.round(3).T.to_string())
     print("blocks of 100 call numbers:", blocks.nunique())
+
+
+def diagnose():
+    """Post hoc, descriptive (added after the summary): where missing seconds fall, the quality scale, and how onsets
+    spread over calls and blocks. Reads the per-second cache and the CSVs."""
+    D = pickle.loads(Path(f"{F.CACHE}_testbed.pkl").read_bytes())
+    C, O = pd.read_csv(OUT / "x1_calls.csv"), pd.read_csv(OUT / "x1_onsets.csv")
+    miss, tot, first, inner = np.zeros(10), np.zeros(10), [], []
+    for d in D.values():
+        m = np.isnan(d["q"])
+        np.add.at(miss, np.minimum(np.arange(len(m)) * 10 // len(m), 9), m)
+        np.add.at(tot, np.minimum(np.arange(len(m)) * 10 // len(m), 9), 1)
+        v = np.flatnonzero(~m)
+        first.append(v[0] if len(v) else len(m))
+        inner.append(m[v[0]:v[-1] + 1].mean() if len(v) else np.nan)
+    q = np.concatenate([d["q"][np.isfinite(d["q"])] for d in D.values()])
+    o5 = O[O["drop"] == 0.5]
+    per = o5.groupby("call").size().sort_values(ascending=False)
+    blk = C.assign(b=C.number // 100).groupby("b").onsets_05.sum()
+    rows = [dict(item=f"missing share, tenth {i + 1} of the call", value=miss[i] / tot[i]) for i in range(10)]
+    rows += [dict(item="first labelled second, median", value=np.median(first)),
+             dict(item="first labelled second, p90", value=np.percentile(first, 90)),
+             dict(item="first labelled second, max", value=max(first)),
+             dict(item="missing share between first and last labelled second", value=np.nanmean(inner))]
+    rows += [dict(item=f"per-second quality, p{p}", value=v) for p, v in zip((1, 10, 50, 90, 99),
+                                                                           np.percentile(q, [1, 10, 50, 90, 99]))]
+    rows += [dict(item="onset baseline, median (0.5)", value=o5.baseline.median()),
+             dict(item="onset minimum quality, median (0.5)", value=o5.min_quality.median()),
+             dict(item="onset minimum quality, p10 (0.5)", value=o5.min_quality.quantile(.1)),
+             dict(item="onset second, median (0.5)", value=o5.t.median()),
+             dict(item="episode seconds, p90 (0.5)", value=o5.episode_s.quantile(.9)),
+             dict(item="onsets per call with onsets, median (0.5)", value=per.median()),
+             dict(item="onsets per call with onsets, max (0.5)", value=per.max()),
+             dict(item="share of onsets in the top 10% of calls with onsets (0.5)",
+                  value=per.iloc[:int(np.ceil(0.1 * len(per)))].sum() / len(o5)),
+             dict(item="blocks of 100 call numbers", value=len(blk)),
+             dict(item="blocks with >= 1 onset (0.5)", value=int((blk > 0).sum())),
+             dict(item="calls per block, median", value=C.groupby(C.number // 100).size().median())]
+    R = pd.DataFrame(rows)
+    R.to_csv(OUT / "x1_diagnostics.csv", index=False)
+    print(R.round(3).to_string(index=False))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", action="store_true")
     ap.add_argument("--run", action="store_true")
+    ap.add_argument("--summary", action="store_true", help="rebuild the summary from x1_calls.csv and x1_onsets.csv")
+    ap.add_argument("--diagnose", action="store_true", help="post hoc descriptive diagnostics (needs the cache)")
     a = ap.parse_args()
     if a.sample:
         sample()
     if a.run:
         run()
+    elif a.summary:
+        summarise()
+    if a.diagnose:
+        diagnose()
 
 
 if __name__ == "__main__":

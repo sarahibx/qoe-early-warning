@@ -835,7 +835,7 @@ not classified: the captures are too short for the onset rule (`u6b_realworld_al
 
 # Round 6
 
-Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 6". Round 5 (V1-V4) was not run, so no V rows appear below.
+Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 6". Of Round 5, only V1 was run (alone, after W1-W6); V2-V4 were not run. X1 (real-network Teams calls) follows V1.
 
 ## Flags (Round 6): results that contradict or qualify earlier claims
 
@@ -861,14 +861,19 @@ Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 6". Round 5 (V1-V4) was n
 6. **A guarantee needs a minimum number of unlabelled calls (W1; qualifies R3).** Conformal risk control cannot
    certify any threshold with fewer than 5, 11 or 29 calibration calls at 10, 5 or 2 FA/h. R3's small subsets
    (5-10 calls) reached their rates by matching, with no guarantee.
-8. **Relative features fix the overlap, not the transfer (V1).** Domain AUC between applications falls from 0.98 to 0.75, yet transfer
-   warns fewer onsets (Teams target −2.4 [−4.7, −0.3] points). The transfer failure is a difference in how each
-   application degrades, not only a difference in traffic level. In Teams, removing the absolute level costs 5.6 points
-   in-application.
 7. **Environment rebuilt (no result changed).** The analysis environment was reinstalled from `requirements.txt`
    after its files were lost to a temporary-folder cleanup. Checks after the rebuild: every earlier figure
    regenerates byte for byte; R3, U4 and the score-store refits reproduce on 100% of calls; the benchmark
    reproduces R1 and T7 exactly.
+8. **Relative features fix the overlap, not the transfer (V1).** Domain AUC between applications falls from 0.98 to 0.75, yet transfer
+   warns fewer onsets (Teams target −2.4 [−4.7, −0.3] points). The transfer failure is a difference in how each
+   application degrades, not only a difference in traffic level. In Teams, removing the absolute level costs 5.6 points
+   in-application.
+9. **Real-network Teams calls with enough quality drops are available (X1 step 1; qualifies W6 and flag 3).** The
+   MMSys 2024 testbed set (real ISPs) has 981 onsets in 585 of 1,500 sampled calls under a registered rule on its
+   video-quality score. W6 rated this set "no" because it lacks packet data. That is still true, and its label is a
+   predicted quality score, not a frame rate. It can test real-network warning on the same features, but not the
+   paper's frame-rate endpoint or its 32 IP/UDP features.
 
 ## W6. Search for an existing public dataset
 
@@ -1248,3 +1253,68 @@ its 132 onsets (U4), so knowing that a call is in a low-throughput state helps i
 the features now overlap, but the same relative change means different things: a byte-rate drop precedes a Meet
 frame-rate drop, while Teams first shrinks its frames and keeps its frame rate (S2, W3, W5). Transfer needs either
 labelled target data (T10) or features of the application's adaptation, not of the traffic level.
+
+## X1. Real-network Teams calls (MMSys 2024 testbed set): step 1, feasibility
+
+**Verdict: worked (the step-2 bar is met).** At the registered 0.5 drop, the pooled sample of 1,500 calls has 981 onsets
+in 585 calls (bar: >= 100 onsets in >= 50 calls). The bar is also met at the 1.0 drop (289 onsets in 168 calls) and in
+every single policy at 0.5. No model was run. Step 2 needs its own registered plan. What step 1 does not settle:
+- The label is a predicted quality score, not a measured frame rate. A typical onset falls from 4.22 to a minimum of
+  3.31 (medians, 0-5 scale), and whether a viewer notices such a fall is not known.
+- Most onsets are abrupt (58% at 0.5, 89% at 1.0). That leaves little ramp to warn on.
+
+Plan: `FINAL_EXPERIMENTS_PROTOCOL.md`, X1 step 1 (27b8020). The sample list was committed before any label was read
+(4608169). Script `v2/77_testbed_feasibility.py`; outputs in `results/final/x1_testbed/`: `x1_sample.csv`,
+`x1_calls.csv`, `x1_onsets.csv`, `x1_summary.csv`, `x1_features.csv`, `x1_meta.json`, and `x1_diagnostics.csv` (post
+hoc). The archive listing has 18,860 call files; W6 quoted 18,859 from the release documentation.
+
+**Onsets per group** (registered rule. Abrupt = quality falls >= 0.5 between second t−1 and t. "From baseline" = median
+seconds from the last second within 0.1 of the baseline to the onset.)
+
+| Group | Calls | Onsets, 0.5 | Calls with onset, 0.5 | Onsets, 1.0 | Calls with onset, 1.0 | Abrupt, % (0.5 / 1.0) | From baseline, s (0.5 / 1.0) | Median episode, s (0.5 / 1.0) |
+|---|---|---|---|---|---|---|---|---|
+| **All policies (primary)** | 1,500 | **981** | **585** | 289 | 168 | 58.1 / 88.9 | 2 / 3 | 3 / 7 |
+| v0 | 363 | 231 | 142 | 83 | 52 | 54.1 / 85.5 | 2 / 3 | 3 / 9 |
+| v1 (secondary: most calls) | 373 | 170 | 104 | 38 | 24 | 58.8 / 89.5 | 2 / 2 | 3 / 5.5 |
+| v2 | 215 | 156 | 79 | 56 | 24 | 59.6 / 87.5 | 2 / 3 | 3 / 6 |
+| v3 | 190 | 200 | 107 | 78 | 46 | 65.0 / 91.0 | 2 / 3 | 3 / 7 |
+| v4 | 194 | 125 | 86 | 16 | 10 | 58.4 / 100.0 | 2 / 2 | 2 / 3.5 |
+| v5 | 165 | 99 | 67 | 18 | 12 | 49.5 / 88.9 | 2 / 4 | 3 / 60.5 |
+
+The secondary policy (v1) alone meets the bar at 0.5 (170 onsets in 104 calls) but not at 1.0 (38 onsets).
+At 1.0, v5's long median episode rests on only 18 onsets.
+
+**Grouping.** The data have no node or node-pair identifier, so the number of distinct node pairs cannot be reported.
+The sample spans 189 blocks of 100 consecutive call numbers (median 8 sampled calls per block). 173 of the 189 blocks
+contain an onset at 0.5. Onsets are therefore not confined to a few batches, as far as this proxy shows. Calls with
+onsets have a median of 1 onset (maximum 11). The top 10% of these calls hold 27% of the onsets.
+
+**Call lengths.** Median 218 s (10th-90th percentile 215-221 s) in every policy. Onsets fall at a median of second 116.
+
+**Missing per-second quality.** 7.9% of seconds overall (7.8-8.0% per policy), all at the ends of the call (post hoc
+diagnostic). Quality is first reported at a median of second 16 (90th percentile 18, maximum 31), and 2.7% of the
+last tenth of each call is missing. No second is missing between the first and last labelled second of any call. No
+onset has a missing second in t−3..t+1, and 0.13% of the seconds within ±5 s of onsets are missing (at the call
+ends). With the 10 s start-up and the five baseline seconds required, the first possible onset is near second 21.
+
+**Quality scale** (post hoc). Per-second quality percentiles: 1st 1.47, 10th 3.76, 50th 4.26, 90th 4.37, 99th 4.40.
+At 0.5 onsets: median baseline 4.22; minimum quality median 3.31 (10th percentile 1.22). Episodes last a median of 3 s
+(90th percentile 22 s).
+
+**Feature groups.** Each of the 15 testbed features occupies 10 observations: feature f is observations 10f..10f+9.
+Slots 0-4 are 60 ms windows (slot 0 the most recent) and slots 5-9 are 600 ms windows. Five features each are
+observable from IP/UDP headers, need RTP headers, or need sender timestamps (endpoint only):
+
+| Group | Features (index) | Count |
+|---|---|---|
+| IP/UDP headers | receiving rate (0), received packets (1), received bytes (2), packet inter-arrival time (8), packet jitter = inter-arrival standard deviation (9) | 5 |
+| RTP headers | packet loss ratio (10), average lost packets (11), video packet share (12), audio packet share (13), probing packet share (14) | 5 |
+| Sender timestamps (endpoint only) | queuing delay (3), delay (4), minimum seen delay (5), delay ratio (6), delay average-minimum difference (7) | 5 |
+
+The testbed computes these features itself. Without packet data, step 2 can use the five IP/UDP features as given, but
+not the paper's 32 IP/UDP features.
+
+**Run notes.** Reading the 1,500 calls took 6,332 s. The summary step then stopped on a column-name error, after the
+per-call and per-onset files had been written. The tables were rebuilt from those files (`--summary`). No call was
+re-read and no rule was changed. The diagnostics (`--diagnose`) were added after the summary was seen and are
+descriptive only.

@@ -1,0 +1,31 @@
+item,value
+"missing share, tenth 1 of the call",0.7480603837132375
+"missing share, tenth 2 of the call",0.0019199707433029591
+"missing share, tenth 3 of the call",0.0
+"missing share, tenth 4 of the call",0.0
+"missing share, tenth 5 of the call",0.0
+"missing share, tenth 6 of the call",0.0
+"missing share, tenth 7 of the call",0.0
+"missing share, tenth 8 of the call",0.0
+"missing share, tenth 9 of the call",0.0
+"missing share, tenth 10 of the call",0.02712013027683828
+"first labelled second, median",16.0
+"first labelled second, p90",18.0
+"first labelled second, max",31.0
+missing share between first and last labelled second,0.0
+"per-second quality, p1",1.4702042198181153
+"per-second quality, p10",3.7643237113952637
+"per-second quality, p50",4.262777805328369
+"per-second quality, p90",4.370589351654052
+"per-second quality, p99",4.397089691162109
+"onset baseline, median (0.5)",4.223129899072968
+"onset minimum quality, median (0.5)",3.3076750514541544
+"onset minimum quality, p10 (0.5)",1.2172790207652362
+"onset second, median (0.5)",116.0
+"episode seconds, p90 (0.5)",22.0
+"onsets per call with onsets, median (0.5)",1.0
+"onsets per call with onsets, max (0.5)",11.0
+share of onsets in the top 10% of calls with onsets (0.5),0.2711518858307849
+blocks of 100 call numbers,189.0
+blocks with >= 1 onset (0.5),173.0
+"calls per block, median",8.0
