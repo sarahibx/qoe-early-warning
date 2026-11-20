@@ -440,3 +440,65 @@ are noted where they apply.
   inspected) to confirm that the fields exist.
 - **Verdict.** "Use <dataset>" if one meets (a)-(e) with verified fields; "partly" if one meets (a)-(c) but fails (d) or
   (e); otherwise "nothing suitable found". The vcaml real-world captures (U6) are listed as the known reference.
+
+### W1. Thresholds with a guaranteed false-alarm rate (registered before running)
+
+- **Setting.** Random forest, IP/UDP, h = 1; Meet and Teams; budgets b = 2, 5, 10 FA/h. In-application: score store,
+  25 fold-draw combinations per application; calibration calls = the fold's validation calls (training unchanged).
+  Transfer: folds, source models and unlabelled target pool of R3 (target calls outside the test fold).
+- **Loss per call.** Labelled: L_i(λ) = min(FA_i(λ) / hours_i, B) / B with FA_i the call's false alarms (score_call),
+  hours_i its unmasked monitored hours (the FA/h denominator; calls with hours_i = 0 are left out) and B = 60 FA/h.
+  Label-free: the same with A_i(λ) = all alarms and hours_i = monitored hours (seconds >= 10; no label used). This
+  bounds false alarms per monitored hour. The standard FA/h divides by unmasked hours, so it is reported as realised,
+  not as guaranteed. Target α = b / B (1/30, 1/12, 1/6). B and α are fixed here.
+- **Guarantee.** The expected per-call rate (capped at B) on a new exchangeable call, not the pooled rate. Both are
+  reported. Calls are the exchangeable unit.
+- **Candidates.** All distinct monitored scores of the calibration calls, plus +∞ (no alarm). A loss is a step
+  function of λ that changes only at these values.
+- **Monotonicity check (decides the method, per version).** Over every calibration call of every fold and draw, count
+  how often FA_i (or A_i) increases between neighbouring candidates. Never: conformal risk control (CRC), λ̂ = the
+  smallest candidate with (n / (n + 1)) mean_i L_i(λ) + 1 / (n + 1) <= α. Ever: Learn-then-Test (LTT) with
+  fixed-sequence testing from +∞ downwards, Hoeffding-Bentkus p-values for H0: E L(λ) > α, δ = 0.1, λ̂ = the last
+  candidate rejected before the first non-rejection. CRC gives E[L] <= α; LTT gives P(E[L] <= α) >= 1 − δ. The method
+  used is recorded. No feasible candidate other than +∞ means no alarm in that test fold (counted).
+- **Comparisons.** In-application, per b: current threshold (R1 rule: protocol grid, else extended grid, else no
+  alarm), guaranteed-labelled, guaranteed-label-free (validation calls without labels). Transfer, per b: source
+  threshold (R1 rule on the source validation calls), guaranteed-label-free on all unlabelled target calls; R3's
+  rate-matched threshold at b = 10 as a reference.
+- **Reported per version, application and b:** (a) realised test FA/h, pooled and per-call mean (capped at B), five-draw
+  means with profile-level CIs; (b) share of the 25 fold-draw combinations whose pooled test FA/h is <= b (and the
+  same for the per-call mean); (c) share warned >= 3 s, paired difference against the current threshold; folds with no
+  feasible threshold.
+- **Sample size (transfer, label-free).** n_u = 5, 10, 20, 40 unlabelled calls, 20 subsets each (R3 seeds: 7000 +
+  100 x draw + 10 x repeat + fold, repeats 0-3): share of fold-subset combinations with pooled test FA/h <= b, share
+  with no feasible threshold, mean share warned >= 3 s. The conservatism at small n is expected and is reported as is.
+- **Figure.** Realised against target rate per application: current, guaranteed-labelled, guaranteed-label-free
+  (in-application); pooled rate filled, per-call mean open.
+- **Verdict rule.** For each application and b, the guaranteed-labelled threshold "keeps the budget more reliably" if
+  its per-call mean test rate is <= b (point estimate) and its share of fold-draws within budget (pooled) is >= the
+  current threshold's. Worked: all six cells, with a warned-share cost at b = 10 of at most 5 points in both
+  applications. Partly: some cells, or all cells at a larger cost. Did not work: no cell.
+
+### W3. A queue model of the one-second lead (registered before opening the data that tests it)
+
+- **Model and predictions:** `docs/W3_LEAD_MODEL.md` (committed with this plan). Slack S = 100, 200, 400 ms, fixed.
+- **Prediction 1 (MMSys, R2 drops).** Drops with both a delay rise and a quality drop observed (not censored); lead =
+  quality-drop time − delay-rise time; ρ = cap_after / cap_before. Spearman correlation of ρ and lead, 95% CI by
+  call-level bootstrap (B = 2000, seed 12345; drops of a call together). Supported: CI above 0. Not supported: CI
+  includes 0 or lies below 0. Censored drops are counted.
+- **Prediction 4 (MMSys).** Queue term (S − 0.05 s) ρ / (1 − ρ) per drop for each S; median over drops, compared with
+  the measured median lead. Supported: for at least one S the predicted median is within a factor of 3 of the
+  measured median. Secondary: the same with the pre-drop receive rate as R, (S − 0.05)·C2 / (R − C2) for R > C2;
+  the model's predicted delay-rise time t_det = 0.05 ρ / (1 − ρ) against the measured one (descriptive).
+- **Prediction 2 (vcaml, RTP-eligible calls).** T5 method with x = jitter-buffer delay per emitted frame (S1 series,
+  shifted with the label) against the received frame rate: normal range = the call's 5th-95th percentile over the
+  T5 control rows; k_x = consecutive out-of-range rows before the onset (at most 10; a row before the startup, inside
+  an earlier episode, or without a value ends the run); lead = k_jb − k_fps. Supported per application: CI of
+  P(lead > 0) − P(lead < 0) above 0 (profile-level). Event-study curves (−15 to +10 s, median of x / reference, as S2)
+  as a figure. Verdict: supported if in both applications, partly if in one.
+- **Prediction 3 (vcaml).** Mean jitter-buffer delay over seconds −5 to −1 before each onset (>= 3 values), warned
+  (>= 3 s, primary model, fa10) against missed onsets: per draw, mean(warned) − mean(missed); five-draw mean,
+  profile-level CI. Supported per application: CI above 0. Secondary: the reference level (median over −15 to −6),
+  which measures slack before the rise begins.
+- **Verdict per prediction:** supported, not supported, or not testable (with the number behind it). The two
+  datasets are reported separately: the MMSys quality score is not frame rate.
