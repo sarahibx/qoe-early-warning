@@ -41,6 +41,7 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | W5 operator view | `w5_costbenefit_inputs.csv`, `w5_costbenefit_grid.csv`, `w5_alarm_reasons.csv`, `w5_reason_summary.csv`, `w5_reason_stability.csv` | fig11, fig4 (reasons) | `75_operator_value.py` |
 | W6 public dataset search | `w6_dataset_samples.json` | | `71_dataset_samples.py` (reads remote archives) |
 | X1 step 1, real-network Teams feasibility (no model) | `x1_testbed/x1_{sample,calls,onsets,summary,features,diagnostics}.csv`, `x1_meta.json` | | `77_testbed_feasibility.py --run`, `--diagnose` (reads 1,500 remote calls; per-second cache not in git) |
+| X1 step 2, early warning on real-network Teams calls | `x1_testbed/x1_step2_{lag,lag_calls,decline}.csv`, `x1_step2.csv`, `x1_step2_meta.json` | | `78_testbed_warning.py --lag`, `--run`, `--summary` (needs the X1 per-second cache; per-fold parts not in git) |
 | U6 real-world feasibility (no model) | `u6_realworld_feasibility.csv`, `u6_realworld_summary.csv` | | `69_realworld_feasibility.py` (needs the real-world archive, not in `reproduce_final.sh`) |
 
 ## Protocol changes
@@ -72,6 +73,8 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | X1 step 1 plan | pre-registered (27b8020); sample list committed before any label was read (4608169) |
 | X1 summary rebuilt from the saved per-call files after a column-name error; no call re-read, no rule changed | found during the run |
 | X1 diagnostics (missing-second positions, quality scale, onset concentration) | post hoc, descriptive |
+| X1 step 2 plan | pre-registered (3fe3b42); label lag (0 s) committed before any model (d5889d6) |
+| X1 step 2 meta file: bootstrap description corrected to the block bootstrap used; summary rebuilt, no number changed | found during the write-up |
 | Analysis environment reinstalled from `requirements.txt` (temporary-folder cleanup removed its files); all earlier figures regenerate byte for byte | 2026-11-20 |
 | Home directories written as `~` in all provenance files | release preparation; tracked files rewritten by `scrub_paths.py` (paths only) |
 

@@ -117,6 +117,7 @@ for s in inapp cross u4; do "$PY" 76_relative_features.py --setting $s; done   #
 # reproduction: benchmark/make_reference.py.
 # X1 step 1 (77_testbed_feasibility.py --run, then --diagnose) reads 1,500 calls of the MMSys 2024 testbed set
 # remotely (about 1 h 45 min); run by hand. The sample list x1_sample.csv is fixed in git (do not rerun --sample).
+# X1 step 2 (78_testbed_warning.py --lag, --run, --summary) reads the step 1 per-second cache; run by hand after it.
 
 step "R5 publication figures, S4 main LaTeX table"
 "$PY" 59_figures.py

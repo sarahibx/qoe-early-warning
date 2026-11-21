@@ -314,6 +314,7 @@ def summary():
     T.to_csv(OUT / "x1_step2.csv", index=False)
     pd.DataFrame(drows).to_csv(OUT / "x1_step2_decline.csv", index=False)
     F.write_meta(OUT / "x1_step2_meta.json", "X1 step 2", t0, dict(
+        bootstrap=f"block-level (blocks of 100 call numbers; call-level alongside), B = {F.B}, seed {cv.BOOT_SEED}",
         primary_shift_s=S, groups="blocks of 100 consecutive call numbers (folds and primary bootstrap)",
         features=dict(ipudp=20, rtp=25), budgets=list(BUDGETS),
         note="'constants' are the vcaml defaults of final_common; the X1 onset rule is in x1_meta.json"))

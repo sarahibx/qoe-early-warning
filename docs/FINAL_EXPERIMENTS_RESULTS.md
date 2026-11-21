@@ -874,6 +874,15 @@ Plans: `FINAL_EXPERIMENTS_PROTOCOL.md`, section "Round 6". Of Round 5, only V1 w
    video-quality score. W6 rated this set "no" because it lacks packet data. That is still true, and its label is a
    predicted quality score, not a frame rate. It can test real-network warning on the same features, but not the
    paper's frame-rate endpoint or its 32 IP/UDP features.
+10. **Warning holds on real networks (X1 step 2; qualifies the in-lab-only scope).** On 1,500 real-ISP Teams calls, an
+   IP/UDP-analogue model warns 15.8% [11.8, 19.8] of quality-drop onsets >= 3 s ahead at 9.6 FA/h, against 1.7% for
+   random alarms. This is in line with vcaml Teams (12.4%). As in vcaml:
+   - the model beats the byte-rate rule (+10.2 [6.0, 14.4]);
+   - RTP-equivalent features add nothing.
+   The label lag is 0 s, the result moves by at most 1.2 points under ±1 s shifts, and it survives measuring from the
+   decline start (15.3%). Wording for the paper: these data hold 60 ms interval summaries, not raw packets. W6 ruled the
+   set out for that reason; it was reconsidered because U1 showed that per-second counters carry nearly all the warning.
+   The label is a predicted quality score, the network paths are unknown, and the data carry no stated licence.
 
 ## W6. Search for an existing public dataset
 
@@ -1318,3 +1327,98 @@ not the paper's 32 IP/UDP features.
 per-call and per-onset files had been written. The tables were rebuilt from those files (`--summary`). No call was
 re-read and no rule was changed. The diagnostics (`--diagnose`) were added after the summary was seen and are
 descriptive only.
+
+## X1 step 2. Early warning on the real-network Teams calls
+
+**Verdict: worked.** The registered model warns 15.8% [11.8, 19.8] of the 981 onsets at least 3 s ahead, at 9.6 test false alarms/h
+(fa10, h = 1 s, all policies pooled, block bootstrap). Random alarms warn 1.7%, so the difference is +14.1 points
+[10.2, 18.1], which meets the registered rule (block-bootstrap CI above 0 at the primary shift). This is close to the vcaml
+in-lab figures at the same operating point (Teams 12.4% [8.0, 17.4], Meet 16.4% [8.8, 24.9]). The model also beats the
+byte-rate rule by +10.2 points [6.0, 14.4]. RTP-equivalent features add nothing (+0.1 [−0.7, 0.8]). Limits:
+- The label is a predicted quality score (0-5), not a frame rate.
+- The features are 60 ms interval summaries computed by the receiving endpoint, not packets.
+- True network paths are unknown. Blocks of 100 call numbers stand in for them in the folds and the bootstrap.
+- No licence is stated for these data.
+
+Plan: `FINAL_EXPERIMENTS_PROTOCOL.md`, X1 step 2 (3fe3b42). The label lag was committed before any model was fitted
+(d5889d6). Script `v2/78_testbed_warning.py`; outputs in `results/final/x1_testbed/`: `x1_step2_lag.csv`,
+`x1_step2_lag_calls.csv`, `x1_step2.csv` (every condition, group, horizon and budget), `x1_step2_decline.csv`,
+`x1_step2_meta.json`, `x1_step2_log.txt`. All 1,500 step 1 calls, no call re-read. Five fold draws over 189 blocks.
+
+**Label lag (stage A).** Correlation of first differences, quality against receiving rate, pooled over calls: 0.387 at
+lag 0, and between −0.115 and 0.046 at every other lag from −5 to 5 s. Of the 1,500 calls, 1,434 peak at lag 0. L* = 0, so the
+primary analysis uses no shift; the sensitivities are −1 s and +1 s. A lag of 0 means the quality score falls in the
+same second as the receiving rate, at this one-second resolution. It does not separate a delay of the score from a true
+lead of the network, but a shift by it would have changed nothing.
+
+**Primary results** (all policies, 981 onsets, five-draw mean, block bootstrap; call-level CIs are within 0.01 of these)
+
+| Method | h | Warned >= 3 s | Minus random | Recall (any warning) | Test FA/h |
+|---|---|---|---|---|---|
+| **Random forest, IP/UDP (20 features)** | **1** | **15.8% [11.8, 19.8]** | **+14.1 [10.2, 18.1]** | 23.0% | 9.6 [7.7, 11.4] |
+| Random forest, IP/UDP + RTP-equivalent (25) | 1 | 15.9% [11.9, 19.9] | +14.2 [10.3, 18.1] | 23.8% | 9.5 |
+| Byte-rate rule | 1 | 5.6% [4.3, 6.9] | | 8.5% | 8.7 |
+| Random alarms | 1 | 1.7% [1.3, 2.0] | | 2.3% | 7.9 |
+| Random forest, IP/UDP | 3 | 15.3% [11.6, 19.1] | +13.6 [9.9, 17.3] | 17.6% | 9.6 |
+| Random forest, IP/UDP | 5 | 12.6% [9.4, 15.8] | +11.1 [7.9, 14.3] | 12.6% | 9.5 |
+
+Paired differences, h = 1:
+- Random forest minus the byte-rate rule: +10.2 [6.0, 14.4].
+- RTP minus IP/UDP: +0.1 [−0.7, 0.8] at h = 1 and +0.1 at h = 3. At h = 5 it is −0.7 [−1.5, 0.0], also no gain.
+
+Other budgets at h = 1:
+- fa5: 10.4% [7.5, 13.5] at 4.8 FA/h.
+- fa20: 18.2% [13.9, 22.5] at 12.7 FA/h. The fa20 threshold was set on validation calls, but the test rate stayed below 20 FA/h.
+
+The five draws give 14.7-17.0%. Random alarms fired at a lower test rate (7.9 FA/h) than the model (9.6). This does not
+explain the gap: scaled to the model's rate, random alarms would warn about 2%.
+
+**Per policy** (IP/UDP, h = 1, fa10; models trained on all policies; block bootstrap within the policy)
+
+| Policy | Calls | Onsets | Warned >= 3 s | Minus random | Minus byte-rate rule | Test FA/h |
+|---|---|---|---|---|---|---|
+| v0 | 363 | 231 | 17.1% [10.2, 23.9] | +15.3 [8.7, 21.7] | +10.6 [3.9, 17.4] | 10.7 |
+| v1 (the paper's best-performing policy) | 373 | 170 | 9.6% [4.0, 15.2] | +8.1 [2.7, 13.4] | +5.6 [−0.1, 11.1] | 7.4 |
+| v2 | 215 | 156 | 24.9% [12.9, 36.6] | +23.3 [11.5, 34.7] | +19.7 [5.8, 32.4] | 8.4 |
+| v3 | 190 | 200 | 14.9% [6.9, 23.1] | +13.0 [5.0, 20.9] | +6.8 [−1.1, 14.8] | 10.3 |
+| v4 | 194 | 125 | 13.3% [3.7, 24.4] | +12.2 [2.2, 23.4] | +9.3 [−0.3, 20.8] | 8.2 |
+| v5 | 165 | 99 | 13.7% [5.4, 21.0] | +11.9 [3.2, 19.2] | +9.7 [0.9, 16.4] | 14.8 |
+
+Every policy is above random alarms. v1, the policy the challenge paper ranks best, is the hardest to warn on (9.6%).
+The challenge documents do not say which ID is the stock WebRTC estimator, so that group could not be formed.
+
+**Negative control and sensitivities** (IP/UDP, h = 1, fa10)
+
+| Condition | Onsets | Warned >= 3 s | Minus random | Test FA/h |
+|---|---|---|---|---|
+| Primary (shift 0, drop 0.5) | 981 | 15.8% [11.8, 19.8] | +14.1 [10.2, 18.1] | 9.6 |
+| Shuffled-label forest (onsets permuted across training calls) | 981 | 2.5% [2.0, 3.0] | +0.9 [0.3, 1.4] | 8.7 |
+| Label shift −1 s (label later) | 979 | 17.0% [13.0, 20.9] | +15.2 [11.3, 19.1] | 9.6 |
+| Label shift +1 s (label earlier) | 981 | 15.4% [11.5, 19.2] | +13.8 [10.0, 17.6] | 9.5 |
+| Drop 1.0 (larger drops) | 289 | 24.4% [19.4, 29.4] | +23.2 [17.8, 28.3] | 9.6 |
+
+What the sensitivities show:
+- **Shuffled labels:** they remove almost all the warning. A residual 0.9 points over random alarms remains, against 14.1 for the model.
+- **Label shift:** moving the label by a second either way changes the warned share by at most 1.2 points.
+- **Larger drops:** they are warned more often (24.4%). At the 1.0 drop, recall at any lead is 46%.
+
+**Decline start (T4 analogue)** (h = 1, fa10; share of all onsets credited with warning before the first second below
+baseline − 0.25)
+
+| Method | >= 0 s before decline | >= 1 s | >= 3 s | (>= 3 s before onset) |
+|---|---|---|---|---|
+| Random forest, IP/UDP | 21.6% [17.1, 26.2] | 19.6% [15.3, 24.0] | 15.3% [11.4, 19.2] | 15.8% |
+| Random forest, IP/UDP + RTP | 22.2% [17.5, 26.7] | 19.8% [15.4, 24.2] | 15.2% [11.2, 19.1] | 15.9% |
+| Byte-rate rule | 7.6% [6.0, 9.3] | 6.8% [5.3, 8.5] | 5.5% [4.3, 6.9] | 5.6% |
+| Random alarms | 2.3% [1.9, 2.7] | 2.0% [1.6, 2.3] | 1.5% [1.1, 1.8] | 1.7% |
+
+Measured from the first dip of 0.25 below baseline instead of the onset, the >= 3 s share falls by only 0.5 points (15.8%
+to 15.3%). Most onsets have no slow decline before them (58% abrupt, step 1), so the warning is not an artefact of a
+smoothed label.
+
+**Not run (as registered).** Training on vcaml Teams and testing here was skipped, because the per-second packet and byte
+counts are not defined identically in the two datasets.
+
+**Run notes.** Stage A took 5 s. The models took 13,509 s: primary 8,354 s, shuffled 1,435 s, drop 1.0 1,045 s,
+shifts 2,675 s. After the first summary, the meta file's bootstrap description was corrected from the vcaml default
+("profile-level") to the block bootstrap actually used, and the summary was rebuilt. No number changed.
