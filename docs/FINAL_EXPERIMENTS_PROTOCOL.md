@@ -718,3 +718,56 @@ fixed before any feature, label lag or score is computed.
 - **Limits stated in the write-up.** The label is a predicted quality score (0-5), not frame rate; the data are 60 ms
   interval summaries, not packets (the paper's 32 IP/UDP features cannot be built); true network paths are unknown;
   no licence is stated for these data.
+
+## Round 8: analyses prompted by an external review of the paper draft (written 2026-11-21, before running)
+
+All three are **post hoc**: they were added after every result above had been seen, because a reviewer of the paper
+draft asked for them. They are reported as such and change no registered verdict. Common settings unless stated: random
+forest with the main settings, IP/UDP, h = 1; the stored scores and folds of `42_score_store.py` (vcaml Meet and Teams)
+and of X1 step 2 (testbed); five draws; vcaml intervals from the profile-level bootstrap and testbed intervals from the
+block bootstrap (B = 2000, seed 12345) of the five-draw mean, paired across methods.
+
+### Y1. Comparison at matched realised false-alarm rates (retrospective)
+
+- **Why.** Thresholds set on validation calls for the same budget reach different test FA/h for different methods
+  (Meet: 9.9 for the model, 3.9 for the byte-rate rule, 5.1 for random alarms), so the main comparison mixes ranking
+  with calibration.
+- **Methods.** vcaml: random forest IP/UDP and IP/UDP + RTP, byte-rate rule, random alarms (stored test scores).
+  Testbed: random forest IP/UDP, byte-rate rule, random alarms. The testbed scores were not saved by X1 step 2; they are
+  rebuilt with its code (same calls, folds, seeds, random scores and models). Check, asserted: the rebuilt fa10
+  per-call results equal the saved X1 step 2 parts exactly. If not, the testbed part is not reported.
+- **Operating point.** Per draw and method, one threshold over the pooled test scores of the five test folds. Candidates
+  are the distinct values of the pooled monitored test scores at quantile levels 1 - 10^-x, x = 0.5, 0.52, ..., 5.5.
+  share_at(b) is the largest share of onsets warned >= 3 s among candidates whose pooled test FA/h (the paper's
+  definition) is <= b, for b in {2, 5, 10}. It is recomputed inside every bootstrap resample. The thresholds use test
+  labels, so these are oracle operating points: they compare rankings at an equal realised rate and are not deployable.
+- **Comparisons.** Model - random alarms, model - byte-rate rule, and (vcaml) RTP - IP/UDP, at each b.
+- **Verdict rule.** Worked: model - random alarms has a 95% CI above 0 at every b in all three datasets. Partly: in some
+  cells. Did not work: in none. The rule and RTP comparisons are reported as estimates with CIs.
+
+### Y2. Alarm accounting and the end of a call (descriptive)
+
+- **At the primary point (fa10)**, for the four vcaml methods and the three testbed methods (testbed from the saved X1
+  step 2 parts), the following.
+  - Rates per monitored hour (every second after the 10 s startup): all alarms; all unmatched alarms (including those
+    inside degraded episodes and in seconds without a label); alarms during degradation.
+  - The false alarms per unmasked hour as reported.
+  - Precision three ways: credited / (credited + false) as reported; credited / all alarms; credited with >= 3 s
+    delivered warning / all alarms.
+- **End of a call.** The share of false alarms raised in the last 11 s (WMAX + 1) of their call, whose credit window
+  runs past the end of the data, next to the share of unmasked monitored time in those seconds. Also the FA/h with
+  those seconds removed from both numerator and denominator.
+- **Verdict.** Worked if computed for every cell (descriptive; no decision rule).
+
+### Y3. Call-age baseline
+
+- **Model.** The random forest (main settings) with one input, the elapsed seconds since the call's first labelled
+  second (row index s). Same training rows, targets, folds, fa10 threshold rule and scoring as the primary model, in
+  vcaml Meet and Teams and on the testbed.
+- **Comparisons.** Model (IP/UDP) - call age; call age - random alarms.
+- **Verdict rule.** Worked (the warning is not explained by call age): model - call age has a 95% CI above 0 in Meet,
+  Teams and the testbed. Partly: in one or two. Did not work: in none.
+
+**Script.** `v2/82_review_analyses.py` (`--testbed` rebuilds the testbed scores and fits the call-age models there;
+`--vcaml` fits the call-age models on vcaml; `--summary` writes `results/final/y1_matched_rate.csv`,
+`y2_alarm_accounting.csv` and `y3_call_age.csv`, with `_meta.json`).
