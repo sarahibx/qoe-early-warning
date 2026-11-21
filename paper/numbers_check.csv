@@ -1,4 +1,11 @@
 macro,value,ci,source,claims_doc,claims_doc_ci,match
+lenMeet,38.0,,vcaml label grid (median s; feature cache),38,,True
+lenMeetLo,37.0,,vcaml label grid (10th percentile s),,,
+lenMeetHi,38.0,,vcaml label grid (90th percentile s),,,
+lenTeams,56.0,,vcaml label grid (median s; feature cache),56,,True
+lenTeamsLo,49.0,,vcaml label grid (10th percentile s),,,
+lenTeamsHi,63.0,,vcaml label grid (90th percentile s),,,
+tbLagOtherMax,0.11,,x1_testbed/x1_step2_lag.csv,0.12,,True
 cooldown,5.0,,qoe_common.py COOLDOWN_S (s),5,,True
 wmax,10.0,,qoe_common.py WMAX (s),10,,True
 wmaxPlusOne,11.0,,qoe_common.py WMAX + 1 (s),11,,True

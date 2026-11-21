@@ -489,7 +489,21 @@ def feature_counts():
     put("tbFeatRTP", intg(meta["features"]["rtp"]), "x1_testbed/x1_step2_meta.json", 25)
 
 
+def lengths():
+    """Call lengths of the analysed vcaml calls (seconds on the label grid; needs the feature cache, QOE_CACHE)."""
+    import final_common as F
+    for app, A in APP.items():
+        base, cids = F.load_base(app)
+        n = np.array([base[c]["n"] for c in cids], float)
+        put(f"len{A}", num(np.median(n), 0), "vcaml label grid (median s; feature cache)", 38 if app == "meet" else 56)
+        put(f"len{A}Lo", num(np.percentile(n, 10), 0), "vcaml label grid (10th percentile s)")
+        put(f"len{A}Hi", num(np.percentile(n, 90), 0), "vcaml label grid (90th percentile s)")
+    lag = pd.read_csv(FN / "x1_testbed" / "x1_step2_lag.csv")
+    put("tbLagOtherMax", num(lag[lag.lag_s != 0]["corr"].abs().max(), 2), "x1_testbed/x1_step2_lag.csv", 0.12)
+
+
 def main():
+    lengths()
     constants()
     vcaml()
     testbed()

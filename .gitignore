@@ -33,3 +33,4 @@ paper/*.synctex.gz
 paper/*.fls
 paper/*.fdb_latexmk
 paper/main.pdf
+paper/figures/preview/

@@ -44,7 +44,8 @@ def main():
     body = re.sub(r"\\[A-Za-z]+", " ", body)                       # drop all macros (their values are generated)
     for m in re.finditer(r"(?<![\w.])(\d[\d.,]*)\s*(\\?%|(?:\\,)?\s*FA/h|(?:\\,)?\s*pp\b)", body):
         ctx = body[m.start():m.end() + 4]
-        if re.match(r"(95|90)\s*\\?%\s*C", ctx):
+        ctx = body[m.start():m.end() + 14]
+        if re.match(r"(95|90)\s*\\?%\s*(CI|[Cc]onfidence)", ctx):
             continue
         bad.append(f"hand-typed number: '{body[max(0, m.start() - 30):m.end() + 10].strip()}'")
 
