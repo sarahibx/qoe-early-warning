@@ -1,0 +1,397 @@
+% Round 7 paper: OUTLINE (checkpoint 1). Headings, planned content per subsection with the claims it uses
+% (C<n> = claim n of the claims doc), figure and table placeholders with planned captions, Table II and Table III
+% built from numbers.tex. No prose yet. Every number is a macro from numbers.tex (v2/79_paper_numbers.py).
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hyphens]{url}
+\input{numbers}
+
+% outline-only helpers (removed when prose is written)
+\newcommand{\claims}[1]{\textcolor{gray}{\textsf{[#1]}}}
+\newcommand{\placeholder}[2]{\fbox{\parbox[c][#2][c]{0.95\linewidth}{\centering\small\textsf{#1}}}}
+\newcommand{\todo}[1]{\textcolor{red}{\textsf{[TODO: #1]}}}
+\newcommand{\pp}{\,pp}
+\newcommand{\fah}{\,FA/h}
+
+\begin{document}
+
+\title{Early Warning of Video-Conferencing Quality Drops from Encrypted Network Traffic}
+
+\author{\IEEEauthorblockN{[team names]}
+\IEEEauthorblockA{[affiliation]\\
+[email]}}
+
+\maketitle
+
+\begin{abstract}
+\textbf{[Outline; written last, at most about 200 words, no citations, acronyms defined.]}
+Problem: warn before users notice a frame-rate drop, from encrypted traffic only. Approach: a passive observer of
+Internet Protocol (IP) and User Datagram Protocol (UDP) headers, pre-registered evaluation, two datasets.
+Headline numbers \claims{C1, C3, C17, C27}: \warnMeet\% (Meet) and \warnTeams\% (Teams) of onsets warned at least
+\warnLead\,s ahead at about \primaryBudget\ false alarms per hour (FA/h), against \warnMeetRandom\% and \warnTeamsRandom\% for random
+alarms; \declineMeet\% and \declineTeams\% before visible degradation; per-second counters suffice; \tbWarn\% on
+\tbCalls\ real-network Teams calls. Main limit: the warning is modest, and models do not transfer between
+applications without recalibration.
+\end{abstract}
+
+\begin{IEEEkeywords}
+video conferencing, quality of experience, encrypted traffic analysis, early warning, WebRTC, network measurement
+\end{IEEEkeywords}
+
+% ======================================================================================================== I
+\section{Introduction}
+\begin{itemize}
+\item Motivation: operators want a warning \emph{before} users notice a quality drop, so they can act (reroute,
+  reprioritise). Encryption (SRTP \cite{rfc3711}) hides application metrics; only IP/UDP and, at most, RTP
+  headers \cite{rfc3550} are visible.
+\item Gap: prior work estimates the present state from encrypted traffic \cite{sharma2023vcaml,michel2022zoom,sidorov2025sensors}
+  or forecasts from RTP flows (0.5\,s ahead \cite{song2024concurrent,song2026one}) or from client telemetry
+  \cite{gurses2026transport,yan2018freezing} \todo{confirm their horizons from the papers};
+  none that we found evaluates warning several seconds ahead from IP/UDP headers alone, with false-alarm budgets.
+\item Contributions, each with its key number:
+  (1) a pre-registered evaluation of early warning: \warnMeet\% / \warnTeams\% warned $\geq$\warnLead\,s ahead at about
+  \primaryBudget\fah, over \ratioRandomMin\ times random alarms \claims{C1};
+  (2) \declineMeet\% / \declineTeams\% warned before the video visibly degrades \claims{C3};
+  (3) per-second packet and byte counters carry the warning; sampling destroys it \claims{C17};
+  (4) replication on \tbCalls\ real-network Teams calls (\tbWarn\%) \claims{C27};
+  (5) label-free threshold calibration across applications (\transferMeet\% $\rightarrow$ \labelFreeMeet\% in Meet)
+  \claims{C11}.
+\item Main limit in one sentence: the warning is modest and does not transfer between applications or throughput
+  ranges without recalibration.
+\end{itemize}
+
+% ======================================================================================================= II
+\section{Background and Related Work}
+\begin{itemize}
+\item What the network sees: SRTP encrypts payloads but leaves RTP headers in clear \cite{rfc3550,rfc3711}; an
+  IP/UDP observer sees only sizes and timing. Applications differ in architecture and adaptation \cite{chang2022tale}.
+\item QoE estimation from encrypted traffic (present state): Zoom passive measurement \cite{michel2022zoom}; WebRTC
+  frame rate from IP/UDP headers for Meet, Teams and Webex \cite{sharma2023vcaml}; Zoom QoE from packet features
+  \cite{sidorov2025sensors}. \todo{add candidates from the 2024--2026 search once approved (REFERENCES\_STATUS.md)}
+\item Short-horizon forecasting: freezes on WiFi \cite{yan2018freezing}; transport-aware freeze prediction from client
+  telemetry \cite{gurses2026transport}; QoS of RTP flows 0.5\,s ahead \cite{song2024concurrent,song2026one}.
+\item Datasets: vcaml \cite{sharma2023vcaml,vcamlrepo}; MMSys 2024 challenge, emulated and testbed
+  \cite{khairy2024mmsys,mmsysrepo}; Domino, commercial 5G with packet traces and frame rate \cite{yi2025domino};
+  Purdue \todo{only if permission is confirmed}. Wording (Round 6): no public real-network dataset with packet traces
+  and frame-rate labels for Meet or Teams \emph{that we found}.
+\item End: how our task differs (horizon of seconds, IP/UDP only, false-alarm budget, onset-level scoring, transfer);
+  summarised in Table~\ref{tab:related}.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Prior work on video-conferencing quality from network traffic. Look at the last two columns: no prior study
+predicts seconds ahead from IP/UDP headers alone with a false-alarm budget.}
+\label{tab:related}
+\centering
+\placeholder{Table I placeholder: study, applications, observer (IP/UDP, RTP, client), target (present state or
+horizon), dataset, false-alarm budget. Built from slide~6 \todo{slide 6 is not in the repository; please add it},
+updated with Gurses et al.\ and the new datasets.}{3.2cm}
+\end{table}
+
+% ====================================================================================================== III
+\section{Problem Formulation}
+\begin{itemize}
+\item Observer and the two visibility levels: IP/UDP observer (\featIPUDP\ features: sizes, counts, inter-arrival
+  timing per second) and RTP observer (plus \featRTP\ RTP-header features); per-second counters as a third,
+  operator-realistic view (Section~\ref{sec:observer}). See Fig.~\ref{fig:observer}.
+\item Onset: the received frame rate $f_t$ falls to at most \onsetKeepPct\% of its baseline $b_t$ for at least
+  \persist\,s,
+  \begin{equation}
+    f_u \le 0.\onsetKeepPct\, b_t \quad \text{for } u = t, \dots, t + \persist - 1, \label{eq:onset}
+  \end{equation}
+  with $b_t$ the median of the last \baseWin\ non-degraded seconds (at least \baseFloorFps\,fps); the first
+  \startup\,s of a call are ignored. \todo{define every symbol right after the equation in the prose}
+\item What an alarm claims: an alarm at the end of second $s$ claims an onset within $h$ to \wmax\,s. It is credited
+  to onset $t$ if
+  \begin{equation}
+    s + h + 1 \le t \le s + \wmaxPlusOne, \label{eq:credit}
+  \end{equation}
+  one alarm per onset, \cooldown\,s cooldown after an alarm.
+\item Lead time from alarm emission, with processing time $p = \procTime$\,s:
+  \begin{equation}
+    \ell = t - s - 1 - p. \label{eq:lead}
+  \end{equation}
+\item Metrics: warned share ($\ell \ge \warnLead$\,s), false alarms per monitored hour (FA/h), precision.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\placeholder{Fig.~1 placeholder (one column, 3.5\,in): observer position on the path, what each visibility level
+sees, and a timeline with alarm at $s$, credit window (\ref{eq:credit}), onset at $t$ and lead time (\ref{eq:lead}).}{4cm}
+\caption{Observer and scoring timeline. An alarm at the end of second $s$ is credited only if the onset starts
+between $h+1$ and \wmaxPlusOne\,s later; its lead time is measured from the moment it is issued.}
+\label{fig:observer}
+\end{figure}
+
+% ======================================================================================================= IV
+\section{Datasets}
+\begin{itemize}
+\item vcaml in-lab \cite{sharma2023vcaml,vcamlrepo}: Meet, Teams, Webex under emulated impairment profiles;
+  per-second WebRTC statistics give the received frame rate; label shift +\labelShift\,s (alignment). Webex is
+  descriptive (\onsetsWebex\ onsets in \callsWithOnsetWebex\ calls).
+\item MMSys 2024 testbed \cite{khairy2024mmsys,mmsysrepo}: \tbCalls\ sampled real-network Teams calls; label is a
+  \emph{predicted} video-quality score; senders ran \tbPolicies\ challenge bandwidth estimators (sender policies),
+  not stock Teams; network paths unknown; data are \tbStep\,ms interval summaries, not packets. Onset: drop of
+  \tbDrop\ below baseline; label lag \tbLag\,s.
+\item MMSys 2024 emulated \cite{khairy2024mmsys}: true capacity known; used only for the observation-limit analysis
+  (\capDrops\ sudden drops in \capDropCalls\ of \capSample\ sampled calls).
+\item Label construction and alignment per dataset (Table~\ref{tab:datasets}) \todo{call lengths for vcaml from the cache}.
+\end{itemize}
+
+\begin{table}[t]
+\caption{Datasets. Compare the label column: only vcaml measures the frame rate; the testbed label is a predicted
+quality score.}
+\label{tab:datasets}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrll@{}}
+\toprule
+Dataset & App & Calls & Onsets (calls) & Label & Use \\
+\midrule
+vcaml in-lab & Meet & \callsMeet & \onsetsMeet\ (\callsWithOnsetMeet) & frame rate & main \\
+vcaml in-lab & Teams & \callsTeams & \onsetsTeams\ (\callsWithOnsetTeams) & frame rate & main \\
+vcaml in-lab & Webex & \callsWebex & \onsetsWebex\ (\callsWithOnsetWebex) & frame rate & descriptive \\
+MMSys testbed & Teams & \tbCalls & \tbOnsets\ (\tbCallsWithOnset) & pred.\ quality & replication \\
+MMSys emulated & Teams & \capSample & \capDrops\ drops (\capDropCalls) & pred.\ quality & obs.\ limit \\
+\bottomrule
+\end{tabular}
+\\[2pt]\todo{add call length and network type columns}
+\end{table}
+
+% ======================================================================================================== V
+\section{Method}
+\begin{itemize}
+\item Features: \featIPUDP\ IP/UDP features with causal history (rolling means, slopes, relative change); RTP
+  observer adds \featRTP; testbed: \tbFeatIPUDP\ (5 IP/UDP counters with the same history transforms) and
+  \tbFeatRTP\ (plus 5 RTP-equivalent counters).
+\item Models with fixed settings: random forest (\rfTrees\ trees, minimum leaf \rfLeaf) \cite{breiman2001rf,pedregosa2011sklearn};
+  logistic regression and gradient boosting as other families; GRU \cite{cho2014gru} and CUSUM \cite{page1954cusum}
+  as temporal baselines.
+\item Thresholds: labelled (validation calls, budgets \budgetLow--\budgetHigh\fah); label-free (matched alarm rate on unlabelled
+  traffic; out-of-bag training scores); guaranteed thresholds \cite{angelopoulos2022crc,angelopoulos2025ltt}.
+\item Baselines and controls: random alarms at the same rate; byte-rate rule; shuffled-label model; onset shifts.
+\item Folds and bootstrap: \folds\ grouped folds, \draws\ draws; profile-level bootstrap ($B = \bootB$; each call has
+  its own profile within an application); testbed: blocks of \tbBlock\ call numbers; equivalence by TOST
+  \cite{schuirmann1987tost}; Holm correction \todo{Holm reference not yet verified}.
+\item Pre-registration (say once): every analysis plan was committed to the repository before it ran; post hoc
+  analyses are marked as such.
+\end{itemize}
+
+% ======================================================================================================= VI
+\section{Results}
+
+\subsection{Warning above chance}
+\label{sec:above}
+\begin{itemize}
+\item Primary result \claims{C1}: \warnMeet\%~\warnMeetCI\ (Meet) and \warnTeams\%~\warnTeamsCI\ (Teams) vs
+  \warnMeetRandom\% / \warnTeamsRandom\% random, at a mean of about \primaryBudget\fah\ across test folds (\faMeet\ and
+  \faTeams\fah); test folds exceeded \primaryBudget\fah\ in \foldsOverBudgetMeet\% (Meet) and \foldsOverBudgetTeams\% (Teams)
+  of cases, up to \foldMaxFAMeet\fah\ (Round 6 correction). All three model families above chance; shuffled labels
+  at chance (\shuffledMeet\% / \shuffledTeams\%). See Table~\ref{tab:main}.
+\item Operating curve and horizons \claims{C2}: \lowMeetBudgetTwo\%~\lowMeetBudgetTwoCI\ Meet at
+  \lowMeetBudgetTwoFA\fah; \lowTeamsBudgetOne\%~\lowTeamsBudgetOneCI\ Teams at \lowTeamsBudgetOneFA\fah\ and
+  \lowTeamsBudgetTwo\%~\lowTeamsBudgetTwoCI\ at \lowTeamsBudgetTwoFA\fah; $h = 5$\,s gives \warnMeetHFive\% /
+  \warnTeamsHFive\%. \budgetLow\fah\ cannot be verified on under an hour of validation time. Fig.~\ref{fig:curve}.
+\item Decline start \claims{C3}: \declineMeet\%~\declineMeetCI\ (Meet) and \declineTeams\%~\declineTeamsCI\
+  (Teams) warned $\geq$\warnLead\,s before the frame rate first drops below \declineFracPct\% of baseline; \abruptTeams\% of Teams onsets
+  are abrupt.
+\item Webex (descriptive, one sentence): \warnWebex\% of \onsetsWebex\ onsets.
+\end{itemize}
+
+\begin{table*}[t]
+\caption{Onsets warned at least \warnLead\,s ahead (\%, 95\% CI) and false alarms per hour on held-out calls, lab and real
+network side by side ($h = 1$\,s, threshold for \primaryBudget\,FA/h on validation calls). Compare each observer with random
+alarms in the same column, and the lab Teams column with the real-network column.}
+\label{tab:main}
+\centering
+\small
+\begin{tabular}{@{}lcrcrcr@{}}
+\toprule
+ & \multicolumn{2}{c}{Meet, lab (vcaml)} & \multicolumn{2}{c}{Teams, lab (vcaml)} & \multicolumn{2}{c}{Teams, real network (testbed)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Observer or method & Warned $\geq$\warnLead\,s & FA/h & Warned $\geq$\warnLead\,s & FA/h & Warned $\geq$\warnLead\,s & FA/h \\
+\midrule
+IP/UDP observer (random forest) & \warnMeet\ \warnMeetCI & \faMeet & \warnTeams\ \warnTeamsCI & \faTeams & \tbWarn\ \tbWarnCI & \tbFA \\
+RTP observer (random forest) & \warnMeetRTP\ \warnMeetRTPCI & \faMeetRTP & \warnTeamsRTP\ \warnTeamsRTPCI & \faTeamsRTP & \tbWarnRTP\ \tbWarnRTPCI & \tbFARTP \\
+Byte-rate rule & \warnMeetRule\ \warnMeetRuleCI & \faMeetRule & \warnTeamsRule\ \warnTeamsRuleCI & \faTeamsRule & \tbWarnRule\ \tbWarnRuleCI & \tbFARule \\
+Random alarms & \warnMeetRandom\ \warnMeetRandomCI & \faMeetRandom & \warnTeamsRandom\ \warnTeamsRandomCI & \faTeamsRandom & \tbWarnRandom\ \tbWarnRandomCI & \tbFARandom \\
+\midrule
+\multicolumn{7}{@{}l}{Webex, lab (descriptive, \onsetsWebex\ onsets): IP/UDP observer \warnWebex\% at \faWebex\,FA/h} \\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize Lab: profile-level bootstrap; real network: block bootstrap (\tbBlock\ consecutive call numbers).
+Real-network observers use \tbFeatIPUDP\ and \tbFeatRTP\ features (five counters each plus history), not the lab's
+\featIPUDP\ and \featIPUDP{}+\featRTP.
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\placeholder{Fig.~2 placeholder (one column): operating curve, warned share vs test FA/h for budgets \budgetLow--\budgetHigh, Meet
+and Teams, model vs random and byte-rate rule (from fig1\_operating\_curve, resized).}{4.2cm}
+\caption{Operating curve. The warned share falls with the false-alarm budget but stays above random alarms at every
+reachable budget.}
+\label{fig:curve}
+\end{figure}
+
+\subsection{Real-network replication}
+\label{sec:real}
+\begin{itemize}
+\item \claims{C27} \tbWarn\%~\tbWarnCI\ of \tbOnsets\ onsets warned $\geq$\warnLead\,s ahead at \tbFA\fah\ vs
+  \tbWarnRandom\% random (\tbMinusRandom\pp~\tbMinusRandomCI); call-level CI \tbWarnCallCI. Always state: predicted
+  quality score, challenge sender policies, unknown network paths.
+\item Per policy: every sender policy above chance (\tbPolicyMin--\tbPolicyMax\%); the best-performing policy is the
+  hardest (\tbWarnPolicyB\%).
+\item Label-lag and decline checks: lag \tbLag\,s (correlation \tbLagCorr; \tbLagCallsAtZero\ of \tbCalls\ calls peak
+  at 0); $\pm$1\,s shifts change the share by at most \tbShiftMaxChange\pp; \tbDecline\%~\tbDeclineCI\ warned
+  $\geq$\warnLead\,s before the first quality dip; shuffled labels \tbShuffled\%.
+\item \claims{C28} beats the byte-rate rule by \tbMinusByte\pp~\tbMinusByteCI, whereas lab Teams H2 was
+  inconclusive; \claims{C29} RTP-equivalent features add \tbRTPMinusIPUDP\pp~\tbRTPMinusIPUDPCI.
+\end{itemize}
+
+\subsection{What the observer needs to see}
+\label{sec:observer}
+\begin{itemize}
+\item \claims{C17} Per-second counters (\countersFeatures\ inputs) match the full capture: \countersMeet\%
+  (\countersMinusMeet\pp~\countersMinusMeetCI) Meet, \countersTeams\% (\countersMinusTeams\pp~\countersMinusTeamsCI)
+  Teams; 1-in-10 sampling: \sampleTenMeet\% / \sampleTenTeams\%; 1-in-100: \sampleHundredMeet\% /
+  \sampleHundredTeams\%. Counters must be exported every second. Table~\ref{tab:visibility}.
+\item \claims{C6, C18} RTP: registered test null (Meet \hThreeMeet\pp~\hThreeMeetCI, Teams \hThreeTeams\pp~\hThreeTeamsCI);
+  equivalence for Teams within \equivMargin\pp\ (90\% CI \equivTeamsCI, $p = \equivTeamsP$); Meet inconclusive
+  (90\% CI \equivMeetCI); gradient boosting gains \hThreeMeetHgb\pp\ in Meet (exploratory).
+\item \claims{C5} H2: model beats the byte-rate rule in Meet (\hTwoMeet\pp~\hTwoMeetCI); Teams not established
+  (\hTwoTeams\pp~\hTwoTeamsCI); report with C28.
+\end{itemize}
+
+\begin{table}[t]
+\caption{What the observer needs to see (warned $\geq$\warnLead\,s, \%, \primaryBudget\,FA/h). Per-second counters lose nothing; packet
+sampling loses most of the warning.}
+\label{tab:visibility}
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+View & Meet & Teams \\
+\midrule
+Full capture, IP/UDP (\featIPUDP) & \warnMeet & \warnTeams \\
+Per-second counters (\countersFeatures) & \countersMeet & \countersTeams \\
+1-in-10 packet sampling & \sampleTenMeet & \sampleTenTeams \\
+1-in-100 packet sampling & \sampleHundredMeet & \sampleHundredTeams \\
+Full capture + RTP (\featIPUDP{}+\featRTP) & \warnMeetRTP & \warnTeamsRTP \\
+\bottomrule
+\end{tabular}
+\\[2pt]\todo{add CIs and the timestamp-resolution rows}
+\end{table}
+
+\subsection{Why warning is limited}
+\label{sec:limited}
+\begin{itemize}
+\item \claims{C4} Traffic shifts before onsets on average (inter-arrival std +\hOneMeet\,ms~\hOneMeetCI\ Meet,
+  +\hOneTeams\,ms~\hOneTeamsCI\ Teams; byte rate departs \eventTeamsBytes\,s before Teams onsets), but individual
+  onsets show no reliable ordering; Teams interval includes 0 under the throughput-clustered bootstrap
+  (\hOneTeamsThroughputCI). Fig.~\ref{fig:event}.
+\item \claims{C23} Receiver jitter-buffer delay rises before the frame-rate drop; a queueing model explains the order
+  but not the one-second timing (Round 6 correction: the lead is not attributed to the queue).
+\item \claims{C14} Privileged receiver statistics (\featReceiver): \receiverMeet\%~\receiverMeetCI\ Meet,
+  \receiverTeams\%~\receiverTeamsCI\ Teams; adding IP/UDP helps only in Meet (\receiverPlusIPUDPMinusMeet\pp).
+\item \claims{C7, C8} Richer models extract no more: GRU \gruMinusMeet\ / \gruMinusTeams\pp, CUSUM at chance, 5\,s
+  history as good as 11\,s; rate and timing families carry the signal (removing one costs at most
+  \ablationMaxLoss\pp). Wording: ``consistent with a limit in the signal'' (claims doc, C7).
+\item \claims{C15} Meet and Teams degrade differently (exploratory): Meet keeps resolution through \heightHeldMeet\%
+  of onsets; Teams lowers it before \heightLoweredTeams\%.
+\item \claims{C12} Observation limit on sudden capacity drops (emulated): delay rise \capDropDelay\,s, receive-rate
+  fall \capDropRate\,s, quality drop \capDropQuality\,s~\capDropQualityCI; lead $\geq$\warnLead\,s in \capDropLeadThree\%
+  (descriptive). Fig.~\ref{fig:capdrop}.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\placeholder{Fig.~3 placeholder (one or two columns): event study, median feature ratio vs seconds to onset with
+CIs, Meet and Teams (from fig2\_event\_study, resized).}{4.2cm}
+\caption{Average traffic around onsets. Byte rate and inter-arrival variability shift seconds before the average
+onset, but this average does not imply that traffic moves first for each onset.}
+\label{fig:event}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\placeholder{Fig.~4 placeholder (one column): timeline of one sudden capacity drop in the emulated set: capacity,
+queuing delay, receive rate and predicted quality, with the median reaction times marked \todo{new figure from
+R2 data}.}{4.2cm}
+\caption{A sudden capacity drop. Network signals react within \capDropDelay\,s; predicted video quality follows after \capDropQuality\,s.}
+\label{fig:capdrop}
+\end{figure}
+
+\subsection{Transfer and calibration}
+\label{sec:transfer}
+\begin{itemize}
+\item \claims{C11} Transfer fails (\transferMeet\% / \transferTeams\%); label-free threshold recovers
+  \labelFreeMeet\%~\labelFreeMeetCI\ Meet at \labelFreeMeetFA\fah\ and \labelFreeTeams\%~\labelFreeTeamsCI\ Teams at
+  \labelFreeTeamsFA\fah; fixed \primaryBudget\ alarms/h version \labelFreeTenMeet\% / \labelFreeTenTeams\%.
+\item \claims{C20} Within Teams, no transfer to missing throughput ranges (\lowTertileTeams\% vs
+  \lowTertileTeamsRef\%).
+\item \claims{C16} Out-of-bag training thresholds match labelled ones (\oobMeet\pp~\oobMeetCI,
+  \oobTeams\pp~\oobTeamsCI); caveat on correlated rows.
+\item \claims{C24, C25} Guaranteed label-free cross-application thresholds: \crcTransferMeet\% at
+  \crcTransferMeetFA\fah, compare with in-application training at a similar rate (\lowMeetBudgetTwenty\% at
+  \lowMeetBudgetTwentyFA\fah); unlabelled domain adaptation did not help (negative). Fig.~\ref{fig:transfer}.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\placeholder{Fig.~5 placeholder (one or two columns): warned share and FA/h for in-application, transfer,
+label-free and guaranteed thresholds, Meet and Teams (from fig6\_transfer\_calibration, resized).}{4.2cm}
+\caption{Transfer and calibration. Transfer warns almost nothing; setting the threshold from unlabelled target traffic
+recovers much of the loss without target labels.}
+\label{fig:transfer}
+\end{figure}
+
+% ====================================================================================================== VII
+\section{Discussion}
+\begin{itemize}
+\item Deployment \claims{C17, C21, C19}: per-second counters; cost \costBatchedMs\,ms per call-second batched (about
+  \costBatchedCalls\ calls per core), \costStreamMs\,ms streaming (\costStreamCalls\ calls per core), hardware line,
+  capture excluded; precision \precisionMeet\% / \precisionTeams\%; warned episodes cover \degradedCoveredMeet\% /
+  \degradedCoveredTeams\% of degraded time; longest Teams episodes rarely warned (\longestThirdTeams\% vs
+  \otherThirdsTeams\%).
+\item Error analysis \claims{C9, C10}: warned Meet onsets follow larger byte drops (\bytesWarnedMeet\% vs
+  \bytesMissedMeet\%); false alarms follow byte-rate drops (\faByteDropTeams--\faByteDropMeet\% below the recent median); the
+  baseline floor adds \floorCutMeet--\floorCutTeams\fah. Fig.~\ref{fig:timelines} (optional).
+\item Cost-benefit \claims{C26}: exploratory, built on assumptions; every assumed value named.
+\item Limitations and threats to validity \claims{C20, C22}: lab-trained models stay quiet on real traffic
+  (\realAlarmsMeet\ and \realAlarmsTeams\ alarms/h on \realCapturesMeet\ and \realCapturesTeams\ captures; real
+  traffic differs from lab traffic in level and in other features; never call these false-alarm rates; models
+  trained on real-network data warn as in the lab, Section~\ref{sec:real}); predicted label on the testbed;
+  per-fold rates; Webex small.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\placeholder{Fig.~6 placeholder (optional, two columns): example timelines, one warned onset, one missed onset and
+one false alarm (from fig4\_timelines, resized).}{3.5cm}
+\caption{Example timelines. Compare the byte rate before the warned onset and before the false alarm: both alarms
+follow a byte-rate drop.}
+\label{fig:timelines}
+\end{figure}
+
+% ===================================================================================================== VIII
+\section{Conclusion}
+\begin{itemize}
+\item Four to five sentences: the answer (yes, modestly), the numbers (\warnMeet\% / \warnTeams\% lab, \tbWarn\% real
+  network), the limit (transfer, modest share), what would change it (training on real-network traffic of the target
+  application; labels from real deployments).
+\end{itemize}
+
+\section*{Availability}
+Code under the MIT licence (release link added at submission), data download scripts, tag \texttt{final-results}
+\claims{C13}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

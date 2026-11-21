@@ -42,6 +42,7 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | W6 public dataset search | `w6_dataset_samples.json` | | `71_dataset_samples.py` (reads remote archives) |
 | X1 step 1, real-network Teams feasibility (no model) | `x1_testbed/x1_{sample,calls,onsets,summary,features,diagnostics}.csv`, `x1_meta.json` | | `77_testbed_feasibility.py --run`, `--diagnose` (reads 1,500 remote calls; per-second cache not in git) |
 | X1 step 2, early warning on real-network Teams calls | `x1_testbed/x1_step2_{lag,lag_calls,decline}.csv`, `x1_step2.csv`, `x1_step2_meta.json` | | `78_testbed_warning.py --lag`, `--run`, `--summary` (needs the X1 per-second cache; per-fold parts not in git) |
+| Round 7 paper numbers and checks | `../../../paper/numbers.tex`, `../../../paper/numbers_check.csv` | | `79_paper_numbers.py`, `80_paper_check.py` |
 | U6 real-world feasibility (no model) | `u6_realworld_feasibility.csv`, `u6_realworld_summary.csv` | | `69_realworld_feasibility.py` (needs the real-world archive, not in `reproduce_final.sh`) |
 
 ## Protocol changes

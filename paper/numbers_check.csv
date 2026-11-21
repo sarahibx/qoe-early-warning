@@ -1,0 +1,303 @@
+macro,value,ci,source,claims_doc,claims_doc_ci,match
+cooldown,5.0,,qoe_common.py COOLDOWN_S (s),5,,True
+wmax,10.0,,qoe_common.py WMAX (s),10,,True
+wmaxPlusOne,11.0,,qoe_common.py WMAX + 1 (s),11,,True
+procTime,0.083,,qoe_common.py PROCESSING_S (s),0.083,,True
+startup,10.0,,qoe_common.py PRIMARY.startup (s),10,,True
+onsetDropPct,40.0,,qoe_common.py PRIMARY.drop (%),40,,True
+onsetKeepPct,60.0,,qoe_common.py 1 - PRIMARY.drop (%),60,,True
+persist,2.0,,qoe_common.py PRIMARY.persist (s),2,,True
+baseWin,10.0,,qoe_common.py PRIMARY.base_win (s),10,,True
+baseMin,5.0,,qoe_common.py PRIMARY.base_min (s),,,
+baseFloorFps,10.0,,qoe_common.py PRIMARY.min_base_fps (fps),10,,True
+recoverPct,80.0,,qoe_common.py RECOVER_FRAC (%),80,,True
+labelShift,1.0,,42_score_store.py load_app shift (s),1,,True
+tbDrop,0.5,,77_testbed_feasibility.py DROPS (quality points),0.5,,True
+tbRecoverMargin,0.25,,77_testbed_feasibility.py DROPS,0.25,,True
+tbBaseFloor,2.5,,77_testbed_feasibility.py FLOOR,2.5,,True
+tbStep,60.0,,77_testbed_feasibility.py STEP (ms),60,,True
+primaryBudget,10.0,,05_cv_eval.py RULES['fa10'] (FA/h),10,,True
+budgetLow,1.0,,r1_operating_curve.csv lowest budget (FA/h),1,,True
+budgetHigh,20.0,,r1_operating_curve.csv highest budget (FA/h),20,,True
+warnLead,3.0,,qoe_common.py DW_SHARES[0] (s),3,,True
+warnLeadLong,5.0,,qoe_common.py DW_SHARES[1] (s),5,,True
+declineFracPct,90.0,,46_decline_start.py FRAC (%),90,,True
+tbBlock,100.0,,78_testbed_warning.py block() (call numbers per block),100,,True
+folds,5.0,,05_cv_eval.py K,5,,True
+draws,5.0,,final_common.py DRAWS,5,,True
+bootB,2000.0,,final_common.py B,2000,,True
+rfTrees,200.0,,42_score_store.py RF_SETTINGS,200,,True
+rfLeaf,5.0,,42_score_store.py RF_SETTINGS,5,,True
+warnMeet,16.4,"[8.8, 24.9]",t1_cluster_bootstrap.csv,16.4,"[8.8, 24.9]",True
+warnMeetRTP,19.6,"[11.2, 29.4]",t1_cluster_bootstrap.csv,,,
+warnMeetRule,0.0,"[0.0, 0.0]",t1_cluster_bootstrap.csv,0.0,,True
+warnMeetRandom,1.3,"[0.0, 3.2]",t1_cluster_bootstrap.csv,1.3,,True
+warnMeetFpsHistory,7.6,"[2.7, 13.9]",t1_cluster_bootstrap.csv,,,
+minusRandomMeet,15.1,"[6.9, 23.8]",t1_cluster_bootstrap.csv,,,
+hTwoMeet,16.4,"[8.8, 24.9]",t1_cluster_bootstrap.csv,16.4,"[8.8, 24.9]",True
+hThreeMeet,3.1,"[-3.3, 10.0]",t1_cluster_bootstrap.csv,3.1,"[-3.3, 10.0]",True
+hOneMeet,4.2,"[1.4, 7.0]",t1_cluster_bootstrap.csv (ms),4.2,"[1.4, 6.8]",False
+hOneMeetThroughputCI,"[1.6, 6.9]",,t1_cluster_bootstrap.csv throughput-clustered,,,
+transferMeet,3.1,"[0.9, 6.0]",t1_cluster_bootstrap.csv,3.1,,True
+inappTransferFoldsMeet,20.4,,t1_cluster_bootstrap.csv,20.4,,True
+faMeet,9.9,,main/settings_summary.csv fa10 h1,,,
+precMeet,38.4,,main/settings_summary.csv fa10 h1,,,
+faMeetRTP,9.3,,main/settings_summary.csv fa10 h1,,,
+precMeetRTP,47.7,,main/settings_summary.csv fa10 h1,,,
+faMeetRule,3.9,,main/settings_summary.csv fa10 h1,,,
+precMeetRule,0.0,,main/settings_summary.csv fa10 h1,,,
+faMeetRandom,5.1,,main/settings_summary.csv fa10 h1,,,
+precMeetRandom,5.2,,main/settings_summary.csv fa10 h1,,,
+callsMeet,299.0,,main/settings_summary.csv (RTP-eligible calls),,,
+onsetsMeet,45.0,,main/settings_summary.csv,,,
+callsWithOnsetMeet,37.0,,main/settings_summary.csv,,,
+warnMeetHThree,14.7,"[8.0, 21.7]",t2_operating_curve.csv h3 fa10,,,
+warnMeetHFive,8.0,"[3.3, 13.7]",t2_operating_curve.csv h5 fa10,,,
+warnTeams,12.4,"[8.0, 17.4]",t1_cluster_bootstrap.csv,12.4,"[8.0, 17.4]",True
+warnTeamsRTP,11.1,"[7.0, 15.9]",t1_cluster_bootstrap.csv,,,
+warnTeamsRule,6.8,"[2.9, 11.0]",t1_cluster_bootstrap.csv,6.8,,True
+warnTeamsRandom,1.2,"[0.5, 2.1]",t1_cluster_bootstrap.csv,1.2,,True
+warnTeamsFpsHistory,3.6,"[1.8, 5.7]",t1_cluster_bootstrap.csv,,,
+minusRandomTeams,11.2,"[6.7, 16.4]",t1_cluster_bootstrap.csv,,,
+hTwoTeams,5.6,"[-0.5, 11.9]",t1_cluster_bootstrap.csv,5.6,"[-0.5, 11.9]",True
+hThreeTeams,-1.4,"[-5.2, 2.5]",t1_cluster_bootstrap.csv,-1.4,"[-5.2, 2.5]",True
+hOneTeams,3.9,"[0.2, 7.7]",t1_cluster_bootstrap.csv (ms),3.9,"[0.2, 7.7]",True
+hOneTeamsThroughputCI,"[-0.6, 9.4]",,t1_cluster_bootstrap.csv throughput-clustered,,,
+transferTeams,3.8,"[1.8, 6.2]",t1_cluster_bootstrap.csv,3.8,,True
+inappTransferFoldsTeams,12.4,,t1_cluster_bootstrap.csv,12.4,,True
+faTeams,8.2,,main/settings_summary.csv fa10 h1,,,
+precTeams,46.2,,main/settings_summary.csv fa10 h1,,,
+faTeamsRTP,7.6,,main/settings_summary.csv fa10 h1,,,
+precTeamsRTP,47.3,,main/settings_summary.csv fa10 h1,,,
+faTeamsRule,8.1,,main/settings_summary.csv fa10 h1,,,
+precTeamsRule,34.5,,main/settings_summary.csv fa10 h1,,,
+faTeamsRandom,6.0,,main/settings_summary.csv fa10 h1,,,
+precTeamsRandom,9.0,,main/settings_summary.csv fa10 h1,,,
+callsTeams,289.0,,main/settings_summary.csv (RTP-eligible calls),,,
+onsetsTeams,132.0,,main/settings_summary.csv,,,
+callsWithOnsetTeams,87.0,,main/settings_summary.csv,,,
+warnTeamsHThree,13.0,"[9.0, 17.7]",t2_operating_curve.csv h3 fa10,,,
+warnTeamsHFive,6.8,"[4.2, 9.6]",t2_operating_curve.csv h5 fa10,,,
+ratioRandomMin,10.0,,"t1_cluster_bootstrap.csv (model / random alarms, lower of the two apps)",10,,True
+onsetsWebex,21.0,,main/settings_summary.csv (descriptive),21,,True
+callsWithOnsetWebex,14.0,,main/settings_summary.csv,14,,True
+callsWebex,298.0,,main/settings_summary.csv,,,
+warnWebex,13.3,,"main/settings_summary.csv (descriptive, no CI)",,,
+faWebex,9.1,,main/settings_summary.csv,,,
+shuffledMeet,0.0,"[0.0, 0.0]",t3_negative_controls.csv,,,
+warnMeetLogReg,8.9,"[2.8, 16.5]",t7_model_families.csv,,,
+minusRandomMeetLogReg,7.6,"[1.0, 15.2]",t7_model_families.csv,,,
+warnMeetHgb,13.8,"[6.5, 21.7]",t7_model_families.csv,,,
+minusRandomMeetHgb,12.4,"[5.0, 20.5]",t7_model_families.csv,,,
+shuffledTeams,1.5,"[0.5, 2.7]",t3_negative_controls.csv,,,
+warnTeamsLogReg,7.4,"[3.6, 11.5]",t7_model_families.csv,,,
+minusRandomTeamsLogReg,6.2,"[2.2, 10.4]",t7_model_families.csv,,,
+warnTeamsHgb,10.8,"[7.2, 14.8]",t7_model_families.csv,,,
+minusRandomTeamsHgb,9.5,"[5.9, 13.7]",t7_model_families.csv,,,
+hThreeMeetHgb,7.1,"[0.5, 14.1]","t7_model_families.csv (rtp - ipudp, hgb)",7.1,"[0.5, 14.1]",True
+lowMeetBudgetTwo,4.4,"[1.1, 8.4]",r1_operating_curve.csv budget 2,4.4,"[1.1, 8.4]",True
+lowMeetBudgetTwoFA,1.5,,r1_operating_curve.csv budget 2,1.5,,True
+lowMeetBudgetTwoRandom,0.0,,r1_operating_curve.csv budget 2 random,,,
+lowTeamsBudgetOne,2.9,"[1.3, 4.6]",r1_operating_curve.csv budget 1,2.9,"[1.3, 4.6]",True
+lowTeamsBudgetOneFA,1.1,,r1_operating_curve.csv budget 1,1.1,,True
+lowTeamsBudgetOneRandom,0.0,,r1_operating_curve.csv budget 1 random,,,
+lowTeamsBudgetTwo,6.4,"[3.8, 9.4]",r1_operating_curve.csv budget 2,6.4,"[3.8, 9.4]",True
+lowTeamsBudgetTwoFA,2.4,,r1_operating_curve.csv budget 2,2.4,,True
+lowTeamsBudgetTwoRandom,0.6,,r1_operating_curve.csv budget 2 random,,,
+lowMeetBudgetTwenty,24.0,"[13.3, 35.7]",r1_operating_curve.csv budget 20,24.0,,True
+lowMeetBudgetTwentyFA,15.5,,r1_operating_curve.csv budget 20,,,
+lowMeetBudgetTwentyRandom,1.8,,r1_operating_curve.csv budget 20 random,,,
+lowTeamsBudgetTwenty,17.4,"[12.5, 22.9]",r1_operating_curve.csv budget 20,,,
+lowTeamsBudgetTwentyFA,15.9,,r1_operating_curve.csv budget 20,,,
+lowTeamsBudgetTwentyRandom,2.4,,r1_operating_curve.csv budget 20 random,,,
+lowMeetBudgetFive,12.4,"[5.8, 19.6]",r1_operating_curve.csv budget 5,,,
+lowMeetBudgetFiveFA,6.2,,r1_operating_curve.csv budget 5,,,
+lowMeetBudgetFiveRandom,1.3,,r1_operating_curve.csv budget 5 random,,,
+lowTeamsBudgetFive,9.4,"[5.8, 13.4]",r1_operating_curve.csv budget 5,,,
+lowTeamsBudgetFiveFA,5.0,,r1_operating_curve.csv budget 5,,,
+lowTeamsBudgetFiveRandom,1.1,,r1_operating_curve.csv budget 5 random,,,
+foldsOverBudgetMeet,28.0,,w1_guaranteed.csv,28,,True
+foldMaxFAMeet,41.0,,w1_guaranteed.csv,,,
+foldsOverBudgetTeams,36.0,,w1_guaranteed.csv,36,,True
+foldMaxFATeams,27.0,,w1_guaranteed.csv,,,
+crcTransferMeet,19.1,"[10.9, 27.9]","w1_guaranteed.csv (transfer, CRC, fa10)",19.1,,True
+crcTransferMeetFA,19.8,,w1_guaranteed.csv,,,
+declineMeet,11.1,"[5.0, 18.2]",t4_decline_start.csv,11.1,"[5.0, 18.2]",True
+abruptMeet,33.0,,t4_decline_summary.csv (1 - share D >= 1),,,
+declineMedianMeet,1.0,,t4_decline_summary.csv (s),1,,True
+declineTeams,11.5,"[7.3, 16.3]",t4_decline_start.csv,11.5,"[7.3, 16.3]",True
+abruptTeams,64.0,,t4_decline_summary.csv (1 - share D >= 1),64,,True
+declineMedianTeams,0.0,,t4_decline_summary.csv (s),,,
+precedenceMeetBytes,0.0,"[-27.3, 25.0]",t5_precedence.csv (traffic - fps first),,,
+precedenceMeetIat,-11.1,"[-42.1, 16.7]",t5_precedence.csv (traffic - fps first),,,
+precedenceTeamsBytes,7.1,"[-5.7, 20.8]",t5_precedence.csv (traffic - fps first),,,
+precedenceTeamsIat,-6.3,"[-19.3, 7.1]",t5_precedence.csv (traffic - fps first),,,
+eventTeamsBytes,6.0,,event_study.csv (s before onset),6,,True
+eventTeamsIat,3.0,,event_study.csv (s before onset),3,,True
+eventMeetFrom,2.0,,"event_study.csv (Meet, earliest of bytes/pkts/iat/bursts)",2,,True
+eventMeetTo,4.0,,event_study.csv,4,,True
+gruMeet,8.0,"[3.9, 12.9]",t6_temporal_baselines.csv,8.0,,True
+gruMinusMeet,-8.4,,t6_temporal_baselines.csv,-8.4,,True
+cusumMeet,0.0,"[0.0, 0.0]",t6_temporal_baselines.csv,,,
+historyFiveMeet,15.6,"[7.3, 24.6]",r4_history_length.csv,,,
+historyFiveMinusMeet,-0.9,"[-6.3, 4.0]",r4_history_length.csv,,,
+historyTwentyMeet,15.6,"[8.0, 24.4]",r4_history_length.csv,,,
+historyTwentyMinusMeet,-0.9,"[-6.4, 4.5]",r4_history_length.csv,,,
+gruTeams,3.6,"[2.0, 5.4]",t6_temporal_baselines.csv,3.6,,True
+gruMinusTeams,-8.8,,t6_temporal_baselines.csv,-8.8,,True
+cusumTeams,0.6,"[0.0, 1.7]",t6_temporal_baselines.csv,,,
+historyFiveTeams,12.3,"[8.1, 16.9]",r4_history_length.csv,,,
+historyFiveMinusTeams,-0.2,"[-2.4, 2.2]",r4_history_length.csv,,,
+historyTwentyTeams,9.7,"[6.2, 13.3]",r4_history_length.csv,,,
+historyTwentyMinusTeams,-2.7,"[-5.8, 0.1]",r4_history_length.csv,,,
+ablationMaxLoss,3.1,,ablation/ablation.csv (max loss when one family is removed),3.1,,True
+permRateMeet,0.9,,ablation/ablation.csv,,,
+permIatMeet,0.9,,ablation/ablation.csv,,,
+permRateTeams,1.1,,ablation/ablation.csv,,,
+permIatTeams,0.9,,ablation/ablation.csv,,,
+bytesWarnedMeet,-31.0,,t8_onset_groups.csv (mean %),-31,,True
+bytesMissedMeet,-20.0,,t8_onset_groups.csv (mean %),-20,,True
+durWarnedTeams,4.9,,t8_onset_groups.csv (s),4.9,,True
+durMissedTeams,9.0,,t8_onset_groups.csv (s),9.0,,True
+missedMeet,72.4,,t8_onset_groups.csv,72.4,,True
+lateMeet,11.1,,t8_onset_groups.csv,,,
+missedTeams,83.3,,t8_onset_groups.csv,83.3,,True
+lateTeams,4.2,,t8_onset_groups.csv,,,
+faByteDropMeet,18.0,,"t8_false_alarm_summary.csv (byte rate below recent median at a false alarm, mean %)",18,,True
+faByteDropTeams,14.0,,"t8_false_alarm_summary.csv (byte rate below recent median at a false alarm, mean %)",14,,True
+floorCutMeet,1.0,"[-0.0, 2.3]",r7_baseline_floor.csv (FA/h removed),1.0,,True
+floorCutTeams,1.7,"[0.7, 2.9]",r7_baseline_floor.csv (FA/h removed),1.7,"[0.7, 2.9]",True
+labelFreeMeet,11.6,"[5.5, 18.3]",r3_labelfree.csv,11.6,"[5.5, 18.3]",True
+labelFreeMeetFA,11.6,,r3_labelfree.csv,11.7,,False
+labelFreeMinusTransferMeet,8.4,"[4.2, 13.2]",r3_labelfree.csv,8.4,,True
+labelFreeMinusInappMeet,-8.9,"[-20.0, 1.5]",r3_labelfree.csv,-8.9,"[-20.0, 1.5]",True
+labelFreeTenMeet,7.6,"[2.8, 13.2]",r3_labelfree.csv (fixed 10 alarms/h),7.6,,True
+labelFreeTenMeetFA,7.4,,r3_labelfree.csv,,,
+transferFAMeet,2.9,,t10_transfer_reference.csv,,,
+recalCallsMeet,40.0,,t10_transfer_labels.csv (fewest labelled calls within 10 FA/h),40,,True
+labelFreeTeams,8.0,"[5.0, 11.6]",r3_labelfree.csv,8.0,"[5.0, 11.6]",True
+labelFreeTeamsFA,8.2,,r3_labelfree.csv,8.2,,True
+labelFreeMinusTransferTeams,4.2,"[2.5, 6.3]",r3_labelfree.csv,4.2,,True
+labelFreeMinusInappTeams,-4.4,"[-9.1, 0.3]",r3_labelfree.csv,-4.4,"[-9.1, 0.3]",True
+labelFreeTenTeams,7.0,"[3.9, 10.6]",r3_labelfree.csv (fixed 10 alarms/h),7.0,,True
+labelFreeTenTeamsFA,6.3,,r3_labelfree.csv,,,
+transferFATeams,2.5,,t10_transfer_reference.csv,,,
+recalCallsTeams,20.0,,t10_transfer_labels.csv (fewest labelled calls within 10 FA/h),20,,True
+capDropDelay,0.18,"[0.1, 0.2]",r2_mmsys_summary.csv (median s),0.18,"[0.12, 0.18]",True
+placeboDelayWithinOne,5.0,,"r2_mmsys_summary.csv (placebo, % within 1 s)",,,
+capDropRate,0.12,"[0.1, 0.2]",r2_mmsys_summary.csv (median s),0.12,"[0.12, 0.21]",True
+placeboRateWithinOne,6.0,,"r2_mmsys_summary.csv (placebo, % within 1 s)",,,
+capDropQuality,1.38,"[1.1, 1.8]",r2_mmsys_summary.csv (median s),1.38,"[1.14, 1.8]",True
+placeboQualityWithinOne,6.0,,"r2_mmsys_summary.csv (placebo, % within 1 s)",,,
+capDrops,128.0,,r2_mmsys_summary.csv,128,,True
+capDropCalls,26.0,,r2_mmsys_summary.csv,26,,True
+capDropLeadMedian,1.08,,"r2_mmsys_drops.csv (quality minus delay, s; descriptive)",1.08,,True
+capDropLeadThree,14.0,,r2_mmsys_drops.csv (% of drops; descriptive),14,,True
+capDropBoth,108.0,,r2_mmsys_drops.csv,108,,True
+capSample,600.0,,r2_mmsys_sample.csv,600,,True
+receiverMeet,22.2,"[12.5, 33.2]",s1_receiver_stats.csv,22.2,"[12.5, 33.2]",True
+receiverMinusMeet,5.8,"[-2.1, 14.4]",s1_receiver_stats.csv,,,
+receiverPlusIPUDPMinusMeet,8.9,"[2.0, 15.8]",s1_receiver_stats.csv,8.9,"[2.0, 15.8]",True
+receiverTeams,10.2,"[6.1, 14.5]",s1_receiver_stats.csv,10.2,"[6.1, 14.5]",True
+receiverMinusTeams,-2.3,"[-7.4, 2.4]",s1_receiver_stats.csv,,,
+receiverPlusIPUDPMinusTeams,-1.8,"[-6.0, 1.9]",s1_receiver_stats.csv,,,
+heightHeldMeet,98.0,,s2_adaptation_tests.csv,98,,True
+heightLoweredTeams,32.0,,s2_adaptation_tests.csv,32,,True
+oobMeet,3.6,"[-0.4, 7.4]",s3_labelfree_inapp.csv,3.6,"[-0.4, 7.4]",True
+oobFAChangeMeet,1.2,,s3_labelfree_inapp.csv,,,
+oobTeams,0.5,"[-0.7, 1.7]",s3_labelfree_inapp.csv,0.5,"[-0.7, 1.7]",True
+oobFAChangeTeams,0.5,,s3_labelfree_inapp.csv,,,
+countersMeet,16.4,"[9.1, 24.6]",u1_visibility.csv,16.4,,True
+countersMinusMeet,0.0,"[-4.7, 4.8]",u1_visibility.csv,0.0,"[-4.7, 4.8]",True
+sampleTenMeet,4.9,"[1.1, 10.0]",u1_visibility.csv,4.9,,True
+sampleHundredMeet,0.0,"[0.0, 0.0]",u1_visibility.csv,0.0,,True
+countersTeams,11.1,"[7.5, 14.9]",u1_visibility.csv,11.1,,True
+countersMinusTeams,-1.4,"[-4.9, 2.0]",u1_visibility.csv,-1.4,"[-4.9, 2.0]",True
+sampleTenTeams,7.3,"[4.4, 10.8]",u1_visibility.csv,7.3,,True
+sampleHundredTeams,2.3,"[1.2, 3.5]",u1_visibility.csv,2.3,,True
+countersFeatures,14.0,,u1_visibility.csv,14,,True
+equivMeet,3.1,"[-2.6, 8.8]",u2_rtp_equivalence.csv,,"[-2.6, 8.8]",True
+equivMeetP,0.33,,u2_rtp_equivalence.csv (TOST p),,,
+equivTeams,-1.4,"[-4.5, 1.9]",u2_rtp_equivalence.csv,,"[-4.5, 1.9]",True
+equivTeamsP,0.03,,u2_rtp_equivalence.csv (TOST p),0.03,,True
+equivMargin,5.0,,u2_rtp_equivalence.csv (pp),5,,True
+precisionMeet,38.0,,u3_operator_view.csv,38,,True
+degradedCoveredMeet,20.0,,u3_operator_view.csv,20,,True
+precisionTeams,46.0,,u3_operator_view.csv,46,,True
+degradedCoveredTeams,7.0,,u3_operator_view.csv,7,,True
+longestThirdTeams,4.1,,u3_operator_view.csv,4.1,,True
+otherThirdsTeams,16.6,,u3_operator_view.csv,16.6,,True
+lowTertileTeams,2.2,,u4_shift.csv,2.2,,True
+lowTertileTeamsRef,15.5,,u4_shift.csv,15.5,,True
+highTertileMinusTeams,-8.0,"[-15.3, -1.4]",u4_shift.csv,-8.0,,True
+lowTertileOnsetsMeet,7.0,,u4_shift.csv,7,,True
+costBatchedMs,0.45,,u5_processing_cost.csv,0.45,,True
+costBatchedCalls,2200.0,,u5_processing_cost.csv (rounded to 100),2200,,True
+costStreamMs,30.0,,u5_processing_cost.csv,30,,True
+costStreamCalls,33.0,,u5_processing_cost.csv,33,,True
+realAlarmsMeet,0.0,"[0.0, 0.0]",u6b_realworld_alarms.csv,0.0,,True
+realCapturesMeet,540.0,,u6b_realworld_alarms.csv,540,,True
+realHoursMeet,1.1,,u6b_realworld_alarms.csv,1.1,,True
+labAlarmsMeet,16.5,,u6b_realworld_alarms.csv,16.5,,True
+realAlarmsTeams,0.1,"[0.0, 0.4]",u6b_realworld_alarms.csv,0.1,"[0.0, 0.4]",True
+realCapturesTeams,399.0,,u6b_realworld_alarms.csv,399,,True
+realHoursTeams,1.4,,u6b_realworld_alarms.csv,1.4,,True
+labAlarmsTeams,14.9,,u6b_realworld_alarms.csv,14.9,,True
+tbWarn,15.8,"[11.8, 19.8]",x1_testbed/x1_step2.csv,15.8,"[11.8, 19.8]",True
+tbWarnCallCI,"[12.6, 19.0]",,x1_testbed/x1_step2.csv call-level,,,
+tbFA,9.6,"[7.7, 11.4]",x1_testbed/x1_step2.csv,9.6,,True
+tbRecall,23.0,,x1_testbed/x1_step2.csv,,,
+tbPrec,22.4,,x1_testbed/x1_step2.csv,,,
+tbMinusRandom,14.1,"[10.2, 18.1]",x1_testbed/x1_step2.csv,14.1,"[10.2, 18.1]",True
+tbMinusByte,10.2,"[6.0, 14.4]",x1_testbed/x1_step2.csv,10.2,"[6.0, 14.4]",True
+tbWarnRTP,15.9,"[11.9, 19.9]",x1_testbed/x1_step2.csv,,,
+tbFARTP,9.5,,x1_testbed/x1_step2.csv,,,
+tbRTPMinusIPUDP,0.1,"[-0.7, 0.8]",x1_testbed/x1_step2.csv,0.1,"[-0.7, 0.8]",True
+tbWarnRandom,1.7,"[1.3, 2.0]",x1_testbed/x1_step2.csv,1.7,,True
+tbFARandom,7.9,,x1_testbed/x1_step2.csv,,,
+tbWarnRule,5.6,"[4.3, 6.9]",x1_testbed/x1_step2.csv,5.6,,True
+tbFARule,8.7,,x1_testbed/x1_step2.csv,,,
+tbWarnHThree,15.3,"[11.6, 19.1]",x1_testbed/x1_step2.csv,,,
+tbWarnHFive,12.6,"[9.4, 15.8]",x1_testbed/x1_step2.csv,,,
+tbWarnPolicyA,17.1,"[10.2, 23.9]",x1_testbed/x1_step2.csv policy v0,,,
+tbMinusRandomPolicyA,15.3,"[8.7, 21.7]",x1_testbed/x1_step2.csv policy v0,,,
+tbOnsetsPolicyA,231.0,,x1_testbed/x1_step2.csv,,,
+tbWarnPolicyB,9.6,"[4.0, 15.2]","x1_testbed/x1_step2.csv policy v1 (best-performing policy, challenge paper)",,,
+tbMinusRandomPolicyB,8.1,"[2.7, 13.4]","x1_testbed/x1_step2.csv policy v1 (best-performing policy, challenge paper)",,,
+tbOnsetsPolicyB,170.0,,x1_testbed/x1_step2.csv,,,
+tbWarnPolicyC,24.9,"[12.9, 36.6]",x1_testbed/x1_step2.csv policy v2,,,
+tbMinusRandomPolicyC,23.3,"[11.5, 34.7]",x1_testbed/x1_step2.csv policy v2,,,
+tbOnsetsPolicyC,156.0,,x1_testbed/x1_step2.csv,,,
+tbWarnPolicyD,14.9,"[6.9, 23.1]",x1_testbed/x1_step2.csv policy v3,,,
+tbMinusRandomPolicyD,13.0,"[5.0, 20.9]",x1_testbed/x1_step2.csv policy v3,,,
+tbOnsetsPolicyD,200.0,,x1_testbed/x1_step2.csv,,,
+tbWarnPolicyE,13.3,"[3.7, 24.4]",x1_testbed/x1_step2.csv policy v4,,,
+tbMinusRandomPolicyE,12.2,"[2.2, 23.4]",x1_testbed/x1_step2.csv policy v4,,,
+tbOnsetsPolicyE,125.0,,x1_testbed/x1_step2.csv,,,
+tbWarnPolicyF,13.7,"[5.4, 21.0]",x1_testbed/x1_step2.csv policy v5,,,
+tbMinusRandomPolicyF,11.9,"[3.2, 19.2]",x1_testbed/x1_step2.csv policy v5,,,
+tbOnsetsPolicyF,99.0,,x1_testbed/x1_step2.csv,,,
+tbPolicyMin,9.6,,x1_testbed/x1_step2.csv (lowest policy),9.6,,True
+tbPolicyMax,24.9,,x1_testbed/x1_step2.csv (highest policy),24.9,,True
+tbShuffled,2.5,"[2.0, 3.0]",x1_testbed/x1_step2.csv,2.5,,True
+tbShuffledMinusRandom,0.9,"[0.3, 1.4]",x1_testbed/x1_step2.csv,0.9,,True
+tbShiftMinus,17.0,"[13.0, 20.9]",x1_testbed/x1_step2.csv,,,
+tbShiftPlus,15.4,"[11.5, 19.2]",x1_testbed/x1_step2.csv,,,
+tbShiftMaxChange,1.2,,"x1_testbed/x1_step2.csv (largest |shift - primary|, pp)",1.2,,True
+tbDropOne,24.4,"[19.4, 29.4]",x1_testbed/x1_step2.csv,24.4,,True
+tbDropOneOnsets,289.0,,x1_testbed/x1_step2.csv,289,,True
+tbDecline,15.3,"[11.4, 19.2]",x1_testbed/x1_step2_decline.csv,15.3,"[11.4, 19.2]",True
+tbLag,0.0,,x1_testbed/x1_step2_lag.csv (s),0,,True
+tbLagCorr,0.39,,x1_testbed/x1_step2_lag.csv,0.39,,True
+tbLagCallsAtZero,1434.0,,x1_testbed/x1_step2_lag_calls.csv,1434,,True
+tbCalls,1500.0,,x1_testbed/x1_summary.csv,1500,,True
+tbOnsets,981.0,,x1_testbed/x1_summary.csv,981,,True
+tbCallsWithOnset,585.0,,x1_testbed/x1_summary.csv,585,,True
+tbAbrupt,58.0,,x1_testbed/x1_summary.csv,58,,True
+tbLength,218.0,,x1_testbed/x1_summary.csv (median s),218,,True
+tbPolicies,6.0,,x1_testbed/x1_summary.csv,6,,True
+featIPUDP,32.0,,u1_visibility.csv (full view),32,,True
+featRTP,66.0,,ablation/ablation.csv (RTP features),66,,True
+featReceiver,42.0,,s1_receiver_stats.csv,42,,True
+tbFeatIPUDP,20.0,,x1_testbed/x1_step2_meta.json,20,,True
+tbFeatRTP,25.0,,x1_testbed/x1_step2_meta.json,25,,True

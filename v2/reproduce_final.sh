@@ -123,6 +123,10 @@ step "R5 publication figures, S4 main LaTeX table"
 "$PY" 59_figures.py
 "$PY" 63_paper_table.py
 
+step "Round 7 paper: numbers.tex from the result CSVs, static checks of paper/main.tex"
+"$PY" 79_paper_numbers.py
+"$PY" 80_paper_check.py || echo "paper/main.tex: static checks failed (see above)"
+
 step "runs.json and fold assignments"
 "$PY" 53_runs_manifest.py
 step "done"
