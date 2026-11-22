@@ -43,6 +43,7 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | X1 step 1, real-network Teams feasibility (no model) | `x1_testbed/x1_{sample,calls,onsets,summary,features,diagnostics}.csv`, `x1_meta.json` | | `77_testbed_feasibility.py --run`, `--diagnose` (reads 1,500 remote calls; per-second cache not in git) |
 | X1 step 2, early warning on real-network Teams calls | `x1_testbed/x1_step2_{lag,lag_calls,decline}.csv`, `x1_step2.csv`, `x1_step2_meta.json` | | `78_testbed_warning.py --lag`, `--run`, `--summary` (needs the X1 per-second cache; per-fold parts not in git) |
 | Round 7 paper numbers and checks | `../../../paper/numbers.tex`, `../../../paper/numbers_check.csv` | | `79_paper_numbers.py`, `80_paper_check.py` |
+| Round 8 (post hoc, prompted by a review of the draft): Y1 matched realised rates, Y2 alarm accounting, Y3 call age | `y1_matched_rate.csv`, `y1_matched_rate_diffs.csv`, `y2_alarm_accounting.csv`, `y3_call_age.csv`, `y3_call_age_budget.csv`, `y_review_meta.json`, `y_testbed_log.txt`, `y_summary_log.txt`; call-age scores in `y3/` | | `82_review_analyses.py --vcaml`, `--testbed` (needs the X1 cache; rebuilt testbed scores not in git), `--summary` |
 | U6 real-world feasibility (no model) | `u6_realworld_feasibility.csv`, `u6_realworld_summary.csv` | | `69_realworld_feasibility.py` (needs the real-world archive, not in `reproduce_final.sh`) |
 
 ## Protocol changes
@@ -76,6 +77,10 @@ Provenance: `runs.json` (commit, seeds, settings, wall-clock time per run); fold
 | X1 diagnostics (missing-second positions, quality scale, onset concentration) | post hoc, descriptive |
 | X1 step 2 plan | pre-registered (3fe3b42); label lag (0 s) committed before any model (d5889d6) |
 | X1 step 2 meta file: bootstrap description corrected to the block bootstrap used; summary rebuilt, no number changed | found during the write-up |
+| Round 8 plans Y1-Y3 | post hoc (after all other results; prompted by a review of the draft), registered before running (b0a5cfa) |
+| Y1 also evaluates the call-age model of Y3: in the script before any result, but not among the registered Y1 methods | deviation, reported |
+| Y3 "thinned" call age (calls kept at random to meet 10 FA/h): added after the Y3 result showed no call-age threshold meets the budget | post hoc |
+| Y3 budget flags (`y3_call_age_budget.csv`, `--age-budget`): call-age models refitted to save them; scores differ from the first fit by at most 8e-16 (parallel tree summation), no alarm differs (2,940 test calls checked). Scoring calls one at a time instead of in one batch splits ties between calls of the same age and must not be used for this check | found during the write-up |
 | Analysis environment reinstalled from `requirements.txt` (temporary-folder cleanup removed its files); all earlier figures regenerate byte for byte | 2026-11-20 |
 | Home directories written as `~` in all provenance files | release preparation; tracked files rewritten by `scrub_paths.py` (paths only) |
 

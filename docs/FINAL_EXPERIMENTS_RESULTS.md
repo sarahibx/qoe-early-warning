@@ -1422,3 +1422,110 @@ counts are not defined identically in the two datasets.
 **Run notes.** Stage A took 5 s. The models took 13,509 s: primary 8,354 s, shuffled 1,435 s, drop 1.0 1,045 s,
 shifts 2,675 s. After the first summary, the meta file's bootstrap description was corrected from the vcaml default
 ("profile-level") to the block bootstrap actually used, and the summary was rebuilt. No number changed.
+
+## Round 8: analyses prompted by an external review of the paper draft (post hoc)
+
+All three were added after every other result had been seen, because a reviewer of the paper draft asked for them.
+They were registered before running (`FINAL_EXPERIMENTS_PROTOCOL.md`, Round 8, b0a5cfa) and change no earlier verdict.
+Script `v2/82_review_analyses.py`; outputs `results/final/y1_*.csv`, `y2_alarm_accounting.csv`, `y3_call_age*.csv`,
+`y_review_meta.json`. Random forest, IP/UDP, h = 1 s, five draws; vcaml intervals from the profile-level bootstrap,
+testbed intervals from the block bootstrap (B = 2000). **Check passed:** the rebuilt testbed scores reproduce the saved
+X1 step 2 per-call results exactly, in all five draws, for the model, the byte-rate rule and random alarms
+(`y_testbed_log.txt`).
+
+### Y1. Comparison at matched realised false-alarm rates (retrospective)
+
+**Verdict: worked.** At equal realised rates on the test calls, the model beats random alarms with a 95% CI above 0 at
+2, 5 and 10 FA/h in all three datasets. The thresholds use test labels (oracle operating points). They compare rankings
+at an equal rate and are not deployable.
+
+| Data | At most (FA/h) | Model | RTP | Rule | Random | Call age | Model − random, pp | Model − rule, pp |
+|---|---|---|---|---|---|---|---|---|
+| Meet, lab | 2 | 6.2 | 7.6 | 0.0 | 0.4 | 0.0 | +5.8 [1.1, 13.1] | +6.2 [1.8, 13.2] |
+| Meet, lab | 5 | 12.0 | 14.7 | 0.0 | 1.3 | 0.0 | +10.7 [3.2, 20.5] | +12.0 [5.1, 21.5] |
+| Meet, lab | 10 | 18.2 | 20.0 | 0.0 | 1.8 | 0.0 | +16.4 [6.5, 27.6] | +18.2 [8.9, 29.0] |
+| Teams, lab | 2 | 5.9 | 3.3 | 3.0 | 0.6 | 0.0 | +5.3 [2.9, 8.3] | +2.9 [−2.3, 7.9] |
+| Teams, lab | 5 | 8.8 | 8.2 | 6.1 | 0.9 | 0.0 | +7.9 [4.5, 12.3] | +2.7 [−3.1, 9.0] |
+| Teams, lab | 10 | 14.4 | 14.2 | 7.6 | 1.7 | 0.0 | +12.7 [7.6, 17.8] | +6.8 [−1.0, 13.3] |
+| Teams, testbed | 2 | 5.7 | – | 3.1 | 0.3 | 0.0 | +5.4 [4.1, 6.7] | +2.7 [0.8, 4.4] |
+| Teams, testbed | 5 | 10.5 | – | 4.5 | 1.1 | 1.1 | +9.5 [7.2, 11.6] | +6.0 [3.5, 8.7] |
+| Teams, testbed | 10 | 16.1 | – | 5.8 | 2.1 | 2.4 | +14.0 [10.8, 17.1] | +10.3 [6.9, 13.7] |
+
+- **The conclusions of the validation-budget comparison stand.**
+  - The model is above chance everywhere.
+  - It is above the byte-rate rule in Meet and on the testbed.
+  - Against the rule, Teams in the lab is again not established: every CI includes 0, as for H2.
+- **RTP minus IP/UDP (lab)** includes 0 at every rate: Meet +1.3 [−4.7, 8.2], +2.7 [−5.9, 10.5], +1.8 [−5.7, 12.2];
+  Teams −2.6 [−4.7, 0.7], −0.6 [−4.4, 2.8], −0.1 [−4.0, 6.2].
+- **Deviation.** Y1 also evaluates the Y3 call-age model. It was in the script before any result was seen, but it was
+  not among the registered Y1 methods.
+
+### Y2. Alarm accounting and the end of a call (descriptive)
+
+**Verdict: worked** (computed for every cell). Model at the primary point (fa10); rates per monitored hour count every
+second after the startup.
+
+| Quantity | Meet, lab | Teams, lab | Teams, testbed |
+|---|---|---|---|
+| All alarms per monitored hour | 16.5 [12.4, 20.9] | 14.9 [11.2, 18.8] | 15.0 [11.9, 17.9] |
+| Unmatched alarms per monitored hour | 11.2 [7.9, 14.6] | 8.9 [6.3, 11.6] | 12.4 [9.9, 14.6] |
+| of which during degradation | 2.3 [1.1, 3.8] | 1.7 [0.8, 2.7] | 3.3 [2.5, 4.3] |
+| False alarms per scored hour (as reported) | 9.9 [6.7, 13.2] | 8.2 [5.6, 10.9] | 9.6 [7.7, 11.4] |
+| Precision, credited / (credited + false) | 38.4% | 46.2% | 22.4% |
+| Credited / all alarms | 33.0% | 40.8% | 17.4% |
+| Credited with >= 3 s / all alarms | 19.8% | 30.7% | 11.9% |
+| False alarms in the last 11 s of a call | 13.7% | 12.8% | 8.2% |
+| Scored time in the last 11 s | 36.7% | 21.3% | 5.1% |
+| FA/h without the last 11 s | 13.5 | 9.0 | 9.3 |
+
+- **Lab.** The end of a call, where the credit window runs past the data, does not inflate the reported rates. The
+  model's false alarms are under-represented there, and removing those seconds raises the rate.
+- **Testbed.** False alarms are somewhat over-represented in those seconds (8.2% of false alarms in 5.1% of the
+  time), but the rate barely changes (9.3 against 9.6).
+- **Random alarms** put 39.8%, 17.9% and 5.7% of their false alarms there, close to the time shares, as expected.
+
+### Y3. Call-age baseline
+
+**Verdict: partly, by the registered rule; the lab comparisons say little.** The rule asked for model − call age with a
+95% CI above 0 in Meet, Teams and the testbed, at the fa10 threshold.
+
+| Data | Model | Call age (fa10 rule) | Call age FA/h | Model − call age, pp |
+|---|---|---|---|---|
+| Meet, lab | 16.4% at 9.9 FA/h | 39.6% | 125.9 | −23.1 [−41.8, −7.2] |
+| Teams, lab | 12.4% at 8.2 FA/h | 12.9% | 73.5 | −0.4 [−5.8, 5.5] |
+| Teams, testbed | 15.8% at 9.6 FA/h | 5.6% | 17.1 | +10.2 [5.8, 14.4] |
+
+- **Why the lab comparison is uninformative.** Every call has the same call-age score at the same age. In the short lab
+  calls no validation threshold met 10 FA/h in any of the 25 fold-draws, so the rule fell back to its highest candidate
+  (`y3_call_age_budget.csv`). That threshold alarms in nearly every call, at about ten times the model's false-alarm
+  rate. Onsets do cluster by call age: alarming in every call at the most likely ages credits 39.6% (Meet) and 12.9%
+  (Teams).
+- **At equal realised rates (Y1).** Call age warns of no lab onset at 2, 5 or 10 FA/h. On the testbed it warns 0.0%,
+  1.1% and 2.4%. Model − call age at 10 FA/h: +18.2 [8.9, 29.0] (Meet), +14.4 [9.2, 19.1] (Teams), +13.7 [10.0, 16.5]
+  (testbed).
+- **Post hoc, added after the Y3 result.** Keeping each call's call-age alarms with probability π = min(1, 10 / its
+  FA/h) meets 10 FA/h in expectation and warns π times its share (exact in expectation, since whole calls are kept or
+  dropped). This gives 3.1% [1.9, 4.6] (Meet), 1.8% [1.3, 2.2] (Teams) and 3.3% [2.6, 4.1] (testbed). The model exceeds
+  it by +13.3 [5.7, 21.8], +10.7 [6.3, 15.6] and +12.5 [8.3, 16.6].
+- **Reproducibility note.** The call-age models were refitted to save the budget flags. Scores differ from the first fit
+  by at most 8e-16 (parallel summation in the forest), and no alarm differs.
+
+### Documentation changes made for the same review (no new analysis)
+
+- **Testbed quality score.** The paper now states how the challenge describes the score (reference-free and
+  reference-based deep-learning models mapping the received streams to a mean opinion score, correlating closely with
+  crowdsourced ratings) and that its time resolution, smoothing and delay are undocumented. It also calls the testbed a
+  corroboration with an alternative endpoint, not a replication.
+- **Conformal thresholds.** The paper states the bounded quantity: the expected per-call alarm rate, capped at 60/h,
+  for calls exchangeable with the calibration calls. Per-call mean false alarms in Meet transfer were 7.2 [5.7, 8.7],
+  against a pooled 19.8. "Guaranteed" is no longer used.
+- **Registration.** The primary protocol is disclosed as frozen after protocol-v1 runs on the same IP/UDP data. A
+  registration table with plan and result commits is in the appendix.
+- **Other caveats now in the paper.**
+  - The label-alignment sensitivity of the Teams RTP gain is restored: +6.6 [2.0, 10.7] at shift +2.
+  - So is the Holm-surviving secondary result: +7.9 [3.2, 12.7] at 20 FA/h, h = 5.
+  - Fig. 3's inclusion rule is stated: 23 of 37 Meet and 85 of 87 Teams calls with an onset.
+  - So is the call-level resampling of Fig. 4's intervals.
+  - The exact binomial interval for the Meet rule's zero is given.
+  - Model configurations are given.
+  - The cost model's equation and break-even costs are given.

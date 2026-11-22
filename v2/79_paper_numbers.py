@@ -423,6 +423,120 @@ def testbed():
     put("tbPolicies", intg(SM.group.str.startswith("policy").sum()), "x1_testbed/x1_summary.csv", 6)
 
 
+# ------------------------------------------------------------------------------------------------ Round 8 (post hoc)
+DS = {"meet, lab": "Meet", "teams, lab": "Teams", "teams, testbed": "Tb"}
+BW = {2: "Two", 5: "Five", 10: "Ten"}
+ME = {"rf_ipudp": "Model", "rf_rtp": "RTP", "rule": "Rule", "random": "Random", "age": "Age"}
+
+
+def review():
+    """Y1-Y3 (post hoc, prompted by a review of the draft), the label-alignment sensitivity of the RTP comparison, the
+    degenerate interval of the Meet byte-rate rule, the conformal threshold's bound and the cost-benefit break-even."""
+    src = "y1_matched_rate.csv (post hoc, oracle thresholds)"
+    bs = sorted(pd.read_csv(FN / "y1_matched_rate.csv").b.unique())
+    put("matchedLow", num(bs[0], 0), src + " (lowest rate compared, FA/h)", 2)
+    put("matchedMid", num(bs[1], 0), src + " (middle rate compared, FA/h)", 5)
+    for _, r in pd.read_csv(FN / "y1_matched_rate.csv").iterrows():
+        share(f"mr{DS[r.dataset]}{ME[r.method]}{BW[r.b]}", r, "share_at", src)
+    CMP = {"rf_ipudp - random": "MinusRandom", "rf_ipudp - rule": "MinusRule", "rf_ipudp - age": "MinusAge",
+           "rf_rtp - rf_ipudp": "RTPMinus"}
+    for _, r in pd.read_csv(FN / "y1_matched_rate_diffs.csv").iterrows():
+        diff(f"mr{DS[r.dataset]}{CMP[r.comparison]}{BW[r.b]}", r, "diff", "y1_matched_rate_diffs.csv (post hoc)")
+    Y2 = pd.read_csv(FN / "y2_alarm_accounting.csv")
+    src = "y2_alarm_accounting.csv (post hoc; fa10, h = 1)"
+    for _, r in Y2[Y2.method.isin(["rf_ipudp", "random", "rule"])].iterrows():
+        for col, q, kind in (("alarms_per_h", "Alarms", "rate"), ("unmatched_per_h", "Unmatched", "rate"),
+                             ("degraded_alarms_per_h", "Degraded", "rate"), ("fa_per_h", "FA", "rate"),
+                             ("precision_reported", "PrecRep", "share"), ("precision_any_credit", "PrecAny", "share"),
+                             ("precision_ge3", "PrecThree", "share"), ("fa_share_last11", "EndFA", "share"),
+                             ("time_share_last11", "EndTime", "share"), ("fa_per_h_without_last11", "FANoEnd", "rate")):
+            name = f"acc{DS[r.dataset]}{ME[r.method]}{q}"
+            if kind == "rate":
+                put(name, num(r[col]), src, None, (r[f"{col}_lo"], r[f"{col}_hi"]))
+            else:
+                share(name, r, col, src)
+    Y3 = pd.read_csv(FN / "y3_call_age.csv")
+    src = "y3_call_age.csv (post hoc)"
+    for ds, D in DS.items():
+        g = lambda m: one(Y3, dataset=ds, method=m)
+        r = g("age")
+        share(f"age{D}", r, "share_ge3", src)
+        put(f"age{D}FA", num(r.fa_per_hour), src, None, (r.fa_per_hour_lo, r.fa_per_hour_hi))
+        diff(f"ageMinus{D}", g("rf_ipudp - age"), "share_ge3", src)
+        share(f"ageThin{D}", g("age thinned to 10 FA/h"), "share_ge3", src + " (added after the Y3 result)")
+        diff(f"ageThinMinus{D}", g("rf_ipudp - age thinned to 10 FA/h"), "share_ge3", src)
+    AB = pd.read_csv(FN / "y3_call_age_budget.csv")
+    assert (AB.budget_met_on_validation == 0).all(), "the text says no lab call-age validation threshold met the budget"
+    put("ageFoldDraws", intg(AB.fold_draws.iloc[0]), "y3_call_age_budget.csv (lab fold-draws per app; none met 10 FA/h)")
+    # label alignment +2 s (sensitivity runs of protocol v2; call-level bootstrap, B = 1000)
+    SV = pd.read_csv(R / "sensitivity" / "sensitivity_verdicts.csv")
+    r = one(SV, app="teams", conclusion="H3", metric="share_ge3", variant="shift2")
+    put("shiftTwoHThreeTeams", num(100 * r.value, sign=True), "sensitivity/sensitivity_verdicts.csv (shift +2)", 6.6,
+        (100 * r.lo, 100 * r.hi), (2.0, 10.7))
+    MU = pd.read_csv(R / "main" / "multiplicity.csv")
+    r = one(MU, family="H3", app="teams", rule="fa20", h=5)
+    assert bool(r.significant_holm)
+    put("holmTeamsRTP", num(100 * r.estimate, sign=True), "main/multiplicity.csv (H3 Teams, fa20, h = 5; Holm)", 7.9,
+        (100 * r.lo, 100 * r.hi))
+    SU = pd.read_csv(R / "sensitivity" / "sensitivity_summary.csv")
+    for st, S, ex in (("ipudp", "IPUDP", 11.1), ("rtp", "RTP", 17.7)):
+        put(f"shiftTwo{S}Teams", num(100 * one(SU, variant="shift2", app="teams", setting=st,
+                                                  method="random_forest").share_ge3),
+            "sensitivity/sensitivity_summary.csv (shift +2)", ex)
+    # zero successes: exact (Clopper-Pearson) two-sided 95% upper bound for 0 of n onsets
+    n = int(one(pd.read_csv(R / "main" / "settings_summary.csv"), app="meet", setting="ipudp", rule="fa10",
+                method="random_forest", h=1).events)
+    put("ruleMeetExactHi", num(100 * (1 - 0.025 ** (1 / n))), f"exact binomial upper bound, 0 of {n} onsets")
+    # conformal threshold (W1): what is bounded
+    W1 = pd.read_csv(FN / "w1_guaranteed.csv")
+    r = one(W1, setting="transfer", app="meet", budget=10, version="guaranteed, label-free")
+    put("crcTransferMeetPerCall", num(r.percall_fa_per_hour), "w1_guaranteed.csv (per-call mean FA/h, capped)", 7.2,
+        (r.percall_fa_per_hour_lo, r.percall_fa_per_hour_hi))
+    put("crcTransferMeetFoldsWithin", num(100 * r.share_folds_within_percall, 0),
+        "w1_guaranteed.csv (fold-draws with per-call mean <= budget, %)")
+    # cost-benefit (W5): net = q f E - c A per hour; break-even cost c* = q f E / A
+    CB = pd.read_csv(FN / "w5_costbenefit_inputs.csv")
+    for app, A in APP.items():
+        r = one(CB, app=app, budget=10)
+        put(f"cbAlarms{A}", num(r.alarms_per_hour), "w5_costbenefit_inputs.csv (fa10, alarms per monitored hour)")
+        put(f"cbEpisode{A}", num(r.warned3_episode_s_per_hour), "w5_costbenefit_inputs.csv (s per hour)")
+        for (q, f), w in (((0.2, 0.25), "Low"), ((0.5, 0.5), "Mid"), ((0.8, 1.0), "High")):
+            put(f"cbBreak{w}{A}", num(q * f * r.warned3_episode_s_per_hour / r.alarms_per_hour, 2),
+                f"w5_costbenefit_inputs.csv (q = {q}, f = {f}; degraded s per alarm)")
+
+
+def model_settings():
+    """Configurations of the secondary and temporal models, read from the code and the T7 settings file."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("t6", Path(__file__).with_name("48_temporal_baselines.py"))
+    t6 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(t6)
+    src = "48_temporal_baselines.py"
+    put("gruContext", intg(t6.CTX), src + " CTX (rows)", 11)
+    put("gruHidden", intg(t6.HID), src + " HID", 32)
+    put("gruLR", f"{t6.LR:g}", src + " LR")
+    put("gruBatch", intg(t6.BATCH), src + " BATCH", 256)
+    put("gruEpochs", intg(t6.EPOCHS), src + " EPOCHS", 40)
+    put("gruPatience", intg(t6.PATIENCE), src + " PATIENCE", 5)
+    put("cusumRef", intg(t6.REF_WIN), src + " REF_WIN (rows)", 20)
+    put("cusumMinRef", intg(t6.MIN_REF), src + " MIN_REF", 5)
+    put("cusumK", num(t6.K_CUSUM, 1), src + " K_CUSUM", 0.5)
+    T = pd.read_csv(FN / "t7_model_settings.csv")
+    g = lambda m, p: one(T, model=m, parameter=p).value
+    src = "t7_model_settings.csv"
+    put("lrC", num(float(g("logreg (after standard scaling)", "C")), 1), src)
+    put("lrIter", intg(float(g("logreg (after standard scaling)", "max_iter"))), src)
+    put("hgbIter", intg(float(g("hgb", "max_iter"))), src)
+    put("hgbRate", num(float(g("hgb", "learning_rate")), 1), src)
+    put("hgbLeaves", intg(float(g("hgb", "max_leaf_nodes"))), src)
+    put("hgbLeaf", intg(float(g("hgb", "min_samples_leaf"))), src)
+    spec = importlib.util.spec_from_file_location("w1", Path(__file__).with_name("72_guaranteed_threshold.py"))
+    w1 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(w1)
+    put("crcCap", intg(w1.CAP), "72_guaranteed_threshold.py CAP (per hour)", 60)
+    put("lttDelta", num(w1.DELTA, 1), "72_guaranteed_threshold.py DELTA", 0.1)
+
+
 def constants():
     """Method constants, read from the code that applies them (not results)."""
     import importlib.util
@@ -498,6 +612,17 @@ def lengths():
         put(f"len{A}", num(np.median(n), 0), "vcaml label grid (median s; feature cache)", 38 if app == "meet" else 56)
         put(f"len{A}Lo", num(np.percentile(n, 10), 0), "vcaml label grid (10th percentile s)")
         put(f"len{A}Hi", num(np.percentile(n, 90), 0), "vcaml label grid (90th percentile s)")
+        # event-study inclusion (Fig. 3): calls with an onset and >= 5 control rows with a non-zero control std
+        ES = pd.read_csv(FN / "event_study_b2000" / "event_study_calls.csv")
+        inc = set(ES[ES.app == app].call_id)
+        with_on = [c for c in cids if len(base[c]["on"])]
+        assert inc <= set(with_on)
+        put(f"esCalls{A}", intg(len(inc)), "event_study_b2000/event_study_calls.csv")
+        put(f"esOnsets{A}", intg(ES[ES.app == app].onsets.sum()), "event_study_b2000/event_study_calls.csv")
+        put(f"esLenIn{A}", num(np.median([base[c]["n"] for c in with_on if c in inc]), 0),
+            "median length of included calls with an onset (s)")
+        put(f"esLenOut{A}", num(np.median([base[c]["n"] for c in with_on if c not in inc]), 0),
+            "median length of excluded calls with an onset (s)")
     lag = pd.read_csv(FN / "x1_testbed" / "x1_step2_lag.csv")
     put("tbLagOtherMax", num(lag[lag.lag_s != 0]["corr"].abs().max(), 2), "x1_testbed/x1_step2_lag.csv", 0.12)
 
@@ -508,6 +633,8 @@ def main():
     vcaml()
     testbed()
     feature_counts()
+    review()
+    model_settings()
     OUT.mkdir(exist_ok=True)
     head = ["% Generated by v2/79_paper_numbers.py from the result CSVs. Do not edit by hand.",
             "% A macro ending in CI is the 95% interval of the macro without it."]

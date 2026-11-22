@@ -6,6 +6,7 @@
 4. No local paths, user names or e-mail addresses.
 5. Every figure and table is referred to in the text before it appears, and first references are in order.
 6. Every \\cite key is in refs.bib.
+7. Every commit hash cited as \\texttt{<7 hex digits>} exists in the repository.
 
 Usage (from v2/): python 80_paper_check.py   (exit code 1 if any check fails)
 """
@@ -17,7 +18,14 @@ from pathlib import Path
 P = Path("../paper")
 DROP = [r"network moves first", r"network changes? precede", r"\bproves?\b", r"queue fill", r"queue filling",
         r"no real-network dataset", r"works at 1\s*FA/h", r"few labell?ed calls fix", r"limit is in the signal, not",
-        r"0\.42\s*s", r"0\.60\s*s", r"may be too narrow", r"because real traffic lies outside"]
+        r"0\.42\s*s", r"0\.60\s*s", r"may be too narrow", r"because real traffic lies outside",
+        # Round 8 (review of the draft): frame-rate decline is not user-visible degradation; counters show no
+        # detectable loss rather than "all" of the signal; the testbed corroborates, it does not replicate; the
+        # conformal threshold bounds a capped per-call rate, it does not guarantee the false-alarm rate; no claim of a
+        # fundamental limit on predictability
+        r"visibl[ey]\w* (start\w* to )?degrad", r"before (any|the video) visibl", r"whole signal", r"lose nothing",
+        r"carry all of the warning", r"\breplicat\w*", r"\bguaranteed\b", r"fundamental (upper )?(bound|limit)",
+        r"upper bound on (the )?predictab", r"limit in the signal rather than in the model"]
 
 
 def strip_comments(t):
@@ -89,6 +97,13 @@ def main():
         for k in group.split(","):
             if k.strip() not in keys:
                 bad.append(f"citation not in refs.bib: {k.strip()}")
+
+    # 7. every commit hash cited as \texttt{<7 hex>} exists in the repository
+    import subprocess
+    for h in sorted(set(re.findall(r"\\texttt\{([0-9a-f]{7})\}", tex))):
+        ok = subprocess.run(["git", "cat-file", "-e", f"{h}^{{commit}}"], capture_output=True).returncode == 0
+        if not ok:
+            bad.append(f"commit {h} cited in the paper is not in the repository")
 
     todos = len(re.findall(r"\\todo\{", tex))
     print(f"{len(ours & nums)} number macros used of {len(nums)} defined; {todos} TODO markers")

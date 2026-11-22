@@ -27,12 +27,12 @@ named, and authors, title, venue, year and pages were taken from it.
 | schuirmann1987tost | Schuirmann, J. Pharmacokinet. Biopharm. 15(6), 657-680, 1987 | Crossref 10.1007/BF01068419 |
 | angelopoulos2022crc | Angelopoulos et al., Conformal Risk Control, arXiv:2208.02814 | arxiv.org (the ICLR page needs a sign-in; cited as the preprint) |
 | angelopoulos2025ltt | Angelopoulos et al., Ann. Appl. Stat. 19(2), 1641-1662, 2025 | Crossref 10.1214/24-AOAS1998 |
+| holm1979 | Holm, Scand. J. Statist. 6(2), 65-70, 1979 (JSTOR 4615733; no DOI) | two independent records agree (bibbase.org record with the JSTOR link; Wikipedia's citation). The JSTOR page itself did not load, so this one is not checked against the publisher. |
 
-21 entries. The target is about 25-35.
+22 entries. The target is about 25-35. Informal notes (licence remarks, where an entry was checked) were removed from `refs.bib` after a review of the draft; they are kept in this table only.
 
 ## Not yet checked (not in `refs.bib`)
 
-- Holm (1979), Scand. J. Statist. 6(2), 65-70: the JSTOR page did not load. Needed for the multiplicity correction.
 - Purdue dataset: not cited until the authors confirm permission.
 - ITU-T P.910 / P.808 (the testbed's quality scores are said to correlate with these subjective scales): only if the
   datasets section cites them.

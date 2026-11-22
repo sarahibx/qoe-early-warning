@@ -1,13 +1,15 @@
 # Paper (IEEE conference format)
 
-Status: **full draft** (Round 7). All sections written; the authors rewrite and approve every section. The claims doc
-("Final Paper: Claims and Results Draft") decides what the paper may claim.
+Status: **full draft, revised after an external review** (Round 8). All sections written; the authors rewrite and
+approve every section. The claims doc ("Final Paper: Claims and Results Draft") decides what the paper may claim; the
+review's points and what changed are in `RESPONSE_TO_REVIEW.md`.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `main.tex` | The paper. `\documentclass[conference]{IEEEtran}`, US letter (class default), two columns; margins, fonts and spacing are the class's own. `\longtrue` (default) adds the appendix; `\longfalse` gives the main text only (then remove the one reference to Appendix A in Section VI-B). |
+| `main.tex` | The paper. `\documentclass[conference]{IEEEtran}`, US letter (class default), two columns; margins, fonts and spacing are the class's own. `\longtrue` (default) adds Appendices A-G (per-policy testbed results, testbed sensitivity, model configurations, post hoc checks, conformal thresholds, cost model, registration record); `\longfalse` gives the main text only, and every `\appref{...}` then reads "the supplementary material". |
+| `RESPONSE_TO_REVIEW.md` | Point-by-point response to the external review of the draft: what was done, where in the paper, and what the new analyses (Round 8, post hoc) found. |
 | `numbers.tex` | **Generated, do not edit.** One `\newcommand` per reported number (a name ending in `CI` is its 95% interval), from the result CSVs and the code's constants (`v2/79_paper_numbers.py`). |
 | `numbers_check.csv` | **Generated.** Each macro with its source file and row and, where the claims doc gives one, the doc's value and whether they agree. |
 | `figures/fig1-fig5*.pdf` | **Generated** by `v2/81_paper_figures.py`: vector PDFs at 3.5 in (one column) or 7.16 in (two columns), all text 8 pt, colour-blind-safe colours with markers, line styles and hatching for grayscale. |
@@ -33,8 +35,9 @@ order; every citation in `refs.bib`. Manual: LaTeX errors and overfull boxes, pa
 
 ## Length
 
-About 4,700 words of main text, five figures and four tables: roughly 8 pages with references, against a working
-target of 6. Cuts wait for the venue's page limit.
+About 5,400 words of main text (4,700 before the review), five figures and four tables: roughly 9 pages with
+references, against a working target of 6, plus about 3 pages of appendices (five more tables). This is an estimate:
+there is no compiler here. Cuts wait for the venue's page limit; `\longfalse` drops the appendices.
 
 ## Numbers that differ from the claims doc (CSV value used)
 

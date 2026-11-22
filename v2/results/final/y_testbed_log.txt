@@ -1,0 +1,5 @@
+  testbed draw 0 (348 s); parts differing from X1 step 2: {'rf_ipudp': 0, 'rule': 0, 'random': 0}
+  testbed draw 1 (342 s); parts differing from X1 step 2: {'rf_ipudp': 0, 'rule': 0, 'random': 0}
+  testbed draw 2 (376 s); parts differing from X1 step 2: {'rf_ipudp': 0, 'rule': 0, 'random': 0}
+  testbed draw 3 (386 s); parts differing from X1 step 2: {'rf_ipudp': 0, 'rule': 0, 'random': 0}
+  testbed draw 4 (310 s); parts differing from X1 step 2: {'rf_ipudp': 0, 'rule': 0, 'random': 0}

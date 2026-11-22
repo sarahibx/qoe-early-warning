@@ -165,7 +165,7 @@ def fig_transfer():
     rows = [("in-app", "in-application, labelled"), ("transfer (source threshold)", "transfer, source threshold"),
             ("label-free (matched rate), all unlabelled", "label-free, matched rate"),
             ("label-free (10/h), all unlabelled", "label-free, 10 alarms/h"),
-            ("crc", "label-free, guaranteed (CRC)")]
+            ("crc", "label-free, conformal (CRC)")]
     fig, ax = plt.subplots(figsize=(ONE, 2.25))
     yb = np.arange(len(rows))[::-1]
     for j, app in enumerate(("meet", "teams")):

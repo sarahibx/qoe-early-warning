@@ -118,6 +118,9 @@ for s in inapp cross u4; do "$PY" 76_relative_features.py --setting $s; done   #
 # X1 step 1 (77_testbed_feasibility.py --run, then --diagnose) reads 1,500 calls of the MMSys 2024 testbed set
 # remotely (about 1 h 45 min); run by hand. The sample list x1_sample.csv is fixed in git (do not rerun --sample).
 # X1 step 2 (78_testbed_warning.py --lag, --run, --summary) reads the step 1 per-second cache; run by hand after it.
+# Round 8 (post hoc, prompted by a review of the paper draft): 82_review_analyses.py --vcaml, then --testbed (rebuilds
+# the testbed scores from the X1 cache, about 30 min; checked against the step 2 parts), then --summary; run by hand
+# after X1 step 2. Its outputs (y1_*, y2_*, y3_*) are read by 79_paper_numbers.py below.
 
 step "R5 publication figures, S4 main LaTeX table"
 "$PY" 59_figures.py

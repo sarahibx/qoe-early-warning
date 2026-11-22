@@ -14,29 +14,34 @@
 \longtrue                                  % \longfalse: main text only
 \newcommand{\pp}{\,pp}
 \newcommand{\fah}{\,FA/h}
+% appendix references: "Appendix X" with the appendix (\longtrue), "the supplementary material" without it
+\newcommand{\appref}[1]{\iflong Appendix~\ref{#1}\else the supplementary material\fi}
 
 \begin{document}
 
 \title{Early Warning of Video-Conferencing Quality Drops\\ from Encrypted Network Traffic}
 
-\author{\IEEEauthorblockN{[team names]}
-\IEEEauthorblockA{[affiliation]\\
-[email]}}
+% Placeholders are braced: "\\[email]" would be read as a line break with a length argument ("[em...").
+\author{\IEEEauthorblockN{{[team names]}}
+\IEEEauthorblockA{{[affiliation]}\\
+{[email]}}}
 
 \maketitle
 
 \begin{abstract}
-Network operators would like to know that a video call is about to degrade before its users notice, but encryption
-hides the application's quality metrics. We ask how early, and how often, a passive observer of encrypted traffic can
-warn of a sustained drop in the received video frame rate. In pre-registered analyses of Google Meet and Microsoft
-Teams calls under emulated network impairments, a random forest on per-second Internet Protocol (IP) and User
-Datagram Protocol (UDP) header features warns of \warnMeet\% (Meet) and \warnTeams\% (Teams) of quality-drop onsets
-at least \warnLead\,s ahead, at about \primaryBudget\ false alarms per hour, more than \ratioRandomMin\ times the
-rate of random alarms. In both applications about \declineMeet\% of onsets are warned before the video visibly
-starts to degrade, and per-second packet and byte counters carry the whole signal. On \tbCalls\ real-network Teams calls from a public
-testbed, with a predicted quality score as the label, the same approach warns of \tbWarn\% of onsets. The warning is
-modest: most onsets are abrupt, and models do not transfer between applications or throughput ranges; setting the
-alarm threshold from unlabelled target traffic recovers only part of the loss.
+Network operators would like to know that a video call is about to degrade before its users are affected, but
+encryption hides the application's quality metrics. We ask how early, and how often, a passive observer of encrypted
+traffic can warn of a sustained drop in the received video frame rate. On Google Meet and Microsoft Teams calls under
+emulated network impairments, a random forest on per-second Internet Protocol (IP) and User Datagram Protocol (UDP)
+header features warns of \warnMeet\% (Meet) and \warnTeams\% (Teams) of frame-rate drop onsets at least
+\warnLead\,s ahead, at about \primaryBudget\ false alarms per hour, against \warnMeetRandom\% and \warnTeamsRandom\%
+for random alarms; the advantage persists at equal realised false-alarm rates and is not explained by call age.
+Measured from the first sustained decline in received frame rate, \declineMeet\% (Meet)
+and \declineTeams\% (Teams) of onsets are still warned at least \warnLead\,s ahead, and per-second packet and byte
+counters perform comparably to full packet captures. On \tbCalls\ real-network Teams calls from a public testbed,
+with a predicted quality score as an alternative endpoint, the same approach warns of \tbWarn\% of onsets. The warning
+is modest: most onsets are abrupt, and the models we tested do not transfer between applications or throughput
+ranges; setting the alarm threshold from unlabelled target traffic recovers only part of the loss.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -46,8 +51,8 @@ video conferencing, quality of experience, encrypted traffic analysis, early war
 % ======================================================================================================== I
 \section{Introduction}
 Video conferencing is now everyday infrastructure, and the networks that carry it are judged by the calls they
-degrade. An operator who learns that a call's video is about to degrade can act before the user notices, for example
-by moving the flow to a less loaded path or raising its priority. Doing so requires a warning, not a diagnosis after
+degrade. An operator who learns that a call's video is about to degrade can act early, for example by moving the
+flow to a less loaded path or raising its priority. Doing so requires a warning, not a diagnosis after
 the fact. Modern conferencing applications, however, encrypt their media with the Secure Real-time Transport Protocol
 (SRTP)~\cite{rfc3711}; an observer in the network sees packet sizes and arrival times, and at most the unencrypted
 Real-time Transport Protocol (RTP) headers~\cite{rfc3550}, but not the application's quality metrics.
@@ -60,22 +65,23 @@ RTP headers~\cite{song2024concurrent} or predicts freezes from client-side or Wi
 measurements~\cite{yan2018freezing,gurses2026transport}. None of the studies we found evaluates warnings several
 seconds ahead from IP/UDP headers alone, scored as alarms under a false-alarm budget.
 
-We study this question with analysis plans that were committed to the project repository before each analysis ran.
-Our contributions are:
+We study this question with analysis plans committed to the project repository before the analyses ran
+(\appref{app:reg} lists them). Our contributions are:
 \begin{itemize}
-\item An evaluation of early warning from encrypted traffic, scored onset by onset under false-alarm budgets. A
-  random forest on IP/UDP features warns of \warnMeet\%~\warnMeetCI\ of Meet and \warnTeams\%~\warnTeamsCI\ of Teams
-  onsets at least \warnLead\,s ahead, at a mean of about \primaryBudget\ false alarms per hour (FA/h) across test
-  folds, against \warnMeetRandom\% and \warnTeamsRandom\% for random alarms.
-\item Evidence that much of this warning precedes visible degradation: \declineMeet\% (Meet) and \declineTeams\%
-  (Teams) of onsets are warned at least \warnLead\,s before the frame rate starts to decline.
-\item A visibility analysis for deployment: per-second packet and byte counters carry all of the warning, packet
-  sampling removes most of it, and RTP headers add less than \equivMargin\ percentage points (pp) in Teams.
-\item A replication on \tbCalls\ real-network Teams calls, where the observer warns of \tbWarn\%~\tbWarnCI\ of
-  onsets at \tbFA\fah.
-\item An analysis of the limits: traffic shifts before onsets on average but not reliably for each onset, richer
-  models extract no more warning, and models do not transfer between applications; setting the threshold from
-  unlabelled target traffic recovers part of the loss.
+\item An onset-level evaluation under false-alarm budgets: a random forest on IP/UDP features warns of
+  \warnMeet\%~\warnMeetCI\ of Meet and \warnTeams\%~\warnTeamsCI\ of Teams onsets at least \warnLead\,s ahead, at
+  about \primaryBudget\ false alarms per hour (FA/h), against \warnMeetRandom\% and \warnTeamsRandom\% for random
+  alarms, also at equal realised rates and against call age alone.
+\item \declineMeet\% (Meet) and \declineTeams\% (Teams) of onsets are warned at least \warnLead\,s before the first
+  sustained decline in received frame rate, a frame-rate event that users may not be the first to notice.
+\item Per-second packet and byte counters perform comparably to full captures, packet sampling removes most of the
+  warning, and reading RTP headers adds less than \equivMargin\ percentage points (pp) in Teams at the primary
+  operating point and alignment, but not at every operating point or alignment.
+\item A corroboration on \tbCalls\ real-network Teams calls with an alternative endpoint, a predicted quality score:
+  \tbWarn\%~\tbWarnCI\ of onsets are warned at \tbFA\fah.
+\item An analysis of the limits: traffic shifts before onsets on average but not for each onset, the richer models we
+  tested extract no more warning, and models do not transfer between applications; a label-free threshold recovers
+  part of the loss.
 \end{itemize}
 The main limit is the size of the effect: most onsets are not warned, and a deployment would need data from the
 target application and network to set its model and threshold.
@@ -154,13 +160,18 @@ $s$ claims that an onset will start within $h$ to \wmax\,s. It is credited to on
 \begin{equation}
   s + h + 1 \le t \le s + \wmaxPlusOne, \label{eq:credit}
 \end{equation}
-where $h \in \{1, 3, 5\}$\,s is the horizon. Matching is one to one: each onset takes the earliest unused alarm in its
-window. Unmatched alarms outside degraded episodes are false alarms. The lead time of a credited alarm is measured from
-the moment it can be issued,
+where $h \in \{1, 3, 5\}$\,s is the nominal horizon. Matching is one to one: each onset takes the earliest unused
+alarm in its window. The lead time of a credited alarm is measured from the moment it can be issued,
 \begin{equation}
   \ell = t - s - 1 - p, \label{eq:lead}
 \end{equation}
-where $p = \procTime$\,s is the measured worst-case time to compute the features and the score.
+where $p = \procTime$\,s is the measured worst-case time to compute the features and the score; a credited alarm
+therefore delivers between $h - p$ and $\wmax - p$ seconds of warning.
+
+\emph{False alarms.} Unmatched alarms in scored seconds (after the startup, with a label, outside degraded episodes)
+are false alarms; unmatched alarms inside a degraded episode or in an unlabelled second count as alarms during
+degradation (\appref{app:review} reports both). Near the end of a call an alarm whose credit window runs past the
+data counts as false unless an onset within the data credits it.
 
 \emph{Metrics.} The primary metric is the \emph{warned share}, the fraction of onsets credited with
 $\ell \ge \warnLead$\,s. We report it with the false alarms per hour of scored time (FA/h) reached on held-out calls
@@ -194,7 +205,9 @@ and the capture.
 \emph{MMSys 2024 testbed.} The challenge's testbed set~\cite{khairy2024mmsys,mmsysrepo} holds peer-to-peer Teams
 calls between testbed nodes on real Internet service providers, wired and wireless. Each call carries \tbStep\,ms
 summaries of network features computed by the receiving endpoint and a \emph{predicted} video quality score (0--5),
-not packets or a frame rate. The senders ran one of \tbPolicies\ bandwidth estimators of the challenge (sender
+not packets or a frame rate. The challenge describes the score as the output of reference-free and reference-based
+deep-learning models that map the received streams to a mean opinion score and correlate closely with crowdsourced
+ratings~\cite{khairy2024mmsys}; its time resolution, smoothing and delay are not documented. The senders ran one of \tbPolicies\ bandwidth estimators of the challenge (sender
 policies) rather than stock Teams, and the network paths between nodes are not identified. We drew \tbCalls\ calls at
 random before reading any label. Onsets follow Eq.~(\ref{eq:onset}) with a fixed drop of \tbDrop\ quality points
 below the baseline (baseline at least \tbBaseFloor), which yields \tbOnsets\ onsets in \tbCallsWithOnset\ calls.
@@ -216,7 +229,7 @@ Dataset & App & Calls & Onsets (calls) & Length (s) & Use \\
 vcaml in-lab & Meet & \callsMeet & \onsetsMeet\ (\callsWithOnsetMeet) & \lenMeet & main \\
 vcaml in-lab & Teams & \callsTeams & \onsetsTeams\ (\callsWithOnsetTeams) & \lenTeams & main \\
 vcaml in-lab & Webex & \callsWebex & \onsetsWebex\ (\callsWithOnsetWebex) & -- & descriptive \\
-MMSys testbed & Teams & \tbCalls & \tbOnsets\ (\tbCallsWithOnset) & \tbLength & replication \\
+MMSys testbed & Teams & \tbCalls & \tbOnsets\ (\tbCallsWithOnset) & \tbLength & corroboration \\
 MMSys emulated & Teams & \capSample & \capDrops\ drops (\capDropCalls) & -- & reaction times \\
 \bottomrule
 \end{tabular}
@@ -241,29 +254,35 @@ sender timestamps and were never used.
 minimum leaf size \rfLeaf, balanced class weights) in scikit-learn~\cite{pedregosa2011sklearn}, trained to flag
 seconds whose credit window, Eq.~(\ref{eq:credit}), contains an onset. Logistic regression and gradient boosting
 serve as other model families; a gated recurrent unit (GRU)~\cite{cho2014gru} over the raw sequence and a CUSUM
-change-point detector~\cite{page1954cusum} serve as temporal baselines. No model was tuned.
+change-point detector~\cite{page1954cusum} serve as temporal baselines. No model was tuned; \appref{app:models}
+gives every configuration.
 
 \emph{Thresholds.} The labelled threshold is the one with the highest recall on validation calls among those with at
-most the budget's FA/h (budgets \budgetLow--\budgetHigh\fah; primary \primaryBudget). A \emph{label-free threshold}
-uses no labels of the target calls: it matches the alarm rate that the source model produced on its own validation
-calls, or it uses out-of-bag scores of the training calls. We also tested thresholds with finite-sample guarantees
-from conformal risk control~\cite{angelopoulos2022crc} and learn-then-test~\cite{angelopoulos2025ltt}.
+most the budget's FA/h (budgets \budgetLow--\budgetHigh\fah; primary \primaryBudget); if none meets the budget, the
+highest candidate is used. A \emph{label-free threshold} uses no labels of the target calls: it matches the alarm rate
+that the source model produced on its own validation calls, or it uses out-of-bag scores of the training calls. We
+also tested conformal risk control~\cite{angelopoulos2022crc} and learn-then-test~\cite{angelopoulos2025ltt}, which
+bound a capped per-call alarm rate (\appref{app:crc}).
 
 \emph{Baselines and controls.} Random alarms are uniform random scores thresholded by the same rule. The byte-rate
-rule alarms when the byte count falls below the median of the previous 10\,s. Negative controls retrain the model on
-onsets permuted across training calls, and shift onsets away from their true times at test time.
+rule alarms when the byte count falls below the median of the previous 10\,s. A call-age baseline is the random
+forest with one input, the seconds elapsed since the start of the call. Negative controls retrain the model on onsets
+permuted across training calls, and shift onsets away from their true times at test time.
 
 \emph{Validation and statistics.} Calls are split into \folds\ folds grouped by impairment profile; the test fold is
 $k$, the validation fold $k+1$, and the other three train. Metrics are pooled over the test folds and averaged over
 \draws\ random fold draws. We report 95\% confidence intervals (CIs) from a percentile bootstrap over profiles
-($B = \bootB$) that recomputes the five-draw mean in each replicate; differences between methods use the same resamples and are therefore paired.
+($B = \bootB$) that recomputes the five-draw mean in each resample; differences between methods use the same resamples and are therefore paired.
 Within an application each call has its own profile, so this equals the call-level bootstrap. On the testbed, where
 network paths are unknown, folds and resampling use blocks of \tbBlock\ consecutive call numbers. Registered secondary
-comparisons use a Holm step-down correction; we label model-family, stratification and post hoc results as
-exploratory. % TODO: cite Holm (1979) once the publisher page has been checked.
+comparisons use a Holm step-down correction~\cite{holm1979}; we label model-family, stratification and post hoc
+results as exploratory. Thresholds set on validation calls reach different rates on test calls for different
+methods, so we also compare methods at equal realised rates (\appref{app:review}).
 
-\emph{Pre-registration.} Every analysis plan, including its endpoint, thresholds and decision rule, was committed to
-the repository before the analysis ran. Analyses added after seeing results are marked as post hoc.
+\emph{Registration.} The primary analysis (label, endpoint, thresholds, hypotheses, run plan) was frozen before its
+runs, after exploratory runs under an earlier protocol on the same IP/UDP data and before any model saw RTP features.
+Every later plan, with its decision rule, was committed before the analysis ran; analyses added after seeing results
+are marked post hoc (\appref{app:reg}).
 
 % ======================================================================================================= VI
 \section{Results}
@@ -281,6 +300,14 @@ warns of \warnMeetLogReg\% / \warnTeamsLogReg\% and gradient boosting of \warnMe
 random alarms. Trained on permuted onsets, the model falls to \shuffledMeet\% / \shuffledTeams\%, so the warning does
 not arise from the evaluation pipeline. On the few Webex onsets (descriptive), the observer warns of \warnWebex\%.
 
+The methods reach different rates on test calls (Table~\ref{tab:main}). Compared at equal realised rates, with each
+method's threshold set on its pooled test scores (oracle thresholds; post hoc, \appref{app:review}), the model's
+advantage over random alarms at no more than \primaryBudget\fah\ is \mrMeetMinusRandomTen\pp~\mrMeetMinusRandomTenCI\
+(Meet), \mrTeamsMinusRandomTen\pp~\mrTeamsMinusRandomTenCI\ (Teams) and \mrTbMinusRandomTen\pp~\mrTbMinusRandomTenCI\
+(testbed), and it stays above zero at \matchedLow\ and \matchedMid\fah. Onsets cluster by call age, but call age
+cannot select calls: at equal rates a model of call age alone warns of no lab onset and of \mrTbAgeTen\% of testbed
+onsets.
+
 The warned share depends on the false-alarm budget (Fig.~\ref{fig:curve}). At the lowest rates reached on test calls
 it is \lowMeetBudgetTwo\%~\lowMeetBudgetTwoCI\ for Meet at \lowMeetBudgetTwoFA\fah, and
 \lowTeamsBudgetOne\%~\lowTeamsBudgetOneCI\ at \lowTeamsBudgetOneFA\fah\ and \lowTeamsBudgetTwo\%~\lowTeamsBudgetTwoCI\
@@ -289,12 +316,13 @@ validation folds with under an hour of scored time, so deployment at such rates 
 validation traffic. A horizon of $h = 5$\,s lowers the share to \warnMeetHFive\% (Meet) and \warnTeamsHFive\%
 (Teams).
 
-An onset is a threshold crossing, so a warning before it may come after the video has begun to degrade. Measured
+An onset is a threshold crossing, so a warning before it may come after the frame rate has begun to fall. Measured
 instead from the \emph{decline start}, the first second after which the frame rate stays below \declineFracPct\% of
 its baseline until the onset, the observer warns of \declineMeet\%~\declineMeetCI\ of Meet and
-\declineTeams\%~\declineTeamsCI\ of Teams onsets at least \warnLead\,s before any visible degradation. The
-applications differ: \abruptTeams\% of Teams onsets are abrupt, with no decline beforehand, whereas Meet onsets follow
-a median of \declineMedianMeet\,s of decline.
+\declineTeams\%~\declineTeamsCI\ of Teams onsets at least \warnLead\,s before the first sustained decline in received
+frame rate. This is a frame-rate event, not the moment a user notices: Teams lowers its resolution before
+\heightLoweredTeams\% of onsets (Section~\ref{sec:limited}). The applications differ: \abruptTeams\% of Teams onsets
+are abrupt, with no decline beforehand, whereas Meet onsets follow a median of \declineMedianMeet\,s of decline.
 
 \begin{table*}[t]
 \caption{Onsets warned at least \warnLead\,s ahead (\%, 95\% CI) and false alarms per hour (FA/h) on held-out calls,
@@ -319,7 +347,10 @@ Random alarms & \warnMeetRandom\ \warnMeetRandomCI & \faMeetRandom & \warnTeamsR
 \end{tabular}
 \\[2pt]\footnotesize Lab: \featIPUDP\ IP/UDP features (RTP observer: \featRTP\ more), profile-level bootstrap. Real
 network: \tbFeatIPUDP\ and \tbFeatRTP\ features from interval summaries, block bootstrap; label is a predicted quality
-score.
+score. The Meet byte-rate rule credits no onset in any draw, so every bootstrap resample is zero and its percentile
+interval degenerates; an exact binomial interval for 0 of \onsetsMeet\ onsets is [0, \ruleMeetExactHi]. Thresholds
+are set for the same validation budget, so the realised FA/h differ between methods; \appref{app:review}
+compares methods at equal realised rates.
 \end{table*}
 
 \begin{figure}[t]
@@ -331,30 +362,31 @@ at every rate reached; in Meet the byte-rate rule warns of no onset.}
 \label{fig:curve}
 \end{figure}
 
-\subsection{Real-network replication}
+\subsection{Real-network corroboration}
 \label{sec:real}
 On the testbed, the IP/UDP observer warns of \tbWarn\%~\tbWarnCI\ of \tbOnsets\ onsets at least \warnLead\,s ahead
 at \tbFA\fah, against \tbWarnRandom\% for random alarms (\tbMinusRandom\pp~\tbMinusRandomCI; call-level interval of
-the share \tbWarnCallCI). This matches the in-lab result (Table~\ref{tab:main}) on different data: real networks, a
-predicted quality score as the label, challenge sender policies instead of stock Teams, and unknown network paths.
-Every sender policy is warned above chance (\tbPolicyMin--\tbPolicyMax\%; Appendix~\ref{app:policy}); the policy that
+the share \tbWarnCallCI). This corroborates the in-lab result (Table~\ref{tab:main}) with an alternative endpoint
+rather than repeating it: the label is a predicted quality score with an absolute onset rule, the traffic is
+endpoint summaries, the senders run challenge policies, and the network paths are unknown. Every sender policy is warned above chance (\tbPolicyMin--\tbPolicyMax\%; \appref{app:policy}); the policy that
 the challenge ranked best is the hardest to warn on (\tbWarnPolicyB\%).
 
-Three checks guard against an artefact of the predicted label. First, a lagging score would make warning look
+Three checks guard against an artefact of the label's alignment. First, a lagging score would make warning look
 easier; before fitting any model we estimated the lag between changes in receiving rate and in quality, and the
 pooled correlation peaks at lag \tbLag\,s ($r = \tbLagCorr$, at most \tbLagOtherMax\ in magnitude at other lags;
-\tbLagCallsAtZero\ of \tbCalls\ calls peak at \tbLag). Shifting the label by one second either way changes the
-warned share by at most \tbShiftMaxChange\pp. Second, measured from the first dip of quality below the baseline,
+\tbLagCallsAtZero\ of \tbCalls\ calls peak at \tbLag); shifting the label by one second changes the warned share by
+at most \tbShiftMaxChange\pp. Second, measured from the first dip of quality below the baseline,
 \tbDecline\%~\tbDeclineCI\ of onsets are still warned at least \warnLead\,s ahead. Third, a model trained on permuted
-onsets warns of only \tbShuffled\%. On real networks the learned model clearly beats the byte-rate rule, by
+onsets warns of only \tbShuffled\%. None of these can establish the timing of the quality model itself, which is
+undocumented. On real networks the learned model clearly beats the byte-rate rule, by
 \tbMinusByte\pp~\tbMinusByteCI, whereas in the lab the Teams advantage was inconclusive (Section~\ref{sec:observer});
 RTP-equivalent counters add \tbRTPMinusIPUDP\pp~\tbRTPMinusIPUDPCI.
 
 \subsection{What the observer needs to see}
 \label{sec:observer}
 Operators rarely capture every packet. Table~\ref{tab:visibility} compares visibility levels. Per-second packet and
-byte counters alone (\countersFeatures\ inputs) warn as well as the full capture: \countersMeet\% in Meet
-(\countersMinusMeet\pp~\countersMinusMeetCI) and \countersTeams\% in Teams
+byte counters alone (\countersFeatures\ inputs) perform comparably to the full capture, with no statistically
+detectable loss: \countersMeet\% in Meet (\countersMinusMeet\pp~\countersMinusMeetCI) and \countersTeams\% in Teams
 (\countersMinusTeams\pp~\countersMinusTeamsCI). Packet sampling removes most of the warning: with one packet in ten
 the shares fall to \sampleTenMeet\% and \sampleTenTeams\%, with one in a hundred to \sampleHundredMeet\% and
 \sampleHundredTeams\%. The counters must be exported every second, far finer than common flow-export settings.
@@ -362,7 +394,10 @@ the shares fall to \sampleTenMeet\% and \sampleTenTeams\%, with one in a hundred
 Reading RTP headers gives no consistent advantage. The registered comparison shows no difference (Meet
 \hThreeMeet\pp~\hThreeMeetCI, Teams \hThreeTeams\pp~\hThreeTeamsCI), and an equivalence test with a \equivMargin\pp\
 margin~\cite{schuirmann1987tost} establishes that any RTP gain in Teams is below \equivMargin\pp\ (90\% CI
-\equivTeamsCI, $p = \equivTeamsP$). For Meet, the \onsetsMeet\ onsets cannot exclude gains up to the upper end of the
+\equivTeamsCI, $p = \equivTeamsP$) at the primary operating point and label alignment. The bound depends on both:
+with the label aligned two seconds later instead of one, RTP adds \shiftTwoHThreeTeams\pp~\shiftTwoHThreeTeamsCI\ in
+Teams (registered sensitivity analysis), and at \budgetHigh\fah\ and $h = 5$\,s it adds
+\holmTeamsRTP\pp~\holmTeamsRTPCI, a secondary comparison that survives the Holm correction. For Meet, the \onsetsMeet\ onsets cannot exclude gains up to the upper end of the
 90\% CI \equivMeetCI. One secondary model, gradient boosting, gains \hThreeMeetHgb\pp~\hThreeMeetHgbCI\ from RTP
 headers in Meet (exploratory).
 
@@ -373,7 +408,8 @@ clear (Section~\ref{sec:real}).
 
 \begin{table}[t]
 \caption{What the observer needs to see: onsets warned at least \warnLead\,s ahead (\%, 95\% CI) at
-\primaryBudget\,FA/h. Per-second counters lose nothing; packet sampling loses most of the warning.}
+\primaryBudget\,FA/h. Per-second counters show no statistically detectable loss; packet sampling loses most of the
+warning.}
 \label{tab:visibility}
 \centering
 \footnotesize
@@ -402,22 +438,25 @@ leaves its normal range before the frame rate more often than the reverse: the d
 for example, \precedenceTeamsBytes\pp~\precedenceTeamsBytesCI\ for the Teams byte rate, and every primary
 per-onset interval includes zero. Traffic changes thus precede onsets on average, but individual onsets show no
 reliable ordering. The Teams interval of the average shift also includes zero under a stricter bootstrap that resamples
-blocks of calls with similar throughput (\hOneTeamsThroughputCI\,ms).
+blocks of calls with similar throughput (\hOneTeamsThroughputCI\,ms). The averages need control periods, so
+Fig.~\ref{fig:event} uses the calls with an onset and at least five control seconds (\esCallsMeet\ of
+\callsWithOnsetMeet\ Meet and \esCallsTeams\ of \callsWithOnsetTeams\ Teams calls); it describes calls with longer
+stretches of normal traffic.
 
 \emph{Receiver view.} A privileged observer at the receiver with \featReceiver\ WebRTC statistics, reported with a
 1\,s delay, warns of \receiverMeet\%~\receiverMeetCI\ of Meet and \receiverTeams\%~\receiverTeamsCI\ of Teams onsets;
 neither differs significantly from the network observer (\receiverMinusMeet\pp~\receiverMinusMeetCI,
 \receiverMinusTeams\pp~\receiverMinusTeamsCI), and adding IP/UDP features helps only in Meet
-(\receiverPlusIPUDPMinusMeet\pp~\receiverPlusIPUDPMinusMeetCI). Before an onset, the receiver's jitter-buffer delay
-rises first, consistent with late-arriving frames draining the buffer; a simple queueing model explains this order
-but not the one-second timing.
+(\receiverPlusIPUDPMinusMeet\pp~\receiverPlusIPUDPMinusMeetCI). Before an onset the receiver's jitter-buffer delay
+rises first; a simple queueing model explains this order but not the one-second timing.
 
 \emph{Richer models.} A GRU over the raw sequence warns of \gruMeet\% (Meet) and \gruTeams\% (Teams), \gruMinusMeet\
 and \gruMinusTeams\pp\ relative to the random forest; CUSUM is at chance (\cusumMeet\% / \cusumTeams\%); a 5\,s history
 performs as well as 11\,s (\historyFiveMinusMeet\pp, \historyFiveMinusTeams\pp) and a 20\,s history does not help.
 Removing any single feature family costs at most \ablationMaxLoss\pp, while permuting the rate or the inter-arrival
-features lowers the share to \permIatMeet--\permRateTeams\%: these families carry the signal and overlap. The results are consistent with a limit in the signal rather than in the
-model, within the model families we tested.
+features lowers the share to \permIatMeet--\permRateTeams\%: these families carry the signal and overlap. None of the
+models we tested overcame the limit. They were not tuned, so a tuned or different architecture might extract more;
+our evidence bounds these models, not the predictability of onsets.
 
 \emph{Different adaptation (exploratory).} The applications degrade differently: Meet keeps its resolution through
 \heightHeldMeet\% of onsets and lowers its frame rate gradually, whereas Teams lowers its resolution before
@@ -427,27 +466,29 @@ about these mechanisms were not supported; this description is post hoc.
 \emph{Observation limit.} On \capDrops\ sudden capacity drops in \capDropCalls\ of \capSample\ emulated calls
 (Fig.~\ref{fig:capdrop}), queuing delay rises within a median of \capDropDelay\,s~\capDropDelayCI\ and the receive
 rate falls within \capDropRate\,s~\capDropRateCI, whereas the predicted video quality drops after
-\capDropQuality\,s~\capDropQualityCI. The same detectors fire within one second at only
-\placeboDelayWithinOne--\placeboRateWithinOne\% of points far from any capacity change. The network change leads the
-quality drop by a median of \capDropLeadMedian\,s and by at least \warnLead\,s in only \capDropLeadThree\% of
-\capDropBoth\ drops (descriptive). For sudden impairments, network signals react within a fraction of a second and
-video quality about a second later, rarely more.
+\capDropQuality\,s~\capDropQualityCI\ (intervals resample calls, keeping each call's drops together). The same
+detectors fire within one second at only \placeboDelayWithinOne--\placeboRateWithinOne\% of points far from any
+capacity change. The network change leads the quality drop by a median of \capDropLeadMedian\,s and by at least
+\warnLead\,s in only \capDropLeadThree\% of \capDropBoth\ drops (descriptive). For sudden capacity drops in this
+emulated set, network signals react within a fraction of a second and video quality about a second later, rarely
+more; degradations with other causes may leave more or less time.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_event_study}
 \caption{Average traffic around onsets (mean over calls, 95\% CI; z-scores relative to control periods of the same
-calls). Byte rate and inter-arrival variability shift seconds before the average Teams onset; this average does not
-imply that traffic moves before the frame rate for each onset.}
+calls; \esCallsMeet\ Meet and \esCallsTeams\ Teams calls with at least five control seconds). Byte rate and
+inter-arrival variability shift seconds before the average Teams onset; this average does not imply that traffic
+moves before the frame rate for each onset.}
 \label{fig:event}
 \end{figure*}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig4_capacity_drop}
-\caption{Reaction to \capDrops\ sudden capacity drops in the emulated set (share of drops reached by each time;
-marker: median). Queuing delay and receive rate react within a fraction of a second; predicted video quality follows
-about a second later.}
+\caption{Reaction to \capDrops\ sudden capacity drops in \capDropCalls\ calls of the emulated set (share of drops
+reached by each time; marker: median; intervals in the text resample calls). Queuing delay and receive rate react
+within a fraction of a second; predicted video quality follows about a second later.}
 \label{fig:capdrop}
 \end{figure}
 
@@ -464,9 +505,11 @@ at \labelFreeTeamsFA\fah, without any target labels (\labelFreeMinusTransferMeet
 \labelFreeMinusTransferTeams\pp\ over transfer); at a fixed \primaryBudget\ alarms per hour the shares are
 \labelFreeTenMeet\% and \labelFreeTenTeams\%. The remaining gap to in-application training is not significant but
 wide (Meet \labelFreeMinusInappMeet\pp~\labelFreeMinusInappMeetCI, Teams
-\labelFreeMinusInappTeams\pp~\labelFreeMinusInappTeamsCI). A guaranteed label-free threshold reaches
-\crcTransferMeet\% for Meet but at \crcTransferMeetFA\fah, comparable to in-application training at a similar rate
-(\lowMeetBudgetTwenty\% at \lowMeetBudgetTwentyFA\fah). Standard unlabelled domain adaptation (importance weighting,
+\labelFreeMinusInappTeams\pp~\labelFreeMinusInappTeamsCI). A label-free threshold from conformal risk control reaches
+\crcTransferMeet\% for Meet at a pooled \crcTransferMeetFA\fah, comparable to in-application training at a similar
+rate (\lowMeetBudgetTwenty\% at \lowMeetBudgetTwentyFA\fah). It bounds a different quantity, the expected per-call
+alarm rate capped at \crcCap\ per hour; a short call reaches the cap with one alarm, so the pooled rate is not bounded
+(\appref{app:crc}). Standard unlabelled domain adaptation (importance weighting,
 per-domain standardisation) did not help and lowered the cross-application share, because source and target traffic
 barely overlap.
 
@@ -480,21 +523,24 @@ leaving out the highest third costs \highTertileMinusTeams\pp~\highTertileMinusT
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig5_transfer}
-\caption{Transfer and calibration (warned share with 95\% CI; label: FA/h reached). Transfer warns almost nothing; a
-label-free threshold recovers much of the loss without target labels; the guaranteed threshold reaches its share in
-Meet only at about twice the budget.}
+\caption{Transfer and calibration (warned share with 95\% CI; label: pooled FA/h reached). Transfer warns almost
+nothing; a label-free threshold recovers much of the loss without target labels; the conformal threshold, which
+bounds a capped per-call alarm rate, reaches its share in Meet only at about twice the budget in pooled terms.}
 \label{fig:transfer}
 \end{figure}
 
 % ====================================================================================================== VII
 \section{Discussion}
+\label{sec:discussion}
 \emph{What an operator gets.} The observer needs only per-second packet and byte counters of a call's downlink, so
 it could run on flow telemetry exported at one-second granularity. Scoring is cheap: \costBatchedMs\,ms per
 call-second in batches, about \costBatchedCalls\ concurrent calls per processor core, and \costStreamMs\,ms per
 call-second in streaming mode, about \costStreamCalls\ calls per core, on an Intel Core i7-1165G7, excluding packet
-capture and parsing. At \primaryBudget\fah, about \precisionMeet\% (Meet) and \precisionTeams\% (Teams) of alarms are
-followed by an onset, and the warned episodes cover \degradedCoveredMeet\% and \degradedCoveredTeams\% of the degraded
-time. The longest Teams episodes are rarely warned (\longestThirdTeams\% versus \otherThirdsTeams\% for the rest); a
+capture and parsing. At \primaryBudget\fah\ the model raises \accMeetModelAlarms\ (Meet) and \accTeamsModelAlarms\
+(Teams) alarms per monitored hour, counting those during degradation; \accMeetModelPrecAny\% and
+\accTeamsModelPrecAny\% of them credit an onset, \accMeetModelPrecThree\% and \accTeamsModelPrecThree\% with at least
+\warnLead\,s of warning (\appref{app:review}). The warned episodes cover \degradedCoveredMeet\% and
+\degradedCoveredTeams\% of the degraded time. The longest Teams episodes are rarely warned (\longestThirdTeams\% versus \otherThirdsTeams\% for the rest); a
 third of episode lengths are lower bounds, because labels end before recovery.
 
 \emph{What is missed and why alarms are false.} Most onsets are missed: \missedMeet\% in Meet and \missedTeams\% in
@@ -508,11 +554,15 @@ reported false-alarm rates are slightly conservative.
 \emph{When acting pays off (exploratory).} Whether a warning is worth acting on depends on quantities we did not
 measure. We assumed that acting on an alarm succeeds with probability $q \in \{0.2, 0.5, 0.8\}$, that a successful
 action saves a fraction $f \in \{0.25, 0.5, 1\}$ of the warned episode, and that every alarm costs
-$c \in \{0, 1, 5\}$ degraded seconds. Under these assumptions the benefit is positive only when an action costs about
-one degraded second or less. Per-alarm explanations of the model do not separate correct from false alarms.
+$c \in \{0, 1, 5\}$ degraded seconds. Acting then pays off only if an alarm costs less than \cbBreakMidMeet\ (Meet)
+and \cbBreakMidTeams\ (Teams) degraded seconds at $q = f = 0.5$, and less than \cbBreakHighMeet\ and
+\cbBreakHighTeams\ in the most favourable case (\appref{app:cost}). Per-alarm explanations
+of the model do not separate correct from false alarms.
 
-\emph{Limitations and threats to validity.} The in-lab impairments are emulated throughput profiles, and the onset
-counts are small (\onsetsMeet\ in Meet), which widens every Meet interval. Models trained in the lab stay almost
+\emph{Limitations and threats to validity.} The endpoint is the received frame rate, a measurable application event,
+not user-perceived quality: a lower resolution, freezes or added latency may affect users before or without a
+frame-rate onset. The in-lab impairments are emulated throughput profiles, the calls are short (median \lenMeet\,s in
+Meet), and the onset counts are small (\onsetsMeet\ in Meet), which widens every Meet interval. Models trained in the lab stay almost
 silent on short real-world captures of the vcaml release (\realAlarmsMeet\ and \realAlarmsTeams\ alarms per hour on
 \realCapturesMeet\ and \realCapturesTeams\ captures, against \labAlarmsMeet\ and \labAlarmsTeams\ on lab calls); real
 traffic differs from the lab traffic in level and in other features, so these are not false-alarm rates, and they say
@@ -524,12 +574,14 @@ the rate in any one deployment can be far from the budget.
 
 % ===================================================================================================== VIII
 \section{Conclusion}
-A passive observer of encrypted IP/UDP traffic can warn of sustained video quality drops seconds before they happen,
+A passive observer of encrypted IP/UDP traffic can warn of sustained frame-rate drops seconds before they happen,
 but only for a minority of them: \warnMeet\% of Meet and \warnTeams\% of Teams onsets in the lab, and \tbWarn\% of
-onsets on real networks, at about \primaryBudget\ false alarms per hour. Per-second counters suffice and RTP headers
-add little. The warning is limited by abrupt onsets and by how differently applications adapt, and models do not
-transfer between applications or throughput ranges without recalibration. Labelled data from the target application
-and network, and labels from real deployments, would change what such an observer can promise.
+quality-score onsets on real networks, at about \primaryBudget\ false alarms per hour. The advantage over chance
+holds at equal realised false-alarm rates and is not explained by call age. Per-second counters perform comparably
+to full captures, and RTP headers add little at the primary operating point and alignment. Abrupt onsets and the differences in how
+applications adapt limit the models we tested, and these models do not transfer between applications or throughput
+ranges without recalibration. Labelled data from the target application and network, and labels from real
+deployments, would change what such an observer can promise.
 
 \section*{Availability}
 The code, the analysis plans and every table and figure are available under the MIT licence (link added at
@@ -572,6 +624,186 @@ All registered before the run: label shifted one second later (\tbShiftMinus\%~\
 (\tbShiftPlus\%~\tbShiftPlusCI); larger drops of one quality point (\tbDropOneOnsets\ onsets,
 \tbDropOne\%~\tbDropOneCI); permuted training onsets (\tbShuffled\%~\tbShuffledCI, \tbShuffledMinusRandom\pp\ over
 random alarms); horizons $h = 3$ and 5\,s (\tbWarnHThree\% and \tbWarnHFive\%).
+
+\section{Model configurations}
+\label{app:models}
+No hyperparameter search was run. The primary protocol fixed the settings of the random forest, logistic regression
+and gradient boosting; those of the GRU and CUSUM were registered before their first run. \emph{Random forest:} \rfTrees\
+trees, minimum leaf size \rfLeaf, square-root feature sampling, class weights balanced per bootstrap sample.
+\emph{Logistic regression:} standardised inputs, L2 penalty with $C = \lrC$, at most \lrIter\ iterations, balanced
+class weights. \emph{Gradient boosting} (histogram-based): \hgbIter\ iterations, learning rate \hgbRate, at most
+\hgbLeaves\ leaves, minimum leaf size \hgbLeaf, no early stopping, balanced class weights. \emph{GRU:} one layer with
+\gruHidden\ hidden units over the IP/UDP features of the last \gruContext\ rows, standardised with training-fold
+statistics; class-weighted binary cross-entropy, Adam with learning rate \gruLR, batches of \gruBatch, at most
+\gruEpochs\ epochs with early stopping on the validation calls' loss (patience \gruPatience, best epoch restored).
+\emph{CUSUM:} one-sided cumulative sums of the byte-rate drop and of the rise in inter-arrival variability against a
+causal robust reference (median and scaled median absolute deviation of the previous \cusumRef\ rows, at least
+\cusumMinRef), allowance $k = \cusumK$, no reset; the score is the larger of the two sums. All models use the folds,
+training rows, targets and threshold rule of the primary model.
+
+\section{Post hoc checks: matched rates, alarm accounting, call age}
+\label{app:review}
+These checks were added after all other results had been seen (\appref{app:reg}); they change no registered
+result. Random forest on IP/UDP features, $h = 1$\,s, five fold draws; lab intervals from the profile-level bootstrap
+and testbed intervals from the block bootstrap, paired across methods.
+
+\emph{Matched realised rates.} Per fold draw and method, one threshold is set on the pooled test scores; the warned
+share at rate $b$ is the largest share with at most $b$ false alarms per hour on the test calls, recomputed in every
+bootstrap resample (Table~\ref{tab:matched}). These thresholds use test labels, so they compare rankings at an equal
+rate and are not deployable. At \primaryBudget\fah\ the model exceeds the byte-rate rule by
+\mrMeetMinusRuleTen\pp~\mrMeetMinusRuleTenCI\ (Meet), \mrTeamsMinusRuleTen\pp~\mrTeamsMinusRuleTenCI\ (Teams) and
+\mrTbMinusRuleTen\pp~\mrTbMinusRuleTenCI\ (testbed), and RTP headers change the lab shares by
+\mrMeetRTPMinusTen\pp~\mrMeetRTPMinusTenCI\ (Meet) and \mrTeamsRTPMinusTen\pp~\mrTeamsRTPMinusTenCI\ (Teams).
+
+\begin{table*}[t]
+\caption{Onsets warned at least \warnLead\,s ahead (\%) at equal realised false-alarm rates on the test calls (oracle
+thresholds, post hoc). Differences with 95\% CIs, paired.}
+\label{tab:matched}
+\centering
+\footnotesize
+\begin{tabular}{@{}llrrrrrll@{}}
+\toprule
+Data & At most & Model & RTP & Rule & Random & Call age & Model $-$ random (pp) & Model $-$ rule (pp) \\
+\midrule
+Meet, lab & \matchedLow\,FA/h & \mrMeetModelTwo & \mrMeetRTPTwo & \mrMeetRuleTwo & \mrMeetRandomTwo & \mrMeetAgeTwo & \mrMeetMinusRandomTwo\ \mrMeetMinusRandomTwoCI & \mrMeetMinusRuleTwo\ \mrMeetMinusRuleTwoCI \\
+ & \matchedMid\,FA/h & \mrMeetModelFive & \mrMeetRTPFive & \mrMeetRuleFive & \mrMeetRandomFive & \mrMeetAgeFive & \mrMeetMinusRandomFive\ \mrMeetMinusRandomFiveCI & \mrMeetMinusRuleFive\ \mrMeetMinusRuleFiveCI \\
+ & \primaryBudget\,FA/h & \mrMeetModelTen & \mrMeetRTPTen & \mrMeetRuleTen & \mrMeetRandomTen & \mrMeetAgeTen & \mrMeetMinusRandomTen\ \mrMeetMinusRandomTenCI & \mrMeetMinusRuleTen\ \mrMeetMinusRuleTenCI \\
+Teams, lab & \matchedLow\,FA/h & \mrTeamsModelTwo & \mrTeamsRTPTwo & \mrTeamsRuleTwo & \mrTeamsRandomTwo & \mrTeamsAgeTwo & \mrTeamsMinusRandomTwo\ \mrTeamsMinusRandomTwoCI & \mrTeamsMinusRuleTwo\ \mrTeamsMinusRuleTwoCI \\
+ & \matchedMid\,FA/h & \mrTeamsModelFive & \mrTeamsRTPFive & \mrTeamsRuleFive & \mrTeamsRandomFive & \mrTeamsAgeFive & \mrTeamsMinusRandomFive\ \mrTeamsMinusRandomFiveCI & \mrTeamsMinusRuleFive\ \mrTeamsMinusRuleFiveCI \\
+ & \primaryBudget\,FA/h & \mrTeamsModelTen & \mrTeamsRTPTen & \mrTeamsRuleTen & \mrTeamsRandomTen & \mrTeamsAgeTen & \mrTeamsMinusRandomTen\ \mrTeamsMinusRandomTenCI & \mrTeamsMinusRuleTen\ \mrTeamsMinusRuleTenCI \\
+Teams, testbed & \matchedLow\,FA/h & \mrTbModelTwo & -- & \mrTbRuleTwo & \mrTbRandomTwo & \mrTbAgeTwo & \mrTbMinusRandomTwo\ \mrTbMinusRandomTwoCI & \mrTbMinusRuleTwo\ \mrTbMinusRuleTwoCI \\
+ & \matchedMid\,FA/h & \mrTbModelFive & -- & \mrTbRuleFive & \mrTbRandomFive & \mrTbAgeFive & \mrTbMinusRandomFive\ \mrTbMinusRandomFiveCI & \mrTbMinusRuleFive\ \mrTbMinusRuleFiveCI \\
+ & \primaryBudget\,FA/h & \mrTbModelTen & -- & \mrTbRuleTen & \mrTbRandomTen & \mrTbAgeTen & \mrTbMinusRandomTen\ \mrTbMinusRandomTenCI & \mrTbMinusRuleTen\ \mrTbMinusRuleTenCI \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Alarm accounting.} Table~\ref{tab:accounting} counts every alarm at the primary operating point. In training,
+rows near the end of a call are negative unless an onset falls within the data; in scoring, the last \wmaxPlusOne\,s
+of a call, whose credit window runs past the data, do not inflate the reported rates. In the lab,
+false alarms are under-represented there: \accMeetModelEndFA\% (Meet) and \accTeamsModelEndFA\% (Teams) of false
+alarms fall in those seconds, which hold \accMeetModelEndTime\% and \accTeamsModelEndTime\% of the scored time, and
+without them the rate would be higher, \accMeetModelFANoEnd\ and \accTeamsModelFANoEnd\fah. On the testbed they are
+somewhat over-represented (\accTbModelEndFA\% of false alarms in \accTbModelEndTime\% of the time), but without
+them the rate would be \accTbModelFANoEnd\fah, against \accTbModelFA\fah\ as reported.
+
+\begin{table*}[t]
+\caption{Alarm accounting at the primary operating point (\primaryBudget\,FA/h budget, $h = 1$\,s; post hoc; 95\% CI).
+Rates per monitored hour count every second after the startup; the reported false-alarm rate uses scored seconds.}
+\label{tab:accounting}
+\centering
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & Meet, lab & Teams, lab & Teams, testbed \\
+\midrule
+All alarms per monitored hour & \accMeetModelAlarms\ \accMeetModelAlarmsCI & \accTeamsModelAlarms\ \accTeamsModelAlarmsCI & \accTbModelAlarms\ \accTbModelAlarmsCI \\
+Unmatched alarms per monitored hour & \accMeetModelUnmatched\ \accMeetModelUnmatchedCI & \accTeamsModelUnmatched\ \accTeamsModelUnmatchedCI & \accTbModelUnmatched\ \accTbModelUnmatchedCI \\
+\quad of which during degradation & \accMeetModelDegraded\ \accMeetModelDegradedCI & \accTeamsModelDegraded\ \accTeamsModelDegradedCI & \accTbModelDegraded\ \accTbModelDegradedCI \\
+False alarms per scored hour (as reported) & \accMeetModelFA\ \accMeetModelFACI & \accTeamsModelFA\ \accTeamsModelFACI & \accTbModelFA\ \accTbModelFACI \\
+Precision, credited / (credited + false) (\%) & \accMeetModelPrecRep\ \accMeetModelPrecRepCI & \accTeamsModelPrecRep\ \accTeamsModelPrecRepCI & \accTbModelPrecRep\ \accTbModelPrecRepCI \\
+Credited / all alarms (\%) & \accMeetModelPrecAny\ \accMeetModelPrecAnyCI & \accTeamsModelPrecAny\ \accTeamsModelPrecAnyCI & \accTbModelPrecAny\ \accTbModelPrecAnyCI \\
+Credited with $\ell \ge \warnLead$\,s / all alarms (\%) & \accMeetModelPrecThree\ \accMeetModelPrecThreeCI & \accTeamsModelPrecThree\ \accTeamsModelPrecThreeCI & \accTbModelPrecThree\ \accTbModelPrecThreeCI \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Call age.} At the threshold of the primary rule the call-age model reaches \ageMeetFA\fah\ (Meet),
+\ageTeamsFA\fah\ (Teams) and \ageTbFA\fah\ (testbed). In the lab no validation threshold met the budget in any of
+the \ageFoldDraws\ fold draws, so the rule fell back to its highest candidate, which alarms in nearly every call at
+the ages where onsets are most frequent and credits \ageMeet\% (Meet) and \ageTeams\% (Teams) of onsets: onsets
+cluster by call age. The registered comparison, model minus call
+age at these thresholds, is therefore \ageMinusMeet\pp~\ageMinusMeetCI\ in Meet and
+\ageMinusTeams\pp~\ageMinusTeamsCI\ in Teams, against a call-age model with roughly ten times the model's
+false-alarm rate, and \ageMinusTb\pp~\ageMinusTbCI\ on the testbed. By its registered rule, an interval above zero in
+all three datasets, this check therefore succeeded only in part, and the lab comparisons say little. At
+equal rates (Table~\ref{tab:matched}) the model exceeds call age by \mrMeetMinusAgeTen\pp~\mrMeetMinusAgeTenCI,
+\mrTeamsMinusAgeTen\pp~\mrTeamsMinusAgeTenCI\ and \mrTbMinusAgeTen\pp~\mrTbMinusAgeTenCI. Keeping each call's
+call-age alarms with probability $\pi = \min(1, b / r)$, where $r$ is the call-age model's rate, meets $b$ in
+expectation and warns of $\pi$ times its share; at $b = \primaryBudget$ this gives \ageThinMeet\%~\ageThinMeetCI,
+\ageThinTeams\%~\ageThinTeamsCI\ and \ageThinTb\%~\ageThinTbCI\ (added after the call-age result was seen).
+
+\section{Conformal thresholds: what is bounded}
+\label{app:crc}
+For a threshold $\lambda$, call $i$ with $N_i(\lambda)$ alarms in $T_i$ monitored hours has the loss
+\begin{equation}
+  L_i(\lambda) = \min\bigl(N_i(\lambda) / T_i,\ B\bigr) / B, \qquad B = \crcCap\ \text{per hour}, \label{eq:crcloss}
+\end{equation}
+and the target is $\alpha = b / B$ for budget $b$. In the label-free version $N_i$ counts all alarms, which needs no
+label and never increases with $\lambda$ (with a cooldown, raising the threshold only removes candidate seconds), so
+conformal risk control applies~\cite{angelopoulos2022crc}: with $n$ unlabelled calibration calls it chooses the
+smallest $\lambda$ with $\frac{n}{n+1}\hat{R}_n(\lambda) + \frac{1}{n+1} \le \alpha$, where $\hat{R}_n$ is the mean
+loss, and guarantees $\mathbb{E}[L_{n+1}(\hat\lambda)] \le \alpha$ for a new call exchangeable with the calibration
+calls. In the labelled version $N_i$ counts false alarms, which can rise with $\lambda$ (removing a credited alarm can
+let a later unmatched one fire), so we use learn-then-test~\cite{angelopoulos2025ltt} with $\delta = \lttDelta$.
+Three properties follow. The unit is the call, so dependence between the seconds of a call does not matter. In
+transfer, the calibration calls are unlabelled calls of the \emph{target} application, assigned to folds at random,
+so exchangeability with the test calls does not require the source and target applications to be alike. And the
+bound is on the expected capped per-call rate, which is not the pooled rate of the paper's tables: a
+\lenMeet-second call reaches the cap with a single alarm. In Meet transfer the pooled rate was \crcTransferMeetFA\fah,
+while the per-call mean false-alarm rate was \crcTransferMeetPerCall\fah~\crcTransferMeetPerCallCI, within the
+budget. The bound holds on average over calibration sets, not in every fold.
+
+\section{Cost-benefit model}
+\label{app:cost}
+With $A$ alarms per monitored hour and $E$ degraded seconds per hour in episodes whose onsets are warned at least
+\warnLead\,s ahead, the assumed net saving per hour is
+\begin{equation}
+  \text{net} = q f E - c A, \qquad c^{*} = q f E / A, \label{eq:cost}
+\end{equation}
+where $c^{*}$ is the break-even cost per alarm (Table~\ref{tab:cost}). The grid of $q$, $f$ and $c$ in
+Section~\ref{sec:discussion} is an assumption, not a measurement.
+
+\begin{table}[h]
+\caption{Cost-benefit inputs at the primary operating point and break-even cost $c^{*}$ (degraded seconds per alarm).}
+\label{tab:cost}
+\centering
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & $A$ & $E$ & \multicolumn{3}{c}{$c^{*}$ (s) at $q f =$} \\
+\cmidrule(l){4-6}
+ & (1/h) & (s/h) & 0.05 & 0.25 & 0.8 \\
+\midrule
+Meet & \cbAlarmsMeet & \cbEpisodeMeet & \cbBreakLowMeet & \cbBreakMidMeet & \cbBreakHighMeet \\
+Teams & \cbAlarmsTeams & \cbEpisodeTeams & \cbBreakLowTeams & \cbBreakMidTeams & \cbBreakHighTeams \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Registration record}
+\label{app:reg}
+Table~\ref{tab:reg} lists, for each group of analyses, the commit that registered its plan and the commit that added
+its results, in the project repository (released at submission). The primary plan is
+\texttt{v2/PROTOCOL\_V2.md} (tagged \texttt{protocol-v2-frozen}); the later plans, each with its decision rule, are
+in \texttt{docs/FINAL\_EXPERIMENTS\_PROTOCOL.md}, and their outcomes, including those that did not work, in
+\texttt{docs/FINAL\_EXPERIMENTS\_RESULTS.md}.
+
+\begin{table*}[t]
+\caption{Registration record. Plan: the commit that fixed the analysis plan; results: the commit that added the
+results. All dates are in November 2026.}
+\label{tab:reg}
+\centering
+\footnotesize
+\begin{tabular}{@{}p{5.0cm}p{2.4cm}p{3.6cm}p{5.6cm}@{}}
+\toprule
+Analyses & Plan & Results & Status \\
+\midrule
+Primary endpoint and hypotheses; ablation, transfer, sensitivity runs & \texttt{45eb131} (12th) & \texttt{e5de7fd}, \texttt{161fffe}, \texttt{beaed5d}, \texttt{f7af3ea} & registered before its runs, after exploratory runs under an earlier protocol on the same IP/UDP data \\
+Event study, matched-rate curves, recalibration & \texttt{beaed5d} (12th) & \texttt{a6b6dbf}, \texttt{c8d9389}, \texttt{324a7b8} & exploratory, plan before running \\
+Cluster bootstrap, operating curve, negative controls & \texttt{98020e0} (17th) & \texttt{324a7b8} & registered; one control amended post hoc (\texttt{5ecb9ab}) \\
+Decline start, per-onset precedence & \texttt{e0d70bf} (17th) & \texttt{324a7b8} & registered \\
+Temporal baselines, model families & \texttt{c620cef} (17th) & \texttt{324a7b8} & registered; model families exploratory \\
+Error analysis, stratification, labelled target calls & \texttt{42c9d3f} (17th) & \texttt{324a7b8}, \texttt{62ef1bb} & registered \\
+Low budgets, observation limit, label-free calibration, history, baseline floor & \texttt{51dc813} (17th) & \texttt{042f089}, \texttt{570e1ce} & registered; deviation to a random 600-call sample of the emulated set logged (\texttt{5d19253}) \\
+Receiver statistics, adaptation, out-of-bag thresholds & \texttt{d2a4082} (18th) & \texttt{9962bda} & registered; adaptation description post hoc \\
+Visibility, equivalence, operator view, shift, cost, real-world captures & \texttt{58b07cc}, \texttt{db38e80} (18th) & \texttt{d030793}, \texttt{ac4eacb} & registered \\
+Conformal thresholds, queue model, unlabelled adaptation, cost-benefit & \texttt{1820fb1}, \texttt{ec54a7a} (20th) & \texttt{33a4824}, \texttt{f68e552}, \texttt{eff7707} & registered \\
+Testbed feasibility; testbed warning & \texttt{27b8020}, \texttt{3fe3b42} (20th) & \texttt{a55b62a}, \texttt{845c4d9} & registered; feasibility before any label was read, warning before any feature or model \\
+Matched rates, alarm accounting, call age (\appref{app:review}) & \texttt{b0a5cfa} (21st) & this revision & post hoc, after all other results \\
+\bottomrule
+\end{tabular}
+\end{table*}
 \fi
 
 \end{document}

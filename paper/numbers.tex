@@ -3,9 +3,17 @@
 \newcommand{\lenMeet}{38}
 \newcommand{\lenMeetLo}{37}
 \newcommand{\lenMeetHi}{38}
+\newcommand{\esCallsMeet}{23}
+\newcommand{\esOnsetsMeet}{27}
+\newcommand{\esLenInMeet}{38}
+\newcommand{\esLenOutMeet}{38}
 \newcommand{\lenTeams}{56}
 \newcommand{\lenTeamsLo}{49}
 \newcommand{\lenTeamsHi}{63}
+\newcommand{\esCallsTeams}{85}
+\newcommand{\esOnsetsTeams}{126}
+\newcommand{\esLenInTeams}{57}
+\newcommand{\esLenOutTeams}{49}
 \newcommand{\tbLagOtherMax}{0.11}
 \newcommand{\cooldown}{5}
 \newcommand{\wmax}{10}
@@ -432,3 +440,403 @@
 \newcommand{\featReceiver}{42}
 \newcommand{\tbFeatIPUDP}{20}
 \newcommand{\tbFeatRTP}{25}
+\newcommand{\matchedLow}{2}
+\newcommand{\matchedMid}{5}
+\newcommand{\mrMeetModelTwo}{6.2}
+\newcommand{\mrMeetModelTwoCI}{[1.8, 13.2]}
+\newcommand{\mrMeetModelFive}{12.0}
+\newcommand{\mrMeetModelFiveCI}{[5.1, 21.5]}
+\newcommand{\mrMeetModelTen}{18.2}
+\newcommand{\mrMeetModelTenCI}{[8.9, 29.0]}
+\newcommand{\mrMeetRTPTwo}{7.6}
+\newcommand{\mrMeetRTPTwoCI}{[2.2, 15.7]}
+\newcommand{\mrMeetRTPFive}{14.7}
+\newcommand{\mrMeetRTPFiveCI}{[5.8, 25.1]}
+\newcommand{\mrMeetRTPTen}{20.0}
+\newcommand{\mrMeetRTPTenCI}{[10.7, 33.2]}
+\newcommand{\mrMeetRuleTwo}{0.0}
+\newcommand{\mrMeetRuleTwoCI}{[0.0, 0.0]}
+\newcommand{\mrMeetRuleFive}{0.0}
+\newcommand{\mrMeetRuleFiveCI}{[0.0, 0.0]}
+\newcommand{\mrMeetRuleTen}{0.0}
+\newcommand{\mrMeetRuleTenCI}{[0.0, 0.0]}
+\newcommand{\mrMeetRandomTwo}{0.4}
+\newcommand{\mrMeetRandomTwoCI}{[0.0, 2.0]}
+\newcommand{\mrMeetRandomFive}{1.3}
+\newcommand{\mrMeetRandomFiveCI}{[0.0, 3.6]}
+\newcommand{\mrMeetRandomTen}{1.8}
+\newcommand{\mrMeetRandomTenCI}{[0.0, 4.4]}
+\newcommand{\mrMeetAgeTwo}{0.0}
+\newcommand{\mrMeetAgeTwoCI}{[0.0, 0.0]}
+\newcommand{\mrMeetAgeFive}{0.0}
+\newcommand{\mrMeetAgeFiveCI}{[0.0, 0.0]}
+\newcommand{\mrMeetAgeTen}{0.0}
+\newcommand{\mrMeetAgeTenCI}{[0.0, 0.0]}
+\newcommand{\mrTeamsModelTwo}{5.9}
+\newcommand{\mrTeamsModelTwoCI}{[3.6, 8.7]}
+\newcommand{\mrTeamsModelFive}{8.8}
+\newcommand{\mrTeamsModelFiveCI}{[5.5, 13.0]}
+\newcommand{\mrTeamsModelTen}{14.4}
+\newcommand{\mrTeamsModelTenCI}{[9.3, 19.1]}
+\newcommand{\mrTeamsRTPTwo}{3.3}
+\newcommand{\mrTeamsRTPTwoCI}{[2.1, 6.3]}
+\newcommand{\mrTeamsRTPFive}{8.2}
+\newcommand{\mrTeamsRTPFiveCI}{[5.0, 12.4]}
+\newcommand{\mrTeamsRTPTen}{14.2}
+\newcommand{\mrTeamsRTPTenCI}{[9.9, 21.3]}
+\newcommand{\mrTeamsRuleTwo}{3.0}
+\newcommand{\mrTeamsRuleTwoCI}{[0.0, 7.6]}
+\newcommand{\mrTeamsRuleFive}{6.1}
+\newcommand{\mrTeamsRuleFiveCI}{[1.9, 10.8]}
+\newcommand{\mrTeamsRuleTen}{7.6}
+\newcommand{\mrTeamsRuleTenCI}{[3.3, 13.3]}
+\newcommand{\mrTeamsRandomTwo}{0.6}
+\newcommand{\mrTeamsRandomTwoCI}{[0.0, 1.2]}
+\newcommand{\mrTeamsRandomFive}{0.9}
+\newcommand{\mrTeamsRandomFiveCI}{[0.3, 1.7]}
+\newcommand{\mrTeamsRandomTen}{1.7}
+\newcommand{\mrTeamsRandomTenCI}{[0.7, 2.6]}
+\newcommand{\mrTeamsAgeTwo}{0.0}
+\newcommand{\mrTeamsAgeTwoCI}{[0.0, 0.0]}
+\newcommand{\mrTeamsAgeFive}{0.0}
+\newcommand{\mrTeamsAgeFiveCI}{[0.0, 0.0]}
+\newcommand{\mrTeamsAgeTen}{0.0}
+\newcommand{\mrTeamsAgeTenCI}{[0.0, 0.8]}
+\newcommand{\mrTbModelTwo}{5.7}
+\newcommand{\mrTbModelTwoCI}{[4.5, 7.0]}
+\newcommand{\mrTbModelFive}{10.5}
+\newcommand{\mrTbModelFiveCI}{[8.3, 12.7]}
+\newcommand{\mrTbModelTen}{16.1}
+\newcommand{\mrTbModelTenCI}{[12.8, 19.2]}
+\newcommand{\mrTbRuleTwo}{3.1}
+\newcommand{\mrTbRuleTwoCI}{[2.0, 4.4]}
+\newcommand{\mrTbRuleFive}{4.5}
+\newcommand{\mrTbRuleFiveCI}{[3.2, 5.7]}
+\newcommand{\mrTbRuleTen}{5.8}
+\newcommand{\mrTbRuleTenCI}{[4.5, 7.3]}
+\newcommand{\mrTbRandomTwo}{0.3}
+\newcommand{\mrTbRandomTwoCI}{[0.2, 0.5]}
+\newcommand{\mrTbRandomFive}{1.1}
+\newcommand{\mrTbRandomFiveCI}{[0.8, 1.3]}
+\newcommand{\mrTbRandomTen}{2.1}
+\newcommand{\mrTbRandomTenCI}{[1.6, 2.4]}
+\newcommand{\mrTbAgeTwo}{0.0}
+\newcommand{\mrTbAgeTwoCI}{[0.0, 0.0]}
+\newcommand{\mrTbAgeFive}{1.1}
+\newcommand{\mrTbAgeFiveCI}{[0.7, 1.5]}
+\newcommand{\mrTbAgeTen}{2.4}
+\newcommand{\mrTbAgeTenCI}{[1.8, 3.5]}
+\newcommand{\mrMeetMinusRandomTwo}{+5.8}
+\newcommand{\mrMeetMinusRandomTwoCI}{[1.1, 13.1]}
+\newcommand{\mrMeetMinusRandomFive}{+10.7}
+\newcommand{\mrMeetMinusRandomFiveCI}{[3.2, 20.5]}
+\newcommand{\mrMeetMinusRandomTen}{+16.4}
+\newcommand{\mrMeetMinusRandomTenCI}{[6.5, 27.6]}
+\newcommand{\mrMeetMinusRuleTwo}{+6.2}
+\newcommand{\mrMeetMinusRuleTwoCI}{[1.8, 13.2]}
+\newcommand{\mrMeetMinusRuleFive}{+12.0}
+\newcommand{\mrMeetMinusRuleFiveCI}{[5.1, 21.5]}
+\newcommand{\mrMeetMinusRuleTen}{+18.2}
+\newcommand{\mrMeetMinusRuleTenCI}{[8.9, 29.0]}
+\newcommand{\mrMeetMinusAgeTwo}{+6.2}
+\newcommand{\mrMeetMinusAgeTwoCI}{[1.8, 13.2]}
+\newcommand{\mrMeetMinusAgeFive}{+12.0}
+\newcommand{\mrMeetMinusAgeFiveCI}{[5.1, 21.5]}
+\newcommand{\mrMeetMinusAgeTen}{+18.2}
+\newcommand{\mrMeetMinusAgeTenCI}{[8.9, 29.0]}
+\newcommand{\mrMeetRTPMinusTwo}{+1.3}
+\newcommand{\mrMeetRTPMinusTwoCI}{[\ensuremath{-}4.7, 8.2]}
+\newcommand{\mrMeetRTPMinusFive}{+2.7}
+\newcommand{\mrMeetRTPMinusFiveCI}{[\ensuremath{-}5.9, 10.5]}
+\newcommand{\mrMeetRTPMinusTen}{+1.8}
+\newcommand{\mrMeetRTPMinusTenCI}{[\ensuremath{-}5.7, 12.2]}
+\newcommand{\mrTeamsMinusRandomTwo}{+5.3}
+\newcommand{\mrTeamsMinusRandomTwoCI}{[2.9, 8.3]}
+\newcommand{\mrTeamsMinusRandomFive}{+7.9}
+\newcommand{\mrTeamsMinusRandomFiveCI}{[4.5, 12.3]}
+\newcommand{\mrTeamsMinusRandomTen}{+12.7}
+\newcommand{\mrTeamsMinusRandomTenCI}{[7.6, 17.8]}
+\newcommand{\mrTeamsMinusRuleTwo}{+2.9}
+\newcommand{\mrTeamsMinusRuleTwoCI}{[\ensuremath{-}2.3, 7.9]}
+\newcommand{\mrTeamsMinusRuleFive}{+2.7}
+\newcommand{\mrTeamsMinusRuleFiveCI}{[\ensuremath{-}3.1, 9.0]}
+\newcommand{\mrTeamsMinusRuleTen}{+6.8}
+\newcommand{\mrTeamsMinusRuleTenCI}{[\ensuremath{-}1.0, 13.3]}
+\newcommand{\mrTeamsMinusAgeTwo}{+5.9}
+\newcommand{\mrTeamsMinusAgeTwoCI}{[3.6, 8.7]}
+\newcommand{\mrTeamsMinusAgeFive}{+8.8}
+\newcommand{\mrTeamsMinusAgeFiveCI}{[5.5, 13.0]}
+\newcommand{\mrTeamsMinusAgeTen}{+14.4}
+\newcommand{\mrTeamsMinusAgeTenCI}{[9.2, 19.0]}
+\newcommand{\mrTeamsRTPMinusTwo}{\ensuremath{-}2.6}
+\newcommand{\mrTeamsRTPMinusTwoCI}{[\ensuremath{-}4.7, 0.7]}
+\newcommand{\mrTeamsRTPMinusFive}{\ensuremath{-}0.6}
+\newcommand{\mrTeamsRTPMinusFiveCI}{[\ensuremath{-}4.4, 2.8]}
+\newcommand{\mrTeamsRTPMinusTen}{\ensuremath{-}0.2}
+\newcommand{\mrTeamsRTPMinusTenCI}{[\ensuremath{-}4.0, 6.2]}
+\newcommand{\mrTbMinusRandomTwo}{+5.4}
+\newcommand{\mrTbMinusRandomTwoCI}{[4.1, 6.7]}
+\newcommand{\mrTbMinusRandomFive}{+9.5}
+\newcommand{\mrTbMinusRandomFiveCI}{[7.2, 11.6]}
+\newcommand{\mrTbMinusRandomTen}{+14.0}
+\newcommand{\mrTbMinusRandomTenCI}{[10.8, 17.1]}
+\newcommand{\mrTbMinusRuleTwo}{+2.7}
+\newcommand{\mrTbMinusRuleTwoCI}{[0.8, 4.4]}
+\newcommand{\mrTbMinusRuleFive}{+6.0}
+\newcommand{\mrTbMinusRuleFiveCI}{[3.5, 8.7]}
+\newcommand{\mrTbMinusRuleTen}{+10.3}
+\newcommand{\mrTbMinusRuleTenCI}{[6.9, 13.7]}
+\newcommand{\mrTbMinusAgeTwo}{+5.7}
+\newcommand{\mrTbMinusAgeTwoCI}{[4.5, 7.0]}
+\newcommand{\mrTbMinusAgeFive}{+9.5}
+\newcommand{\mrTbMinusAgeFiveCI}{[7.1, 11.7]}
+\newcommand{\mrTbMinusAgeTen}{+13.7}
+\newcommand{\mrTbMinusAgeTenCI}{[10.0, 16.5]}
+\newcommand{\accMeetModelAlarms}{16.5}
+\newcommand{\accMeetModelAlarmsCI}{[12.4, 20.9]}
+\newcommand{\accMeetModelUnmatched}{11.2}
+\newcommand{\accMeetModelUnmatchedCI}{[7.9, 14.6]}
+\newcommand{\accMeetModelDegraded}{2.3}
+\newcommand{\accMeetModelDegradedCI}{[1.1, 3.8]}
+\newcommand{\accMeetModelFA}{9.9}
+\newcommand{\accMeetModelFACI}{[6.7, 13.2]}
+\newcommand{\accMeetModelPrecRep}{38.4}
+\newcommand{\accMeetModelPrecRepCI}{[24.5, 51.6]}
+\newcommand{\accMeetModelPrecAny}{33.0}
+\newcommand{\accMeetModelPrecAnyCI}{[20.9, 44.9]}
+\newcommand{\accMeetModelPrecThree}{19.8}
+\newcommand{\accMeetModelPrecThreeCI}{[10.3, 29.4]}
+\newcommand{\accMeetModelEndFA}{13.7}
+\newcommand{\accMeetModelEndFACI}{[3.9, 26.4]}
+\newcommand{\accMeetModelEndTime}{36.7}
+\newcommand{\accMeetModelEndTimeCI}{[36.1, 37.2]}
+\newcommand{\accMeetModelFANoEnd}{13.5}
+\newcommand{\accMeetModelFANoEndCI}{[8.8, 18.5]}
+\newcommand{\accMeetRuleAlarms}{3.5}
+\newcommand{\accMeetRuleAlarmsCI}{[1.9, 5.4]}
+\newcommand{\accMeetRuleUnmatched}{3.5}
+\newcommand{\accMeetRuleUnmatchedCI}{[1.9, 5.4]}
+\newcommand{\accMeetRuleDegraded}{0.1}
+\newcommand{\accMeetRuleDegradedCI}{[0.0, 0.3]}
+\newcommand{\accMeetRuleFA}{3.9}
+\newcommand{\accMeetRuleFACI}{[2.1, 5.9]}
+\newcommand{\accMeetRulePrecRep}{0.0}
+\newcommand{\accMeetRulePrecRepCI}{[0.0, 0.0]}
+\newcommand{\accMeetRulePrecAny}{0.0}
+\newcommand{\accMeetRulePrecAnyCI}{[0.0, 0.0]}
+\newcommand{\accMeetRulePrecThree}{0.0}
+\newcommand{\accMeetRulePrecThreeCI}{[0.0, 0.0]}
+\newcommand{\accMeetRuleEndFA}{1.4}
+\newcommand{\accMeetRuleEndFACI}{[0.0, 4.7]}
+\newcommand{\accMeetRuleEndTime}{36.7}
+\newcommand{\accMeetRuleEndTimeCI}{[36.1, 37.2]}
+\newcommand{\accMeetRuleFANoEnd}{6.0}
+\newcommand{\accMeetRuleFANoEndCI}{[3.1, 9.2]}
+\newcommand{\accMeetRandomAlarms}{5.5}
+\newcommand{\accMeetRandomAlarmsCI}{[4.2, 6.8]}
+\newcommand{\accMeetRandomUnmatched}{5.2}
+\newcommand{\accMeetRandomUnmatchedCI}{[4.0, 6.5]}
+\newcommand{\accMeetRandomDegraded}{0.6}
+\newcommand{\accMeetRandomDegradedCI}{[0.2, 1.1]}
+\newcommand{\accMeetRandomFA}{5.1}
+\newcommand{\accMeetRandomFACI}{[3.9, 6.5]}
+\newcommand{\accMeetRandomPrecRep}{5.2}
+\newcommand{\accMeetRandomPrecRepCI}{[0.0, 13.1]}
+\newcommand{\accMeetRandomPrecAny}{4.7}
+\newcommand{\accMeetRandomPrecAnyCI}{[0.0, 11.1]}
+\newcommand{\accMeetRandomPrecThree}{4.7}
+\newcommand{\accMeetRandomPrecThreeCI}{[0.0, 11.1]}
+\newcommand{\accMeetRandomEndFA}{39.8}
+\newcommand{\accMeetRandomEndFACI}{[26.7, 53.4]}
+\newcommand{\accMeetRandomEndTime}{36.7}
+\newcommand{\accMeetRandomEndTimeCI}{[36.1, 37.2]}
+\newcommand{\accMeetRandomFANoEnd}{5.1}
+\newcommand{\accMeetRandomFANoEndCI}{[3.5, 6.9]}
+\newcommand{\accTeamsModelAlarms}{14.9}
+\newcommand{\accTeamsModelAlarmsCI}{[11.2, 18.8]}
+\newcommand{\accTeamsModelUnmatched}{8.9}
+\newcommand{\accTeamsModelUnmatchedCI}{[6.3, 11.6]}
+\newcommand{\accTeamsModelDegraded}{1.7}
+\newcommand{\accTeamsModelDegradedCI}{[0.8, 2.7]}
+\newcommand{\accTeamsModelFA}{8.2}
+\newcommand{\accTeamsModelFACI}{[5.6, 10.9]}
+\newcommand{\accTeamsModelPrecRep}{46.2}
+\newcommand{\accTeamsModelPrecRepCI}{[35.9, 56.8]}
+\newcommand{\accTeamsModelPrecAny}{40.8}
+\newcommand{\accTeamsModelPrecAnyCI}{[31.7, 50.4]}
+\newcommand{\accTeamsModelPrecThree}{30.7}
+\newcommand{\accTeamsModelPrecThreeCI}{[22.3, 39.5]}
+\newcommand{\accTeamsModelEndFA}{12.8}
+\newcommand{\accTeamsModelEndFACI}{[6.2, 21.1]}
+\newcommand{\accTeamsModelEndTime}{21.3}
+\newcommand{\accTeamsModelEndTimeCI}{[20.6, 21.9]}
+\newcommand{\accTeamsModelFANoEnd}{9.0}
+\newcommand{\accTeamsModelFANoEndCI}{[6.1, 12.1]}
+\newcommand{\accTeamsRuleAlarms}{17.4}
+\newcommand{\accTeamsRuleAlarmsCI}{[13.3, 21.3]}
+\newcommand{\accTeamsRuleUnmatched}{13.6}
+\newcommand{\accTeamsRuleUnmatchedCI}{[10.1, 17.1]}
+\newcommand{\accTeamsRuleDegraded}{6.5}
+\newcommand{\accTeamsRuleDegradedCI}{[4.1, 9.1]}
+\newcommand{\accTeamsRuleFA}{8.1}
+\newcommand{\accTeamsRuleFACI}{[5.2, 11.1]}
+\newcommand{\accTeamsRulePrecRep}{34.5}
+\newcommand{\accTeamsRulePrecRepCI}{[19.0, 50.6]}
+\newcommand{\accTeamsRulePrecAny}{21.5}
+\newcommand{\accTeamsRulePrecAnyCI}{[11.6, 32.7]}
+\newcommand{\accTeamsRulePrecThree}{14.3}
+\newcommand{\accTeamsRulePrecThreeCI}{[6.2, 22.8]}
+\newcommand{\accTeamsRuleEndFA}{0.0}
+\newcommand{\accTeamsRuleEndFACI}{[0.0, 0.0]}
+\newcommand{\accTeamsRuleEndTime}{21.3}
+\newcommand{\accTeamsRuleEndTimeCI}{[20.6, 21.9]}
+\newcommand{\accTeamsRuleFANoEnd}{10.3}
+\newcommand{\accTeamsRuleFANoEndCI}{[6.6, 14.1]}
+\newcommand{\accTeamsRandomAlarms}{6.6}
+\newcommand{\accTeamsRandomAlarmsCI}{[5.4, 7.9]}
+\newcommand{\accTeamsRandomUnmatched}{6.0}
+\newcommand{\accTeamsRandomUnmatchedCI}{[4.8, 7.2]}
+\newcommand{\accTeamsRandomDegraded}{0.7}
+\newcommand{\accTeamsRandomDegradedCI}{[0.3, 1.0]}
+\newcommand{\accTeamsRandomFA}{6.0}
+\newcommand{\accTeamsRandomFACI}{[4.8, 7.4]}
+\newcommand{\accTeamsRandomPrecRep}{9.0}
+\newcommand{\accTeamsRandomPrecRepCI}{[4.0, 14.7]}
+\newcommand{\accTeamsRandomPrecAny}{8.1}
+\newcommand{\accTeamsRandomPrecAnyCI}{[3.5, 13.4]}
+\newcommand{\accTeamsRandomPrecThree}{5.6}
+\newcommand{\accTeamsRandomPrecThreeCI}{[2.1, 9.8]}
+\newcommand{\accTeamsRandomEndFA}{17.9}
+\newcommand{\accTeamsRandomEndFACI}{[9.9, 27.4]}
+\newcommand{\accTeamsRandomEndTime}{21.3}
+\newcommand{\accTeamsRandomEndTimeCI}{[20.6, 21.9]}
+\newcommand{\accTeamsRandomFANoEnd}{6.1}
+\newcommand{\accTeamsRandomFANoEndCI}{[4.7, 7.7]}
+\newcommand{\accTbModelAlarms}{15.0}
+\newcommand{\accTbModelAlarmsCI}{[11.9, 17.9]}
+\newcommand{\accTbModelUnmatched}{12.4}
+\newcommand{\accTbModelUnmatchedCI}{[9.9, 14.6]}
+\newcommand{\accTbModelDegraded}{3.3}
+\newcommand{\accTbModelDegradedCI}{[2.5, 4.3]}
+\newcommand{\accTbModelFA}{9.6}
+\newcommand{\accTbModelFACI}{[7.7, 11.4]}
+\newcommand{\accTbModelPrecRep}{22.4}
+\newcommand{\accTbModelPrecRepCI}{[19.2, 25.1]}
+\newcommand{\accTbModelPrecAny}{17.4}
+\newcommand{\accTbModelPrecAnyCI}{[15.1, 19.4]}
+\newcommand{\accTbModelPrecThree}{11.9}
+\newcommand{\accTbModelPrecThreeCI}{[9.8, 13.8]}
+\newcommand{\accTbModelEndFA}{8.2}
+\newcommand{\accTbModelEndFACI}{[6.7, 10.1]}
+\newcommand{\accTbModelEndTime}{5.1}
+\newcommand{\accTbModelEndTimeCI}{[5.1, 5.2]}
+\newcommand{\accTbModelFANoEnd}{9.3}
+\newcommand{\accTbModelFANoEndCI}{[7.5, 11.1]}
+\newcommand{\accTbRuleAlarms}{18.9}
+\newcommand{\accTbRuleAlarmsCI}{[17.7, 20.1]}
+\newcommand{\accTbRuleUnmatched}{17.9}
+\newcommand{\accTbRuleUnmatchedCI}{[16.8, 19.1]}
+\newcommand{\accTbRuleDegraded}{9.7}
+\newcommand{\accTbRuleDegradedCI}{[8.9, 10.6]}
+\newcommand{\accTbRuleFA}{8.7}
+\newcommand{\accTbRuleFACI}{[8.0, 9.5]}
+\newcommand{\accTbRulePrecRep}{10.5}
+\newcommand{\accTbRulePrecRepCI}{[8.2, 13.0]}
+\newcommand{\accTbRulePrecAny}{5.1}
+\newcommand{\accTbRulePrecAnyCI}{[4.0, 6.2]}
+\newcommand{\accTbRulePrecThree}{3.4}
+\newcommand{\accTbRulePrecThreeCI}{[2.5, 4.2]}
+\newcommand{\accTbRuleEndFA}{8.9}
+\newcommand{\accTbRuleEndFACI}{[6.9, 10.9]}
+\newcommand{\accTbRuleEndTime}{5.1}
+\newcommand{\accTbRuleEndTimeCI}{[5.1, 5.2]}
+\newcommand{\accTbRuleFANoEnd}{8.4}
+\newcommand{\accTbRuleFANoEndCI}{[7.6, 9.2]}
+\newcommand{\accTbRandomAlarms}{8.1}
+\newcommand{\accTbRandomAlarmsCI}{[7.8, 8.5]}
+\newcommand{\accTbRandomUnmatched}{7.9}
+\newcommand{\accTbRandomUnmatchedCI}{[7.6, 8.2]}
+\newcommand{\accTbRandomDegraded}{0.4}
+\newcommand{\accTbRandomDegradedCI}{[0.4, 0.5]}
+\newcommand{\accTbRandomFA}{7.9}
+\newcommand{\accTbRandomFACI}{[7.6, 8.2]}
+\newcommand{\accTbRandomPrecRep}{3.4}
+\newcommand{\accTbRandomPrecRepCI}{[2.8, 4.2]}
+\newcommand{\accTbRandomPrecAny}{3.3}
+\newcommand{\accTbRandomPrecAnyCI}{[2.6, 4.0]}
+\newcommand{\accTbRandomPrecThree}{2.3}
+\newcommand{\accTbRandomPrecThreeCI}{[1.7, 2.9]}
+\newcommand{\accTbRandomEndFA}{5.7}
+\newcommand{\accTbRandomEndFACI}{[4.9, 6.5]}
+\newcommand{\accTbRandomEndTime}{5.1}
+\newcommand{\accTbRandomEndTimeCI}{[5.1, 5.2]}
+\newcommand{\accTbRandomFANoEnd}{7.9}
+\newcommand{\accTbRandomFANoEndCI}{[7.5, 8.2]}
+\newcommand{\ageMeet}{39.6}
+\newcommand{\ageMeetCI}{[24.5, 57.1]}
+\newcommand{\ageMeetFA}{125.9}
+\newcommand{\ageMeetFACI}{[122.3, 129.1]}
+\newcommand{\ageMinusMeet}{\ensuremath{-}23.1}
+\newcommand{\ageMinusMeetCI}{[\ensuremath{-}41.8, \ensuremath{-}7.2]}
+\newcommand{\ageThinMeet}{3.1}
+\newcommand{\ageThinMeetCI}{[1.9, 4.6]}
+\newcommand{\ageThinMinusMeet}{+13.3}
+\newcommand{\ageThinMinusMeetCI}{[5.7, 21.8]}
+\newcommand{\ageTeams}{12.9}
+\newcommand{\ageTeamsCI}{[9.8, 15.9]}
+\newcommand{\ageTeamsFA}{73.5}
+\newcommand{\ageTeamsFACI}{[71.4, 75.5]}
+\newcommand{\ageMinusTeams}{\ensuremath{-}0.5}
+\newcommand{\ageMinusTeamsCI}{[\ensuremath{-}5.8, 5.5]}
+\newcommand{\ageThinTeams}{1.8}
+\newcommand{\ageThinTeamsCI}{[1.3, 2.2]}
+\newcommand{\ageThinMinusTeams}{+10.7}
+\newcommand{\ageThinMinusTeamsCI}{[6.3, 15.6]}
+\newcommand{\ageTb}{5.6}
+\newcommand{\ageTbCI}{[4.5, 7.0]}
+\newcommand{\ageTbFA}{17.1}
+\newcommand{\ageTbFACI}{[16.9, 17.3]}
+\newcommand{\ageMinusTb}{+10.2}
+\newcommand{\ageMinusTbCI}{[5.8, 14.4]}
+\newcommand{\ageThinTb}{3.3}
+\newcommand{\ageThinTbCI}{[2.6, 4.1]}
+\newcommand{\ageThinMinusTb}{+12.5}
+\newcommand{\ageThinMinusTbCI}{[8.3, 16.6]}
+\newcommand{\ageFoldDraws}{25}
+\newcommand{\shiftTwoHThreeTeams}{+6.6}
+\newcommand{\shiftTwoHThreeTeamsCI}{[2.0, 10.7]}
+\newcommand{\holmTeamsRTP}{+7.9}
+\newcommand{\holmTeamsRTPCI}{[3.2, 12.7]}
+\newcommand{\shiftTwoIPUDPTeams}{11.1}
+\newcommand{\shiftTwoRTPTeams}{17.7}
+\newcommand{\ruleMeetExactHi}{7.9}
+\newcommand{\crcTransferMeetPerCall}{7.2}
+\newcommand{\crcTransferMeetPerCallCI}{[5.7, 8.7]}
+\newcommand{\crcTransferMeetFoldsWithin}{88}
+\newcommand{\cbAlarmsMeet}{16.5}
+\newcommand{\cbEpisodeMeet}{42.9}
+\newcommand{\cbBreakLowMeet}{0.13}
+\newcommand{\cbBreakMidMeet}{0.65}
+\newcommand{\cbBreakHighMeet}{2.08}
+\newcommand{\cbAlarmsTeams}{14.9}
+\newcommand{\cbEpisodeTeams}{21.9}
+\newcommand{\cbBreakLowTeams}{0.07}
+\newcommand{\cbBreakMidTeams}{0.37}
+\newcommand{\cbBreakHighTeams}{1.18}
+\newcommand{\gruContext}{11}
+\newcommand{\gruHidden}{32}
+\newcommand{\gruLR}{0.001}
+\newcommand{\gruBatch}{256}
+\newcommand{\gruEpochs}{40}
+\newcommand{\gruPatience}{5}
+\newcommand{\cusumRef}{20}
+\newcommand{\cusumMinRef}{5}
+\newcommand{\cusumK}{0.5}
+\newcommand{\lrC}{1.0}
+\newcommand{\lrIter}{2{,}000}
+\newcommand{\hgbIter}{150}
+\newcommand{\hgbRate}{0.1}
+\newcommand{\hgbLeaves}{31}
+\newcommand{\hgbLeaf}{20}
+\newcommand{\crcCap}{60}
+\newcommand{\lttDelta}{0.1}
