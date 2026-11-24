@@ -1,0 +1,99 @@
+  u4 meet low draw 0 (24 s); U4 reproduced in 100.0%
+  u4 meet low draw 1 (42 s); U4 reproduced in 100.0%
+  u4 meet low draw 2 (57 s); U4 reproduced in 100.0%
+  u4 meet low draw 3 (72 s); U4 reproduced in 100.0%
+  u4 meet low draw 4 (85 s); U4 reproduced in 100.0%
+  u4 meet mid draw 0 (98 s); U4 reproduced in 100.0%
+  u4 meet mid draw 1 (113 s); U4 reproduced in 100.0%
+  u4 meet mid draw 2 (128 s); U4 reproduced in 100.0%
+  u4 meet mid draw 3 (142 s); U4 reproduced in 100.0%
+  u4 meet mid draw 4 (155 s); U4 reproduced in 100.0%
+  u4 meet high draw 0 (169 s); U4 reproduced in 100.0%
+  u4 meet high draw 1 (182 s); U4 reproduced in 100.0%
+  u4 meet high draw 2 (197 s); U4 reproduced in 100.0%
+  u4 meet high draw 3 (213 s); U4 reproduced in 100.0%
+  u4 meet high draw 4 (228 s); U4 reproduced in 100.0%
+  u4 teams low draw 0 (249 s); U4 reproduced in 100.0%
+  u4 teams low draw 1 (269 s); U4 reproduced in 100.0%
+  u4 teams low draw 2 (288 s); U4 reproduced in 100.0%
+  u4 teams low draw 3 (307 s); U4 reproduced in 100.0%
+  u4 teams low draw 4 (328 s); U4 reproduced in 100.0%
+  u4 teams mid draw 0 (351 s); U4 reproduced in 100.0%
+  u4 teams mid draw 1 (372 s); U4 reproduced in 100.0%
+  u4 teams mid draw 2 (394 s); U4 reproduced in 100.0%
+  u4 teams mid draw 3 (415 s); U4 reproduced in 100.0%
+  u4 teams mid draw 4 (435 s); U4 reproduced in 100.0%
+  u4 teams high draw 0 (453 s); U4 reproduced in 100.0%
+  u4 teams high draw 1 (471 s); U4 reproduced in 100.0%
+  u4 teams high draw 2 (489 s); U4 reproduced in 100.0%
+  u4 teams high draw 3 (508 s); U4 reproduced in 100.0%
+  u4 teams high draw 4 (527 s); U4 reproduced in 100.0%
+                 auc  ess_share  clipped_share  clip_at
+app   tertile                                          
+meet  high     0.771      0.464          0.010    5.745
+      low      0.898      0.147          0.024   10.000
+      mid      0.679      0.655          0.010    4.863
+teams high     0.965      0.082          0.018    9.604
+      low      0.995      0.036          0.010    6.032
+      mid      0.915      0.146          0.012    9.931
+            setting   app tertile          threshold                           condition  share_ge3  fa_per_hour  recall  share_ge3_minus_indomain  fa_per_hour_minus_indomain  share_ge3_minus_none  fa_per_hour_minus_none
+throughput hold-out  meet     low       rate-matched                       no adaptation        5.7        16.63    20.0                      -2.9                       10.14                   NaN                     NaN
+throughput hold-out  meet     low       rate-matched                importance weighting        2.9        15.50    17.1                      -5.7                        9.02                  -2.9                   -1.13
+throughput hold-out  meet     low       rate-matched          per-domain standardisation        2.9        14.94     5.7                      -5.7                        8.45                  -2.9                   -1.69
+throughput hold-out  meet     low       rate-matched U4 labelled source threshold (fa10)        2.9         6.48     8.6                      -5.7                        0.00                  -2.9                  -10.14
+throughput hold-out  meet     low       rate-matched  in-domain training (labelled fa10)        8.6         6.48    17.1                       NaN                         NaN                   2.9                  -10.14
+throughput hold-out  meet     low W1 label-free 10/h                       no adaptation        8.6        20.85    25.7                       0.0                       14.37                   NaN                     NaN
+throughput hold-out  meet     low W1 label-free 10/h                importance weighting        8.6        21.14    22.9                       0.0                       14.65                   0.0                    0.28
+throughput hold-out  meet     low W1 label-free 10/h          per-domain standardisation        5.7        18.04    11.4                      -2.9                       11.55                  -2.9                   -2.82
+throughput hold-out  meet     low W1 label-free 10/h U4 labelled source threshold (fa10)        2.9         6.48     8.6                      -5.7                        0.00                  -5.7                  -14.37
+throughput hold-out  meet     low W1 label-free 10/h  in-domain training (labelled fa10)        8.6         6.48    17.1                       NaN                         NaN                   0.0                  -14.37
+throughput hold-out  meet     mid       rate-matched                       no adaptation        6.3         2.39    14.7                     -11.6                      -12.53                   NaN                     NaN
+throughput hold-out  meet     mid       rate-matched                importance weighting        6.3         1.79    15.8                     -11.6                      -13.12                   0.0                   -0.60
+throughput hold-out  meet     mid       rate-matched          per-domain standardisation        3.2         8.05     3.2                     -14.7                       -6.86                  -3.2                    5.67
+throughput hold-out  meet     mid       rate-matched U4 labelled source threshold (fa10)       16.8        10.74    27.4                      -1.1                       -4.18                  10.5                    8.35
+throughput hold-out  meet     mid       rate-matched  in-domain training (labelled fa10)       17.9        14.91    26.3                       NaN                         NaN                  11.6                   12.53
+throughput hold-out  meet     mid W1 label-free 10/h                       no adaptation       18.9        13.42    33.7                       1.1                       -1.49                   NaN                     NaN
+throughput hold-out  meet     mid W1 label-free 10/h                importance weighting       18.9        13.72    35.8                       1.1                       -1.19                   0.0                    0.30
+throughput hold-out  meet     mid W1 label-free 10/h          per-domain standardisation        6.3        21.18     9.5                     -11.6                        6.26                 -12.6                    7.75
+throughput hold-out  meet     mid W1 label-free 10/h U4 labelled source threshold (fa10)       16.8        10.74    27.4                      -1.1                       -4.18                  -2.1                   -2.68
+throughput hold-out  meet     mid W1 label-free 10/h  in-domain training (labelled fa10)       17.9        14.91    26.3                       NaN                         NaN                  -1.1                    1.49
+throughput hold-out  meet    high       rate-matched                       no adaptation       15.8         3.82    22.1                      -2.1                       -4.70                   NaN                     NaN
+throughput hold-out  meet    high       rate-matched                importance weighting        9.5         4.41    18.9                      -8.4                       -4.11                  -6.3                    0.59
+throughput hold-out  meet    high       rate-matched          per-domain standardisation        5.3        13.22     6.3                     -12.6                        4.70                 -10.5                    9.40
+throughput hold-out  meet    high       rate-matched U4 labelled source threshold (fa10)       24.2         8.52    41.1                       6.3                        0.00                   8.4                    4.70
+throughput hold-out  meet    high       rate-matched  in-domain training (labelled fa10)       17.9         8.52    32.6                       NaN                         NaN                   2.1                    4.70
+throughput hold-out  meet    high W1 label-free 10/h                       no adaptation       23.2         8.23    33.7                       5.3                       -0.29                   NaN                     NaN
+throughput hold-out  meet    high W1 label-free 10/h                importance weighting       23.2         7.64    35.8                       5.3                       -0.88                   0.0                   -0.59
+throughput hold-out  meet    high W1 label-free 10/h          per-domain standardisation        8.4        27.92    14.7                      -9.5                       19.40                 -14.7                   19.69
+throughput hold-out  meet    high W1 label-free 10/h U4 labelled source threshold (fa10)       24.2         8.52    41.1                       6.3                        0.00                   1.1                    0.29
+throughput hold-out  meet    high W1 label-free 10/h  in-domain training (labelled fa10)       17.9         8.52    32.6                       NaN                         NaN                  -5.3                    0.29
+throughput hold-out teams     low       rate-matched                       no adaptation        0.2         5.46     0.2                     -15.3                      -20.41                   NaN                     NaN
+throughput hold-out teams     low       rate-matched                importance weighting        0.9         7.48     1.6                     -14.6                      -18.39                   0.7                    2.02
+throughput hold-out teams     low       rate-matched          per-domain standardisation        2.9        13.54     2.9                     -12.6                      -12.33                   2.7                    8.08
+throughput hold-out teams     low       rate-matched U4 labelled source threshold (fa10)        2.2        21.22     4.5                     -13.3                       -4.65                   2.0                   15.76
+throughput hold-out teams     low       rate-matched  in-domain training (labelled fa10)       15.5        25.87    21.8                       NaN                         NaN                  15.3                   20.41
+throughput hold-out teams     low W1 label-free 10/h                       no adaptation        0.7        15.16     1.6                     -14.8                      -10.71                   NaN                     NaN
+throughput hold-out teams     low W1 label-free 10/h                importance weighting        1.3        16.37     2.2                     -14.2                       -9.50                   0.7                    1.21
+throughput hold-out teams     low W1 label-free 10/h          per-domain standardisation        5.8        24.65     6.7                      -9.7                       -1.21                   5.2                    9.50
+throughput hold-out teams     low W1 label-free 10/h U4 labelled source threshold (fa10)        2.2        21.22     4.5                     -13.3                       -4.65                   1.6                    6.06
+throughput hold-out teams     low W1 label-free 10/h  in-domain training (labelled fa10)       15.5        25.87    21.8                       NaN                         NaN                  14.8                   10.71
+throughput hold-out teams     mid       rate-matched                       no adaptation       13.9         9.70    20.0                      10.4                        9.33                   NaN                     NaN
+throughput hold-out teams     mid       rate-matched                importance weighting       12.2         6.72    20.0                       8.7                        6.35                  -1.7                   -2.99
+throughput hold-out teams     mid       rate-matched          per-domain standardisation        7.8        16.80    10.4                       4.3                       16.42                  -6.1                    7.09
+throughput hold-out teams     mid       rate-matched U4 labelled source threshold (fa10)        2.6         0.37     4.3                      -0.9                        0.00                 -11.3                   -9.33
+throughput hold-out teams     mid       rate-matched  in-domain training (labelled fa10)        3.5         0.37     3.5                       NaN                         NaN                 -10.4                   -9.33
+throughput hold-out teams     mid W1 label-free 10/h                       no adaptation       19.1        15.30    31.3                      15.7                       14.93                   NaN                     NaN
+throughput hold-out teams     mid W1 label-free 10/h                importance weighting       18.3        15.12    30.4                      14.8                       14.74                  -0.9                   -0.19
+throughput hold-out teams     mid W1 label-free 10/h          per-domain standardisation        8.7        16.80     9.6                       5.2                       16.42                 -10.4                    1.49
+throughput hold-out teams     mid W1 label-free 10/h U4 labelled source threshold (fa10)        2.6         0.37     4.3                      -0.9                        0.00                 -16.5                  -14.93
+throughput hold-out teams     mid W1 label-free 10/h  in-domain training (labelled fa10)        3.5         0.37     3.5                       NaN                         NaN                 -15.7                  -14.93
+throughput hold-out teams    high       rate-matched                       no adaptation       25.0        10.78    28.0                      16.0                       10.61                   NaN                     NaN
+throughput hold-out teams    high       rate-matched                importance weighting       25.0         5.91    25.0                      16.0                        5.74                   0.0                   -4.87
+throughput hold-out teams    high       rate-matched          per-domain standardisation        8.0        18.09    15.0                      -1.0                       17.91                 -17.0                    7.30
+throughput hold-out teams    high       rate-matched U4 labelled source threshold (fa10)        1.0         0.17     1.0                      -8.0                        0.00                 -24.0                  -10.61
+throughput hold-out teams    high       rate-matched  in-domain training (labelled fa10)        9.0         0.17     9.0                       NaN                         NaN                 -16.0                  -10.61
+throughput hold-out teams    high W1 label-free 10/h                       no adaptation       28.0        18.43    31.0                      19.0                       18.26                   NaN                     NaN
+throughput hold-out teams    high W1 label-free 10/h                importance weighting       32.0        19.48    35.0                      23.0                       19.30                   4.0                    1.04
+throughput hold-out teams    high W1 label-free 10/h          per-domain standardisation        8.0        16.00    15.0                      -1.0                       15.83                 -20.0                   -2.43
+throughput hold-out teams    high W1 label-free 10/h U4 labelled source threshold (fa10)        1.0         0.17     1.0                      -8.0                        0.00                 -27.0                  -18.26
+throughput hold-out teams    high W1 label-free 10/h  in-domain training (labelled fa10)        9.0         0.17     9.0                       NaN                         NaN                 -19.0                  -18.26

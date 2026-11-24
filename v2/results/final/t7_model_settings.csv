@@ -1,0 +1,24 @@
+model,parameter,value
+random_forest,n_estimators,200
+random_forest,max_depth,None
+random_forest,min_samples_leaf,5
+random_forest,min_samples_split,2
+random_forest,max_features,sqrt
+random_forest,bootstrap,True
+random_forest,class_weight,balanced_subsample
+random_forest,criterion,gini
+random_forest,random_state,0
+logreg (after standard scaling),l1_ratio,0.0
+logreg (after standard scaling),C,1.0
+logreg (after standard scaling),solver,lbfgs
+logreg (after standard scaling),max_iter,2000
+logreg (after standard scaling),class_weight,balanced
+hgb,max_iter,150
+hgb,learning_rate,0.1
+hgb,max_leaf_nodes,31
+hgb,max_depth,None
+hgb,min_samples_leaf,20
+hgb,l2_regularization,0.0
+hgb,early_stopping,False
+hgb,class_weight,balanced
+hgb,random_state,0

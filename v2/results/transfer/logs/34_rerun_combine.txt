@@ -1,0 +1,13 @@
+target condition  rule  share_ge3  share_ge3_vs_inapp  share_ge3_vs_inapp_lo  share_ge3_vs_inapp_hi  recall    f1  f1_vs_inapp  f1_vs_inapp_lo  f1_vs_inapp_hi  fa_per_hour  fa_per_hour_min  fa_per_hour_max
+  meet    in-app  fa10      0.204                 NaN                    NaN                    NaN   0.342 0.387          NaN             NaN             NaN        9.317            7.764           10.190
+  meet    in-app valF1      0.302                 NaN                    NaN                    NaN   0.511 0.426          NaN             NaN             NaN       19.216           14.557           21.836
+  meet  transfer  fa10      0.031              -0.173                 -0.279                 -0.084   0.049 0.082       -0.305          -0.418          -0.188        2.911            0.485            5.823
+  meet  transfer valF1      0.351               0.049                 -0.074                  0.167   0.462 0.192       -0.234          -0.332          -0.137       80.162           33.482          130.044
+  meet    pooled  fa10      0.120              -0.084                 -0.166                 -0.018   0.209 0.287       -0.099          -0.178          -0.027        5.047            3.882            6.308
+  meet    pooled valF1      0.298              -0.004                 -0.058                  0.045   0.480 0.424       -0.002          -0.055           0.052       16.983           12.616           22.806
+ teams    in-app  fa10      0.124                 NaN                    NaN                    NaN   0.177 0.249          NaN             NaN             NaN        9.840            7.785           12.144
+ teams    in-app valF1      0.324                 NaN                    NaN                    NaN   0.445 0.364          NaN             NaN             NaN       41.353           34.564           50.445
+ teams  transfer  fa10      0.038              -0.086                 -0.130                 -0.047   0.050 0.090       -0.159          -0.226          -0.090        2.491            1.246            2.803
+ teams  transfer valF1      0.106              -0.218                 -0.285                 -0.152   0.142 0.195       -0.170          -0.240          -0.105       12.082            7.473           18.061
+ teams    pooled  fa10      0.164               0.039                  0.018                  0.063   0.217 0.285        0.036           0.004           0.068       12.456           10.899           14.947
+ teams    pooled valF1      0.370               0.045                  0.017                  0.075   0.465 0.353       -0.012          -0.033           0.008       47.892           34.564           54.805

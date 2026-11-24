@@ -1,0 +1,17 @@
+  inapp meet draw 0 (12 s)
+  inapp meet draw 1 (22 s)
+  inapp meet draw 2 (33 s)
+  inapp meet draw 3 (43 s)
+  inapp meet draw 4 (54 s)
+  inapp teams draw 0 (71 s)
+  inapp teams draw 1 (88 s)
+  inapp teams draw 2 (105 s)
+  inapp teams draw 3 (122 s)
+  inapp teams draw 4 (139 s)
+       setting   app         threshold     condition  share_ge3  fa_per_hour  recall  share_ge3_minus_ipudp  fa_per_hour_minus_ipudp
+in-application  meet fa10 (validation)        IP/UDP       16.4         9.90    27.6                    NaN                      NaN
+in-application  meet fa10 (validation)            V1       21.8        11.06    31.6                    5.3                     1.16
+in-application  meet fa10 (validation) V1 + absolute       19.6         9.61    30.2                    3.1                    -0.29
+in-application teams fa10 (validation)        IP/UDP       12.4         8.16    16.7                    NaN                      NaN
+in-application teams fa10 (validation)            V1        6.8         8.66    13.9                   -5.6                     0.50
+in-application teams fa10 (validation) V1 + absolute       14.8        10.71    17.9                    2.4                     2.55

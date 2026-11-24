@@ -1,0 +1,53 @@
+{
+  "created": "2026-11-18T11:32:32",
+  "git_commit": "d03079398498db73a5968706abd3b62bf7fabaad",
+  "git_dirty": true,
+  "argv": [
+    "69_realworld_feasibility.py",
+    "--manifest",
+    "~/AppData/Local/Temp/claude/d814289318ffc518/9206a2b4-606a-4f82-94df-a567d0599b41/scratchpad/rw_manifest.csv"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "U6 feasibility",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 180.5,
+  "failures": {
+    "no label: ValueError": 734,
+    "no label: JSONDecodeError": 1
+  }
+}

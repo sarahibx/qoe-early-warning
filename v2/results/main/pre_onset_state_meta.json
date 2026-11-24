@@ -1,0 +1,54 @@
+{
+  "created": "2026-11-12T19:50:40",
+  "git_commit": "e5de7fdbff1c6ce55c1b7505e74d1f1c5c51f0bf",
+  "git_dirty": true,
+  "argv": [
+    "32_pre_onset_state.py",
+    "--manifest",
+    "../manifest.csv",
+    "--cache",
+    "~/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "cache": "~/Downloads/vcaml_cache",
+    "dir": "results/main",
+    "apps": [
+      "meet",
+      "teams",
+      "webex"
+    ],
+    "draws": 5,
+    "rule": "fa10",
+    "h": 1
+  },
+  "low": 0.8,
+  "pre_window_s": 5,
+  "methods": [
+    "random_forest",
+    "telemetry_rf",
+    "telemetry_rf_d0",
+    "traffic_change"
+  ],
+  "note": "exploratory, not pre-registered; definitions fixed before results were seen"
+}

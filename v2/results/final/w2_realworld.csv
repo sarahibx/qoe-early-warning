@@ -1,0 +1,7 @@
+setting,app,condition,evaluation_captures,evaluation_folders,adaptation_captures,monitored_hours,alarms_per_hour,lo,hi,share_captures_with_alarm,inlab_test_alarms_per_hour,minus_none,minus_none_lo,minus_none_hi
+real-world,meet,no adaptation,282,6,258,0.5963888888888889,0.0,0.0,0.0,0.0,16.550493573389737,,,
+real-world,meet,importance weighting,282,6,258,0.5963888888888889,0.4694923148579414,0.0,0.9402985074626866,0.0009929078014184398,13.598995406804654,0.4694923148579414,0.0,0.9402985074626866
+real-world,meet,per-domain standardisation,282,6,258,0.5963888888888889,0.0,0.0,0.0,0.0,16.547418909086506,0.0,0.0,0.0
+real-world,teams,no adaptation,191,6,208,0.7091666666666667,0.0,0.0,0.0,0.0,14.932196757398703,,,
+real-world,teams,importance weighting,191,6,208,0.7091666666666667,0.0,0.0,0.0,0.0,14.937274038453893,0.0,0.0,0.0
+real-world,teams,per-domain standardisation,191,6,208,0.7091666666666667,0.0,0.0,0.0,0.0,16.00486418160222,0.0,0.0,0.0

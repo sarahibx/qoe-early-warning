@@ -1,0 +1,74 @@
+{
+  "created": "2026-11-17T18:43:17",
+  "git_commit": "e0d70bfdd4f67666b01cc811d9367ee495a8f01f",
+  "git_dirty": true,
+  "argv": [
+    "42_score_store.py",
+    "--app",
+    "meet",
+    "--setting",
+    "rtp",
+    "--draw",
+    "2",
+    "--verify",
+    "--cache",
+    "~/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "app": "meet",
+    "setting": "rtp",
+    "draw": 2,
+    "cache": "~/Downloads/vcaml_cache",
+    "horizons": [
+      1,
+      3,
+      5
+    ],
+    "shuffle": false,
+    "verify": true
+  },
+  "seeds": {
+    "folds_and_random_scores": 2002,
+    "shuffle": null
+  },
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "features": 98,
+  "calls": 299,
+  "onsets": 45,
+  "budgets": [
+    1,
+    2,
+    5,
+    10,
+    20
+  ],
+  "wall_clock_s": 30.8
+}

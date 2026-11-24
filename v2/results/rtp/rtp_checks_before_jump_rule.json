@@ -7,7 +7,7 @@
     "--manifest",
     "../manifest.csv",
     "--cache",
-    "C:/Users/SarahIbrahim/Downloads/vcaml_cache"
+    "~/Downloads/vcaml_cache"
   ],
   "python": "3.13.5",
   "numpy": "2.3.3",
@@ -31,7 +31,7 @@
   },
   "args": {
     "manifest": "../manifest.csv",
-    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "out": "results/rtp"
   },
   "shift": 1,

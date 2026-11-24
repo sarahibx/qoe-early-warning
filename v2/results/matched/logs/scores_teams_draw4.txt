@@ -1,0 +1,6 @@
+fold 1/5 done
+fold 2/5 done
+fold 3/5 done
+fold 4/5 done
+fold 5/5 done
+reproduces main grid (fa10): {'random_forest|ipudp': True, 'random_forest|rtp': True}

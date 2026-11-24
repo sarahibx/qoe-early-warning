@@ -71,8 +71,32 @@ def is_descriptive(calls_with_onset) -> bool:
 
 SETTINGS = ("ipudp", "rtp")
 SETTING = "ipudp"             # --setting: ipudp = IP/UDP features only; rtp = the same plus rtp_features.RTP_BASE
-                              # and their context transforms. Ground rule (2026-10-20): no model is trained or
-                              # evaluated on RTP features yet -- protocol_from_args refuses --setting rtp.
+                              # and their context transforms. Ground rule: a model script may use --setting rtp only
+                              # once it passes allow_rtp=True, after the protocol was frozen (tag protocol-v2-frozen);
+                              # so far only 05_cv_eval.py does. Every other script still refuses --setting rtp.
+TELEMETRY_DELAY_S = 1         # privileged telemetry baseline: row s sees received-fps labels up to s - 1 only
+
+
+def telemetry_features(fps: np.ndarray, delay: int = TELEMETRY_DELAY_S) -> np.ndarray:
+    """Inputs of the privileged receiver-telemetry baseline (PROTOCOL_V2.md section 6): row s uses only the labels
+    fps[: s - delay + 1], i.e. receiver statistics that reach the observer `delay` seconds late. Not observable by a
+    passive network observer and not an upper bound; it shows how forecastable onsets are from the quality's own past.
+    Columns (x = the latest visible value, fps[s - delay]): x and the four values before it; the median of the 10
+    visible values before x (>= 3 present); x and its two predecessors divided by that median; the minimum of the last
+    3 visible values divided by it; the 4-step slope; and the count of missing values among the last 5. Missing
+    values and undefined ratios become 0, as for the traffic features."""
+    x = pd.Series(np.asarray(fps, float)).shift(delay)
+    lags = [x.shift(k) for k in range(5)]
+    base = x.shift(1).rolling(10, min_periods=3).median()
+    with np.errstate(all="ignore"):
+        cols = lags + [base] + [lags[k] / base for k in range(3)] + [
+            x.rolling(3, min_periods=1).min() / base,
+            (x - x.shift(4)) / 4.0,
+            # missing labels only: the slots before the first label (index < delay) are not missing
+            (x.isna() & (np.arange(len(x)) >= delay)).astype(float).rolling(5, min_periods=1).sum()]
+    T = np.column_stack([c.to_numpy(float) for c in cols])
+    T[~np.isfinite(T)] = 0.0
+    return T
 
 
 def set_protocol(label: str | None = None, window: str | None = None, wmax: int | None = None,
@@ -107,17 +131,17 @@ def add_protocol_args(ap):
                          "v1: s + h <= t <= s + 10")
     ap.add_argument("--wmax", type=int, default=10, help="upper limit of the corrected window (default 10)")
     ap.add_argument("--setting", choices=list(SETTINGS), default="ipudp",
-                    help="ipudp: IP/UDP features; rtp: IP/UDP + RTP features (not allowed for models yet)")
+                    help="ipudp: IP/UDP features; rtp: IP/UDP + RTP features (only scripts that allow it)")
     return ap
 
 
 def protocol_from_args(a, allow_rtp: bool = False) -> dict:
-    """Apply the protocol flags. Model scripts call this without allow_rtp: under the current ground rule no
-    model is trained or evaluated on RTP features, so --setting rtp stops them."""
+    """Apply the protocol flags. A model script passes allow_rtp=True only once it supports the RTP setting under the
+    frozen protocol (05_cv_eval.py); every other script still stops on --setting rtp."""
     setting = getattr(a, "setting", None) or "ipudp"
     if setting == "rtp" and not allow_rtp:
-        raise SystemExit("--setting rtp: no model may be trained or evaluated on RTP features yet (ground rule); "
-                         "use 27_rtp_feature_check.py for the feature checks")
+        raise SystemExit("--setting rtp: this script does not support the RTP setting yet (ground rule: only scripts "
+                         "that pass allow_rtp=True, see PROTOCOL_V2.md); 05_cv_eval.py does")
     set_protocol(getattr(a, "label", None), getattr(a, "window", None), getattr(a, "wmax", None), setting)
     return dict(label=LABEL, label_mode=label_mode(), window=WINDOW, wmax=WMAX, processing_s=PROCESSING_S,
                 setting=SETTING)
@@ -941,7 +965,23 @@ def provenance(extra: dict | None = None) -> dict:
     )
     if extra:
         out.update(extra)
-    return out
+    return redact_paths(out)
+
+
+HOME_RE = __import__("re").compile(r"(?i)(?<![\w.\-/\\])(?:[a-z]:|/[a-z](?=/))?[/\\]+(?:users|home)[/\\]+"
+                                   r"(?![<.~])[^/\\\"'\s,;)]+")
+
+
+def redact_paths(obj):
+    """Replace every home-directory prefix (C:\\Users\\<name>, /c/Users/<name>, /home/<name>, /Users/<name>) by '~'
+    in all strings of a nested structure, so no username or local path ends up in a written result file."""
+    if isinstance(obj, str):
+        return HOME_RE.sub("~", obj)
+    if isinstance(obj, dict):
+        return {k: redact_paths(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return type(obj)(redact_paths(v) for v in obj)
+    return obj
 
 
 # ================================================================== manifest I/O

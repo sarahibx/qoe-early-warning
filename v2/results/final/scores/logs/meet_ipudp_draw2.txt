@@ -1,0 +1,7 @@
+  meet ipudp draw 2: fold 1/5 done
+  meet ipudp draw 2: fold 2/5 done
+  meet ipudp draw 2: fold 3/5 done
+  meet ipudp draw 2: fold 4/5 done
+  meet ipudp draw 2: fold 5/5 done
+saved meet_ipudp_draw2 (33 s)
+verify vs main grid: 10764/10764 per-call results identical

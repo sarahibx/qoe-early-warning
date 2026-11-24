@@ -1,0 +1,12 @@
+kind,h,budget,a,b,diff,lo,hi
+F1_valF1,1,,traffic_change,random_forest,-0.39089003239946635,-0.5050726702473133,-0.2620208213354877
+F1_valF1,1,,traffic_change,vr_traffic_change,0.11281909718431866,0.06837039627370282,0.15681879425494766
+F1_valF1,1,,traffic_change,rm_traffic_change,0.12870349321815566,0.07208861718481767,0.18187366013611078
+F1_valF1,1,,random_forest,vr_random_forest,0.5392829741852047,0.41513158995375665,0.6465601198067037
+F1_valF1,1,,random_forest,rm_random_forest,0.5441919191919192,0.4171960088327615,0.6544897959183672
+recall_at_FA,1,5,traffic_change,random_forest,-0.42,-0.557703488372093,-0.28
+oracle_recall_at_FA,1,5,traffic_change,random_forest,-0.42,-0.6346590909090909,-0.17020272982737858
+recall_at_FA,1,10,traffic_change,random_forest,-0.54,-0.6842348927875244,-0.3962044756472137
+oracle_recall_at_FA,1,10,traffic_change,random_forest,-0.54,-0.6851984126984128,-0.3962165880503145
+recall_at_FA,1,20,traffic_change,random_forest,-0.58,-0.7116071428571429,-0.4423076923076923
+oracle_recall_at_FA,1,20,traffic_change,random_forest,-0.64,-0.7805068597560976,-0.4468085106382979

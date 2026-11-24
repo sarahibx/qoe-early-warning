@@ -1,0 +1,29 @@
+  meet fold 1/5 done
+  meet fold 2/5 done
+  meet fold 3/5 done
+  meet fold 4/5 done
+  meet fold 5/5 done
+  teams fold 1/5 done
+  teams fold 2/5 done
+  teams fold 3/5 done
+  teams fold 4/5 done
+  teams fold 5/5 done
+source threshold reproduces 34_transfer (fa10): {'meet': True, 'teams': True}
+meet  source          share_ge3 0.000  recall 0.022  FA/h 3.4
+meet  label-free 10   share_ge3 0.000  recall 0.000  FA/h 0.0
+meet  label-free 20   share_ge3 0.098  recall 0.144  FA/h 8.9
+meet  label-free 40   share_ge3 0.124  recall 0.191  FA/h 10.0
+meet  label-free all  share_ge3 0.089  recall 0.133  FA/h 7.3
+meet  labelled 10     share_ge3 0.146  recall 0.207  FA/h 18.5
+meet  labelled 20     share_ge3 0.160  recall 0.219  FA/h 15.3
+meet  labelled 40     share_ge3 0.109  recall 0.162  FA/h 10.2
+meet  labelled all    share_ge3 0.133  recall 0.200  FA/h 10.7
+teams source          share_ge3 0.030  recall 0.038  FA/h 1.2
+teams label-free 10   share_ge3 0.075  recall 0.098  FA/h 8.7
+teams label-free 20   share_ge3 0.060  recall 0.070  FA/h 5.7
+teams label-free 40   share_ge3 0.055  recall 0.064  FA/h 5.7
+teams label-free all  share_ge3 0.053  recall 0.061  FA/h 5.6
+teams labelled 10     share_ge3 0.121  recall 0.152  FA/h 16.6
+teams labelled 20     share_ge3 0.082  recall 0.099  FA/h 10.0
+teams labelled 40     share_ge3 0.064  recall 0.080  FA/h 7.9
+teams labelled all    share_ge3 0.061  recall 0.076  FA/h 8.4

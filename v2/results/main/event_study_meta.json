@@ -1,0 +1,65 @@
+{
+  "created": "2026-11-12T22:36:36",
+  "git_commit": "4d21c23ae9fc06ab390d4bfad4c09ca59c40f6e4",
+  "git_dirty": true,
+  "argv": [
+    "39_event_study.py",
+    "--manifest",
+    "../manifest.csv",
+    "--cache",
+    "~/Downloads/vcaml_cache"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "cache": "~/Downloads/vcaml_cache",
+    "boot": 1000
+  },
+  "taus": [
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "control_gap": 5,
+  "min_control_rows": 5,
+  "features": [
+    "pkts",
+    "bytes",
+    "iat_std",
+    "len_mean",
+    "bursts"
+  ],
+  "exploratory": true
+}

@@ -1,0 +1,39 @@
+app,kind,method,setting,onsets,estimate,lo,hi
+teams,share_ge3,random_forest,ipudp,all onsets,0.12424242424242424,0.07882621951219512,0.17259946236559134
+teams,share_ge3,random_forest,ipudp,without disagreement onsets,0.12561983471074378,0.07691666666666667,0.1758203812316715
+teams,share_ge3,random_forest,rtp,all onsets,0.11060606060606061,0.06991792929292928,0.1583538732394366
+teams,share_ge3,random_forest,rtp,without disagreement onsets,0.10578512396694216,0.06608526804558887,0.15156808035714284
+teams,share_ge3,telemetry_rf,ipudp,all onsets,0.03636363636363636,0.018699594945892024,0.05677791563275434
+teams,share_ge3,telemetry_rf,ipudp,without disagreement onsets,0.029752066115702476,0.013558684847712502,0.05124186352665838
+teams,share_ge3,telemetry_rf,rtp,all onsets,0.03636363636363636,0.018699594945892024,0.05677791563275434
+teams,share_ge3,telemetry_rf,rtp,without disagreement onsets,0.029752066115702476,0.013558684847712502,0.05124186352665838
+teams,share_ge3,telemetry_rf_d0,ipudp,all onsets,0.06818181818181818,0.04033579560856602,0.09688169642857143
+teams,share_ge3,telemetry_rf_d0,ipudp,without disagreement onsets,0.061157024793388436,0.034422716627634665,0.09189894242068156
+teams,share_ge3,telemetry_rf_d0,rtp,all onsets,0.06818181818181818,0.04033579560856602,0.09688169642857143
+teams,share_ge3,telemetry_rf_d0,rtp,without disagreement onsets,0.061157024793388436,0.034422716627634665,0.09189894242068156
+teams,share_ge3,traffic_change,ipudp,all onsets,0.06818181818181818,0.029038461538461544,0.11028652238071815
+teams,share_ge3,traffic_change,ipudp,without disagreement onsets,0.061157024793388436,0.025766129032258066,0.10448636129696345
+teams,share_ge3,traffic_change,rtp,all onsets,0.06818181818181818,0.029038461538461544,0.11028652238071815
+teams,share_ge3,traffic_change,rtp,without disagreement onsets,0.061157024793388436,0.025766129032258066,0.10448636129696345
+teams,H2 model - traffic,random_forest|ipudp - traffic_change|ipudp,,all onsets,0.05606060606060606,-0.005370034463994183,0.11739230155564416
+teams,H2 model - traffic,random_forest|ipudp - traffic_change|ipudp,,without disagreement onsets,0.06446280991735534,-3.5460992907785575e-05,0.12519115000310307
+teams,H3 RTP - IP/UDP,random_forest|rtp - random_forest|ipudp,,all onsets,-0.013636363636363627,-0.04841075268817207,0.022729266347687405
+teams,H3 RTP - IP/UDP,random_forest|rtp - random_forest|ipudp,,without disagreement onsets,-0.019834710743801623,-0.05660377358490565,0.01951352067868505
+teams,model - telemetry_rf,random_forest|ipudp - telemetry_rf|ipudp,,all onsets,0.08787878787878788,0.039993150684931485,0.1347851365015167
+teams,model - telemetry_rf,random_forest|ipudp - telemetry_rf|ipudp,,without disagreement onsets,0.09586776859504131,0.04761177753544168,0.14468323277230868
+webex,share_ge3,random_forest,ipudp,all onsets,0.13333333333333336,,
+webex,share_ge3,random_forest,ipudp,without disagreement onsets,0.07500000000000001,,
+webex,share_ge3,random_forest,rtp,all onsets,0.1523809523809524,,
+webex,share_ge3,random_forest,rtp,without disagreement onsets,0.1,,
+webex,share_ge3,telemetry_rf,ipudp,all onsets,0.2285714285714286,,
+webex,share_ge3,telemetry_rf,ipudp,without disagreement onsets,0.125,,
+webex,share_ge3,telemetry_rf,rtp,all onsets,0.2285714285714286,,
+webex,share_ge3,telemetry_rf,rtp,without disagreement onsets,0.125,,
+webex,share_ge3,telemetry_rf_d0,ipudp,all onsets,0.21904761904761907,,
+webex,share_ge3,telemetry_rf_d0,ipudp,without disagreement onsets,0.125,,
+webex,share_ge3,telemetry_rf_d0,rtp,all onsets,0.21904761904761907,,
+webex,share_ge3,telemetry_rf_d0,rtp,without disagreement onsets,0.125,,
+webex,share_ge3,traffic_change,ipudp,all onsets,0.0,,
+webex,share_ge3,traffic_change,ipudp,without disagreement onsets,0.0,,
+webex,share_ge3,traffic_change,rtp,all onsets,0.0,,
+webex,share_ge3,traffic_change,rtp,without disagreement onsets,0.0,,

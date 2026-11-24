@@ -1,0 +1,75 @@
+{
+  "created": "2026-11-12T18:39:15",
+  "git_commit": "9e1b9d26d761e7ec92bc7ffa47028a8d368b4926",
+  "git_dirty": true,
+  "argv": [
+    "31_timelines.py",
+    "--manifest",
+    "../manifest.csv",
+    "--cache",
+    "~/Downloads/vcaml_cache",
+    "--app",
+    "meet"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "cache": "~/Downloads/vcaml_cache",
+    "app": "meet",
+    "setting": "ipudp",
+    "h": 1,
+    "rule": "fa10",
+    "out": "results/main",
+    "seed": 7
+  },
+  "picks": [
+    [
+      "warned >= 3 s",
+      "in_lab_meet_meet-chrome-7282_2636_118_96_0_32_209-1684300127"
+    ],
+    [
+      "warned >= 3 s",
+      "in_lab_meet_meet-chrome-501_152_660_566_0_57_146-1684295227"
+    ],
+    [
+      "warned < 3 s",
+      "in_lab_meet_meet-chrome-9073_1674_89_51_0_40_191-1684298793"
+    ],
+    [
+      "missed onset",
+      "in_lab_meet_meet-chrome-435_134_466_176_1_38_29-1684285819"
+    ],
+    [
+      "false alarm",
+      "in_lab_meet_meet-chrome-5607_1851_166_102_0_49_61-1684288465"
+    ]
+  ],
+  "check": {
+    "events": 45,
+    "warned": 11,
+    "false_alarms": 21,
+    "ref_events": 45,
+    "ref_warned": 11,
+    "ref_false_alarms": 21,
+    "agrees_with_main_grid": true
+  }
+}

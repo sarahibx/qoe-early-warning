@@ -45,11 +45,16 @@ warnings.filterwarnings("ignore")
 HORIZONS = (1, 3, 5)
 K = 5
 RULES = {"valF1": None, "fa5": 5, "fa10": 10, "fa20": 20}
-METHODS = ["majority", "random", "traffic_change", "logreg", "random_forest", "hgb"]
+METHODS = ["majority", "random", "traffic_change", "logreg", "random_forest", "hgb", "telemetry_rf", "telemetry_rf_d0"]
 CURVE_METHODS = METHODS[1:]
-REAL = ["traffic_change", "logreg", "random_forest", "hgb"]      # methods compared pairwise / rate-matched
+REAL = ["traffic_change", "logreg", "random_forest", "hgb", "telemetry_rf", "telemetry_rf_d0"]   # compared pairwise / rate-matched
+LEARNED = ["logreg", "random_forest", "hgb", "telemetry_rf", "telemetry_rf_d0"]
+# input matrix per learned method: "X" = observer features (default); "T" / "T0" = privileged receiver telemetry
+# (Q.telemetry_features) with a 1 s export delay (primary, PROTOCOL_V2.md section 6) / no delay (deviation 1:
+# optimistic, the label of row s may come from a stats sample up to 0.5 s after the decision time)
+FEATURES_OF = {"telemetry_rf": "T", "telemetry_rf_d0": "T0"}
 COL = {"random": "#7f7f7f", "traffic_change": "#E69F00", "logreg": "#0072B2",
-       "random_forest": "#D55E00", "hgb": "#009E73"}
+       "random_forest": "#D55E00", "hgb": "#009E73", "telemetry_rf": "#CC79A7", "telemetry_rf_d0": "#56B4E9"}
 BUDGETS = (5, 10, 20)
 BOOT_SEED = 12345
 N_RANDOM_SEEDS = 100      # E8: the validation-rate random control is averaged over this many seeds
@@ -326,7 +331,6 @@ def run_repeat(r, cids, base, ge, Y, keep):
         va = [c for c in cids if fold_of[c] == (k + 1) % K]
         tr = [c for c in cids if fold_of[c] not in (k, (k + 1) % K)]
         for h in HORIZONS:
-            Xtr = np.concatenate([base[c]["X"][base[c]["v"]] for c in tr])
             ytr = np.concatenate([Y[h][c][base[c]["v"]] for c in tr])
             models = {
                 "logreg": make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced", max_iter=2000)),
@@ -334,13 +338,22 @@ def run_repeat(r, cids, base, ge, Y, keep):
                                                         class_weight="balanced_subsample", n_jobs=-1, random_state=0),
                 "hgb": HistGradientBoostingClassifier(max_iter=150, learning_rate=0.1, class_weight="balanced",
                                                       early_stopping=False, random_state=0),
+                # privileged baselines: the same random forest on received-fps history only
+                "telemetry_rf": RandomForestClassifier(n_estimators=200, min_samples_leaf=5,
+                                                       class_weight="balanced_subsample", n_jobs=-1, random_state=0),
+                "telemetry_rf_d0": RandomForestClassifier(n_estimators=200, min_samples_leaf=5,
+                                                          class_weight="balanced_subsample", n_jobs=-1, random_state=0),
             }
             models = {k: v for k, v in models.items() if k in METHODS}
             vt = va + te
-            Xall = np.concatenate([base[c]["X"] for c in vt])
             cuts = np.cumsum([base[c]["n"] for c in vt])[:-1]
+            mats = {}
+            for key in {FEATURES_OF.get(name, "X") for name in models}:
+                mats[key] = (np.concatenate([base[c][key][base[c]["v"]] for c in tr]),
+                             np.concatenate([base[c][key] for c in vt]))
             sc = {"random": rsc, "traffic_change": tcs}
             for name, m in models.items():
+                Xtr, Xall = mats[FEATURES_OF.get(name, "X")]
                 m.fit(Xtr, ytr)
                 p = m.predict_proba(Xall)[:, 1]
                 sc[name] = dict(zip(vt, np.split(p, cuts)))
@@ -410,15 +423,23 @@ def main():
                     help="sensitivity: remove onsets that begin inside the previous episode's recovery tail; "
                          "their [t-10, t-1] window is masked (alarms there are neither true nor false)")
     ap.add_argument("--repeats", type=int, default=3)
+    ap.add_argument("--draw", type=int, default=None,
+                    help="run only fold draw R (folds and random scores seeded 2000 + R, as repeat R) and save its "
+                         "per-call results to cv_<tag>_parts.pkl for 29_combine_settings.py; overrides --repeats")
     ap.add_argument("--boot", type=int, default=1000)
     ap.add_argument("--out", default="results")
     ap.add_argument("--cache", default="cache")
-    ap.add_argument("--models", nargs="+", choices=["logreg", "random_forest", "hgb"], default=None,
+    ap.add_argument("--models", nargs="+", choices=LEARNED, default=None,
                     help="learned models to train (default all); majority, random and traffic_change always run")
     ap.add_argument("--horizons", nargs="+", type=int, default=None, help="default 1 3 5")
+    ap.add_argument("--call-set", choices=["all", "rtp_eligible"], default="all",
+                    help="rtp_eligible: only the RTP-eligible calls (results/rtp/rtp_calls.csv), the call set of every "
+                         "IP/UDP-vs-RTP comparison (PROTOCOL_V2.md section 3); forced under --setting rtp")
     Q.add_protocol_args(ap)
     a = ap.parse_args()
-    proto = Q.protocol_from_args(a)
+    proto = Q.protocol_from_args(a, allow_rtp=True)
+    if proto["setting"] == "rtp":
+        a.call_set = "rtp_eligible"
     global HORIZONS, METHODS, CURVE_METHODS, REAL
     if a.models:
         METHODS = [m for m in METHODS if m in ("majority", "random", "traffic_change") or m in a.models]
@@ -428,15 +449,33 @@ def main():
         HORIZONS = tuple(a.horizons)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    tag = f"{a.dataset}_{a.app}" + (f"_shift{a.label_shift}" if a.label_shift else "") + ("_droptail" if a.drop_tail_onsets else "")
+    tag = f"{a.dataset}_{a.app}" + (f"_shift{a.label_shift}" if a.label_shift else "") + ("_droptail" if a.drop_tail_onsets else "") \
+        + {"rtp": "_rtp"}.get(proto["setting"], "_rtpcalls" if a.call_set == "rtp_eligible" else "") \
+        + (f"_draw{a.draw}" if a.draw is not None else "")
 
     man = Q.read_manifest(a.manifest)
     man = man[(man.app == a.app) & (man.dataset == a.dataset)].reset_index(drop=True)
-    calls, fails = Q.load_all(man, a.cache, with_rtp=False, variant=a.variant)
+    calls, fails = Q.load_all(man, a.cache, with_rtp=False, variant=a.variant)   # cache of the protocol's setting
     if fails:
         print(f"!! {len(fails)} calls failed to load (skipped)")
+    call_set_info = dict(call_set=a.call_set, loaded=len(calls))
+    if a.call_set == "rtp_eligible":
+        el = pd.read_csv(Path(__file__).with_name("results") / "rtp" / "rtp_calls.csv")
+        ok = set(el.loc[el["eligible"].astype(str) == "True", "call_id"])
+        if proto["setting"] == "rtp":            # the cache's own eligibility must agree with the frozen list
+            bad = [c.call_id for c in calls if bool(c.meta.get("rtp_eligible")) != (c.call_id in ok)]
+            assert not bad, f"RTP eligibility differs from results/rtp/rtp_calls.csv on {len(bad)} calls: {bad[:3]}"
+        dropped = [c.call_id for c in calls if c.call_id not in ok]
+        calls = [c for c in calls if c.call_id in ok]
+        call_set_info.update(excluded=dropped, kept=len(calls))
+        print(f"call set rtp_eligible: {len(calls)} calls kept, {len(dropped)} excluded", flush=True)
     key_of = {r["call_id"]: group_key(r, a.group_by) for _, r in man.iterrows()}
-    cols = [c for c in calls[0].X.columns if not c.startswith("rtp_")]
+    if proto["setting"] == "rtp":
+        cols = list(calls[0].X.columns)           # IP/UDP columns unchanged, then the RTP block
+    else:
+        cols = [c for c in calls[0].X.columns if not c.startswith("rtp_")]
+    assert all(list(c.X.columns) == list(calls[0].X.columns) for c in calls), "feature columns differ between calls"
+    print(f"setting {proto['setting']}: {len(cols)} model input columns", flush=True)
     base, ge = {}, {}
     S = a.label_shift
     in_tail = 0
@@ -455,13 +494,14 @@ def main():
         else:
             v = Q.valid_mask(fps, on, en)
         base[c.call_id] = dict(X=c.X[cols].to_numpy(float), v=v, on=on, n=len(c.fps),
+                               T=Q.telemetry_features(fps), T0=Q.telemetry_features(fps, 0),
                                br=c.X["bytes_rel10"].to_numpy(float), key=key_of[c.call_id])
         ge[key_of[c.call_id]] = ge.get(key_of[c.call_id], 0) + len(on)
     cids = [c.call_id for c in calls]
     Y = {h: {c: Q.make_targets(base[c]["n"], base[c]["on"], h, Q.LEAD_MAX_S) for c in cids} for h in HORIZONS}
     n_on = sum(len(base[c]["on"]) for c in cids)
     n_cwo = sum(len(base[c]["on"]) > 0 for c in cids)
-    print(f"{tag}: {len(cids)} calls, {len(ge)} groups, {n_on} onsets in {n_cwo} calls, {a.repeats} repeats x {K}-fold",
+    print(f"{tag}: {len(cids)} calls, {len(ge)} groups, {n_on} onsets in {n_cwo} calls, {a.repeats if a.draw is None else f'draw {a.draw}, 1'} repeats x {K}-fold",
           flush=True)
 
     sizes = pd.Series(list(key_of[c] for c in cids)).value_counts()
@@ -469,12 +509,19 @@ def main():
                        calls_per_group_max=int(sizes.max()), all_singletons=bool(sizes.max() == 1))
     print(f"bootstrap groups (impairment profiles): {groups_info}", flush=True)
     all_parts, oof0, lead0, order0, vr0 = [], None, None, None, None
-    for r in range(a.repeats):
-        parts, oof, lead, order_r, vrs = run_repeat(r, cids, base, ge, Y, keep=(r == 0))
+    draws = [a.draw] if a.draw is not None else list(range(a.repeats))
+    for i, r in enumerate(draws):
+        parts, oof, lead, order_r, vrs = run_repeat(r, cids, base, ge, Y, keep=(i == 0))
         all_parts.append(parts)
-        if r == 0:
+        if i == 0:
             oof0, lead0, order0, vr0 = oof, lead, order_r, vrs
     groups0 = [key_of[c] for c in order0]          # E5: the same resampled profile groups for every method
+    if a.draw is not None:                         # per-call results of this draw, for 29_combine_settings.py
+        import pickle
+        with open(out / f"cv_{tag}_parts.pkl", "wb") as f:
+            pickle.dump(dict(parts=all_parts[0], order=order0, groups=groups0, draw=a.draw, app=a.app,
+                             setting=proto["setting"], call_set=a.call_set, protocol=proto,
+                             label_shift=a.label_shift, horizons=list(HORIZONS)), f)
 
     # ---- headline table (repeat 0, bootstrap CIs) + stability across repeats
     rows, f1s = [], {}
@@ -625,9 +672,12 @@ def main():
 
     meta = Q.provenance(dict(
         args=vars(a), n_calls=len(cids), n_groups=len(ge), n_onsets=n_on, calls_with_onset=n_cwo,
+        call_set=call_set_info, n_model_inputs=len(cols), model_inputs=cols,
+        telemetry_baseline=f"telemetry_rf: random forest on received-fps labels up to row s - {Q.TELEMETRY_DELAY_S} "
+                           "(Q.telemetry_features); privileged, not deployable, not an upper bound",
         descriptive=Q.is_descriptive(n_cwo),
         descriptive_rule=f"< {Q.MIN_CALLS_WITH_ONSET} calls with an onset: counts and point estimates only",
-        seeds=dict(folds_and_random_scores=[2000 + r for r in range(a.repeats)], bootstrap=BOOT_SEED),
+        seeds=dict(folds_and_random_scores=[2000 + r for r in draws], bootstrap=BOOT_SEED), draws=draws,
         horizons=list(HORIZONS), folds=K, fa_budgets=list(RULES.values()), curve_budgets=list(BUDGETS),
         threshold_rule="valF1: max event-F1 on validation fold, ties -> fewer false alarms (Q.pick_threshold)",
         alarm_policy="label-free: Q.alarm_list (threshold, 5 s cooldown, every second after the first 10 s)",

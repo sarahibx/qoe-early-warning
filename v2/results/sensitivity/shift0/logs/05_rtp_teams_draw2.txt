@@ -1,0 +1,36 @@
+!! 2 calls failed to load (skipped)
+call set rtp_eligible: 289 calls kept, 2 excluded
+setting rtp: 98 model input columns
+in_lab_teams_rtp_draw2: 289 calls, 289 groups, 135 onsets in 88 calls, draw 2, 1 repeats x 5-fold
+bootstrap groups (impairment profiles): {'groups': 289, 'calls': 289, 'calls_per_group_median': 1.0, 'calls_per_group_max': 1, 'all_singletons': True}
+  repeat 2: calls/fold [58, 58, 58, 58, 57], onsets/fold [27, 27, 27, 27, 27]
+  repeat 2: fold 1/5 done
+  repeat 2: fold 2/5 done
+  repeat 2: fold 3/5 done
+  repeat 2: fold 4/5 done
+  repeat 2: fold 5/5 done
+
+== valF1 rule (threshold = max event-F1 on validation fold) ==
+           method  h  events  warned  false_alarms  precision  recall  recall_lo  recall_hi   f1  f1_lo  f1_hi  fa_per_hour  median_lead_s
+         majority  1     135       0             0        NaN    0.00       0.00       0.00 0.00   0.00   0.00         0.00            NaN
+           random  1     135      64           655       0.09    0.47       0.39       0.56 0.15   0.11   0.19       199.10            6.0
+    random_forest  1     135      65           137       0.32    0.48       0.39       0.58 0.39   0.32   0.46        41.64            7.0
+ rm_random_forest  1     135      20           202       0.09    0.15       0.09       0.21 0.11   0.07   0.15        61.40            5.5
+rm_traffic_change  1     135      36           368       0.09    0.27       0.20       0.35 0.13   0.09   0.18       111.86            7.0
+   traffic_change  1     135      69           318       0.18    0.51       0.43       0.60 0.26   0.21   0.32        96.66            6.0
+ vr_random_forest  1     135      20           186       0.10    0.15       0.13       0.18 0.12   0.10   0.14        56.78            NaN
+vr_traffic_change  1     135      38           364       0.10    0.29       0.27       0.31 0.14   0.12   0.17       110.70            NaN
+
+== recall at FA/h budgets: threshold on validation (recall, fa_per_hour_test) and oracle (pooled OOF curve) ==
+ h         method  fa_budget  recall  recall_lo  recall_hi  fa_per_hour_test  fa_per_hour_test_lo  fa_per_hour_test_hi  fa_per_hour_strict_test  diff_vs_random  diff_lo  diff_hi  oracle_recall  oracle_recall_lo  oracle_recall_hi  oracle_diff_vs_random  oracle_diff_lo  oracle_diff_hi
+ 1         random          5    0.01       0.00       0.02              2.74                 1.20                 4.54                     3.01            0.00     0.00     0.00           0.01              0.00              0.02                   0.00            0.00            0.00
+ 1         random         10    0.01       0.00       0.04              4.56                 2.46                 6.75                     4.93            0.00     0.00     0.00           0.02              0.00              0.05                   0.00            0.00            0.00
+ 1         random         20    0.03       0.01       0.06             11.86                 8.27                15.20                    11.78            0.00     0.00     0.00           0.06              0.02              0.10                   0.00            0.00            0.00
+ 1 traffic_change          5    0.03       0.01       0.06              5.17                 3.01                 7.86                     6.57            0.02    -0.01     0.06           0.03              0.00              0.09                   0.02           -0.01            0.08
+ 1 traffic_change         10    0.06       0.02       0.10              7.60                 4.79                10.82                     9.04            0.04     0.00     0.10           0.07              0.02              0.14                   0.05           -0.01            0.12
+ 1 traffic_change         20    0.10       0.05       0.16             15.20                11.25                20.12                    17.53            0.07     0.01     0.15           0.13              0.07              0.20                   0.07            0.00            0.15
+ 1  random_forest          5    0.13       0.08       0.19              6.08                 3.27                 9.58                     6.30            0.13     0.07     0.19           0.16              0.08              0.23                   0.16            0.08            0.22
+ 1  random_forest         10    0.26       0.18       0.34             10.64                 6.41                15.41                    10.95            0.24     0.16     0.33           0.17              0.11              0.27                   0.15            0.08            0.26
+ 1  random_forest         20    0.37       0.28       0.46             20.06                13.67                27.72                    21.09            0.34     0.24     0.43           0.33              0.20              0.44                   0.27            0.14            0.39
+
+NOTE: CIs are a group-level bootstrap over impairment-profile groups of the pooled test calls.

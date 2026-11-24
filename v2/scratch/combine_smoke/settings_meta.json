@@ -1,0 +1,61 @@
+{
+  "created": "2026-11-12T14:32:10",
+  "git_commit": "f2f3eeaf4f3a351734d785991bd8920d7568cc8d",
+  "git_dirty": true,
+  "argv": [
+    "29_combine_settings.py",
+    "--dir",
+    "scratch/combine_smoke",
+    "--apps",
+    "meet",
+    "--draws",
+    "2"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "dir": "scratch/combine_smoke",
+    "apps": [
+      "meet"
+    ],
+    "draws": 2,
+    "boot": 1000,
+    "label_shift": 1,
+    "settings": [
+      "ipudp",
+      "rtp"
+    ]
+  },
+  "cells": {
+    "meet/ipudp": {
+      "events": 45,
+      "calls_with_onset": 37,
+      "calls": 299
+    },
+    "meet/rtp": {
+      "events": 45,
+      "calls_with_onset": 37,
+      "calls": 299
+    }
+  },
+  "bootstrap": "call-level, seed 12345, same resampled calls in every draw and setting",
+  "primary_endpoint": "share_ge3, random_forest, h = 1, rule fa10 (PROTOCOL_V2.md section 7)"
+}

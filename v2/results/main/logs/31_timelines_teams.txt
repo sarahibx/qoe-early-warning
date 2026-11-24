@@ -1,0 +1,1 @@
+check against results/main draw 0: {'events': 132, 'warned': 24, 'false_alarms': 28, 'ref_events': 132, 'ref_warned': 24, 'ref_false_alarms': 28, 'agrees_with_main_grid': True}

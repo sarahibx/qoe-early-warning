@@ -7,7 +7,7 @@
     "--manifest",
     "manifest.csv",
     "--cache",
-    "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "~/Downloads/vcaml_cache",
     "--variant",
     "down",
     "--shift-meet",
@@ -39,7 +39,7 @@
   },
   "args": {
     "manifest": "manifest.csv",
-    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "variant": "down",
     "shift_meet": 1,
     "shift_teams": 1,

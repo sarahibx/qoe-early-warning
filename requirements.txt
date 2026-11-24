@@ -1,7 +1,13 @@
-# Results in this repository were produced with Python 3.13.5, numpy 2.3.3,
-# pandas 2.3.3 and scikit-learn 1.9.1 (recorded in each result's *_meta.json).
-# The test suites also pass on Python 3.14 with numpy 2.5 / pandas 3.1 / scikit-learn 1.9.1.
-numpy>=2.3
-pandas>=2.3
-scikit-learn>=1.9
-matplotlib
+# Exact versions behind the results (recorded in every *_meta.json). Use Python 3.13.
+# Do NOT upgrade pandas to 3.x: under pandas 3.1 one Webex call
+# (in_lab_webex_webex-chrome-28_17_470_123_0_45_234-1684216955) fails to build, which silently changes the call set.
+# With these pins, a draw-0 rerun reproduces the saved outputs exactly (v2/scratch/repro vs v2/scratch/dryrun).
+numpy==2.3.3
+pandas==2.3.3
+scikit-learn==1.9.1
+scipy==1.18.1
+joblib==1.5.2
+matplotlib==3.10.9
+torch==2.15.0     # CPU build; T6 GRU baseline (48_temporal_baselines.py) only
+shap==0.54.1      # W5 alarm reasons (75_operator_value.py) only
+# optional, for v2/download_data.py: gdown

@@ -1,0 +1,22 @@
+  MMSys done (76 s)
+  meet done
+  teams done
+                                                  prediction                                                                  statistic  value      lo     hi     n       verdict
+                      1: larger drops, shorter leads (MMSys)                                                        Spearman(rho, lead) -0.094  -0.321  0.190 108.0 not supported
+                               4: order of magnitude (MMSys)                                                   measured median lead (s)  1.080   0.900  1.380 108.0           NaN
+                               4: order of magnitude (MMSys)                                predicted median queue term, S = 100 ms (s)  0.016     NaN    NaN 108.0           NaN
+                               4: order of magnitude (MMSys)                                predicted median queue term, S = 200 ms (s)  0.047     NaN    NaN 108.0           NaN
+                               4: order of magnitude (MMSys)                                predicted median queue term, S = 400 ms (s)  0.109     NaN    NaN 108.0           NaN
+                               4: order of magnitude (MMSys)                                                                    verdict    NaN     NaN    NaN   NaN not supported
+                    4: order of magnitude (MMSys), secondary predicted median queue term with R = pre-drop receive rate, S = 100 ms (s)  0.035     NaN    NaN 103.0           NaN
+                    4: order of magnitude (MMSys), secondary predicted median queue term with R = pre-drop receive rate, S = 200 ms (s)  0.105     NaN    NaN 103.0           NaN
+                    4: order of magnitude (MMSys), secondary predicted median queue term with R = pre-drop receive rate, S = 400 ms (s)  0.245     NaN    NaN 103.0           NaN
+                            model check (MMSys), descriptive                                        measured median delay-rise time (s)  0.180     NaN    NaN 125.0           NaN
+                            model check (MMSys), descriptive                  predicted median delay-rise time 0.05 rho / (1 - rho) (s)  0.013     NaN    NaN 125.0           NaN
+                            model check (MMSys), descriptive                                             share of drops with rho <= 0.5  1.000     NaN    NaN 128.0           NaN
+ 2: jitter-buffer delay departs before the frame rate (meet)                                                  P(lead > 0) - P(lead < 0)  0.296   0.031  0.600  27.0     supported
+       3: more jitter-buffer delay, more often warned (meet)       warned - missed, jitter-buffer delay (ms), primary: mean over -5..-1 -2.360 -15.543 10.819  44.0 not supported
+       3: more jitter-buffer delay, more often warned (meet)  warned - missed, jitter-buffer delay (ms), secondary: median over -15..-6 -1.380 -13.938 11.278  45.0     secondary
+2: jitter-buffer delay departs before the frame rate (teams)                                                  P(lead > 0) - P(lead < 0)  0.198   0.054  0.342 121.0     supported
+      3: more jitter-buffer delay, more often warned (teams)       warned - missed, jitter-buffer delay (ms), primary: mean over -5..-1 28.664   7.384 48.775 130.0     supported
+      3: more jitter-buffer delay, more often warned (teams)  warned - missed, jitter-buffer delay (ms), secondary: median over -15..-6 51.727  26.169 78.229 127.0     secondary

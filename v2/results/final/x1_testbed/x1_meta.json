@@ -1,0 +1,66 @@
+{
+  "created": "2026-11-20T17:57:24",
+  "git_commit": "460816965a207d39ad08a4588af6ba6e7d4a9d31",
+  "git_dirty": true,
+  "argv": [
+    "77_testbed_feasibility.py",
+    "--summary"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "X1 step 1",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 0.0,
+  "sample": 1500,
+  "seed": 2026,
+  "distinct_call_blocks": 189,
+  "node_pairs": "not identifiable (no node identifiers)",
+  "x1_onset_rule": {
+    "label": "per-second mean of 60 ms video quality (>= 50% present)",
+    "startup": 10,
+    "base_win": 10,
+    "base_min": 5,
+    "base_floor": 2.5,
+    "persist": 2,
+    "drop_to_recovery_margin": {
+      "0.5": 0.25,
+      "1.0": 0.5
+    },
+    "label_shift": 0
+  },
+  "note": "'constants' are the vcaml defaults of final_common and do not apply to X1"
+}

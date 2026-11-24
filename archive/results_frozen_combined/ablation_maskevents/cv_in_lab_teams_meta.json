@@ -19,7 +19,7 @@
     "--out",
     "results/ablation_maskevents",
     "--cache",
-    "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache"
+    "~\\Downloads\\vcaml_cache"
   ],
   "python": "3.13.5",
   "numpy": "2.3.3",
@@ -51,7 +51,7 @@
     "repeats": 1,
     "boot": 300,
     "out": "results/ablation_maskevents",
-    "cache": "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache"
+    "cache": "~\\Downloads\\vcaml_cache"
   },
   "n_calls": 291,
   "n_groups": 291,

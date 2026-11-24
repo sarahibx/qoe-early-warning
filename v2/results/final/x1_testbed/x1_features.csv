@@ -1,0 +1,16 @@
+feature,index,observations,group
+receiving rate,0,0-9,IP/UDP headers
+received packets,1,10-19,IP/UDP headers
+received bytes,2,20-29,IP/UDP headers
+queuing delay,3,30-39,sender timestamps (endpoint only)
+delay,4,40-49,sender timestamps (endpoint only)
+minimum seen delay,5,50-59,sender timestamps (endpoint only)
+delay ratio,6,60-69,sender timestamps (endpoint only)
+delay average-minimum difference,7,70-79,sender timestamps (endpoint only)
+packet inter-arrival time,8,80-89,IP/UDP headers
+packet jitter (inter-arrival std),9,90-99,IP/UDP headers
+packet loss ratio,10,100-109,RTP headers
+average lost packets,11,110-119,RTP headers
+video packet share,12,120-129,RTP headers
+audio packet share,13,130-139,RTP headers
+probing packet share,14,140-149,RTP headers

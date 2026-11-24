@@ -22,7 +22,7 @@
     "--out",
     "results/repeats5/",
     "--cache",
-    "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache"
+    "~\\Downloads\\vcaml_cache"
   ],
   "python": "3.13.5",
   "numpy": "2.3.3",
@@ -56,7 +56,7 @@
     "repeats": 5,
     "boot": 1000,
     "out": "results/repeats5/",
-    "cache": "C:\\Users\\SarahIbrahim\\Downloads\\vcaml_cache"
+    "cache": "~\\Downloads\\vcaml_cache"
   },
   "n_calls": 299,
   "n_groups": 299,

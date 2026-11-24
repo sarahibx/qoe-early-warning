@@ -1,0 +1,56 @@
+{
+  "created": "2026-11-12T14:35:13",
+  "git_commit": "776872bcb8706f6c239b23c18b7768809822a2b4",
+  "git_dirty": true,
+  "argv": [
+    "30_h1_timing.py",
+    "--manifest",
+    "../manifest.csv",
+    "--cache",
+    "~/Downloads/vcaml_cache",
+    "--out",
+    "results/main",
+    "--gap",
+    "5"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "args": {
+    "manifest": "../manifest.csv",
+    "cache": "~/Downloads/vcaml_cache",
+    "out": "results/main",
+    "label_shift": 1,
+    "boot": 1000,
+    "apps": [
+      "meet",
+      "teams",
+      "webex"
+    ],
+    "gap": 5,
+    "min_control": 5
+  },
+  "feature": "iat_std",
+  "pre_window_s": 3,
+  "control_gap_s": 5,
+  "min_control_rows": 5,
+  "bootstrap_seed": 12345,
+  "hypothesis": "H1, PROTOCOL_V2.md section 8"
+}

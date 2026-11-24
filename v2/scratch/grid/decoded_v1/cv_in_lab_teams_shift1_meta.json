@@ -31,7 +31,7 @@
     "--out",
     "scratch/grid/decoded_v1",
     "--cache",
-    "C:/Users/SarahIbrahim/Downloads/vcaml_cache"
+    "~/Downloads/vcaml_cache"
   ],
   "python": "3.13.5",
   "numpy": "2.3.3",
@@ -65,7 +65,7 @@
     "repeats": 1,
     "boot": 1000,
     "out": "scratch/grid/decoded_v1",
-    "cache": "C:/Users/SarahIbrahim/Downloads/vcaml_cache",
+    "cache": "~/Downloads/vcaml_cache",
     "models": [
       "random_forest"
     ],

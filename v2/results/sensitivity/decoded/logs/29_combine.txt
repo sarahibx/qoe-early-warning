@@ -1,0 +1,35 @@
+  app setting         method  events  share_ge3  share_ge3_min  share_ge3_max  share_ge3_lo  share_ge3_hi  recall  fa_per_hour
+ meet   ipudp         random      48      0.004          0.000          0.021         0.000         0.015   0.004        4.205
+ meet   ipudp  random_forest      48      0.225          0.208          0.250         0.135         0.317   0.388       10.659
+ meet   ipudp traffic_change      48      0.000          0.000          0.000         0.000         0.000   0.000        3.423
+ meet     rtp         random      48      0.004          0.000          0.021         0.000         0.015   0.004        4.205
+ meet     rtp  random_forest      48      0.162          0.104          0.250         0.092         0.251   0.329        9.681
+ meet     rtp traffic_change      48      0.000          0.000          0.000         0.000         0.000   0.000        3.423
+teams   ipudp         random     125      0.018          0.000          0.048         0.009         0.028   0.019        4.977
+teams   ipudp  random_forest     125      0.096          0.056          0.152         0.062         0.137   0.139        8.461
+teams   ipudp traffic_change     125      0.050          0.040          0.056         0.015         0.092   0.094        8.523
+teams     rtp         random     125      0.018          0.000          0.048         0.009         0.028   0.019        4.977
+teams     rtp  random_forest     125      0.139          0.104          0.168         0.092         0.193   0.186        8.337
+teams     rtp traffic_change     125      0.050          0.040          0.056         0.015         0.092   0.094        8.523
+webex   ipudp         random      27      0.000          0.000          0.000         0.000         0.000   0.000        4.609
+webex   ipudp  random_forest      27      0.341          0.185          0.444         0.185         0.530   0.393        8.956
+webex   ipudp traffic_change      27      0.000          0.000          0.000         0.000         0.000   0.000        3.358
+webex     rtp         random      27      0.000          0.000          0.000         0.000         0.000   0.000        4.609
+webex     rtp  random_forest      27      0.259          0.185          0.333         0.148         0.389   0.289        7.639
+webex     rtp traffic_change      27      0.000          0.000          0.000         0.000         0.000   0.000        3.358
+  app                   kind setting_a       method_b  share_ge3  share_ge3_lo  share_ge3_hi  recall  recall_lo  recall_hi
+ meet     H3_rtp_minus_ipudp       rtp  random_forest     -0.062        -0.140         0.016  -0.058     -0.149      0.029
+ meet H2_model_minus_traffic     ipudp traffic_change      0.225         0.135         0.317   0.388      0.297      0.496
+ meet     model_minus_random     ipudp         random      0.221         0.129         0.312   0.383      0.290      0.492
+ meet H2_model_minus_traffic       rtp traffic_change      0.162         0.092         0.251   0.329      0.230      0.445
+ meet     model_minus_random       rtp         random      0.158         0.087         0.247   0.325      0.228      0.441
+teams     H3_rtp_minus_ipudp       rtp  random_forest      0.043        -0.003         0.097   0.046     -0.001      0.102
+teams H2_model_minus_traffic     ipudp traffic_change      0.046        -0.016         0.109   0.045     -0.025      0.113
+teams     model_minus_random     ipudp         random      0.078         0.044         0.117   0.120      0.080      0.166
+teams H2_model_minus_traffic       rtp traffic_change      0.090         0.032         0.152   0.091      0.021      0.169
+teams     model_minus_random       rtp         random      0.122         0.073         0.178   0.166      0.112      0.227
+webex     H3_rtp_minus_ipudp       rtp  random_forest     -0.081        -0.267         0.088  -0.104     -0.293      0.059
+webex H2_model_minus_traffic     ipudp traffic_change      0.341         0.185         0.530   0.393      0.231      0.578
+webex     model_minus_random     ipudp         random      0.341         0.185         0.530   0.393      0.231      0.578
+webex H2_model_minus_traffic       rtp traffic_change      0.259         0.148         0.389   0.289      0.165      0.435
+webex     model_minus_random       rtp         random      0.259         0.148         0.389   0.289      0.165      0.435

@@ -1,0 +1,751 @@
+setting,app,budget,version,draw,fold,threshold,calibration_calls
+in-app,meet,2,current (R1 rule),0,0,inf,60
+in-app,meet,2,"guaranteed, labelled",0,0,inf,60
+in-app,meet,2,"guaranteed, label-free",0,0,0.8813086748123169,60
+in-app,meet,2,current (R1 rule),0,1,0.8542187336939076,60
+in-app,meet,2,"guaranteed, labelled",0,1,inf,60
+in-app,meet,2,"guaranteed, label-free",0,1,0.9031964540481567,60
+in-app,meet,2,current (R1 rule),0,2,inf,60
+in-app,meet,2,"guaranteed, labelled",0,2,inf,60
+in-app,meet,2,"guaranteed, label-free",0,2,0.8019477128982544,60
+in-app,meet,2,current (R1 rule),0,3,0.7498202699279114,59
+in-app,meet,2,"guaranteed, labelled",0,3,inf,59
+in-app,meet,2,"guaranteed, label-free",0,3,0.7668439745903015,59
+in-app,meet,2,current (R1 rule),0,4,inf,60
+in-app,meet,2,"guaranteed, labelled",0,4,inf,60
+in-app,meet,2,"guaranteed, label-free",0,4,0.9155482649803162,60
+in-app,meet,2,current (R1 rule),1,0,0.7766753700436275,60
+in-app,meet,2,"guaranteed, labelled",1,0,inf,60
+in-app,meet,2,"guaranteed, label-free",1,0,0.8334912657737732,60
+in-app,meet,2,current (R1 rule),1,1,0.8392552229820641,60
+in-app,meet,2,"guaranteed, labelled",1,1,inf,60
+in-app,meet,2,"guaranteed, label-free",1,1,0.8448147773742676,60
+in-app,meet,2,current (R1 rule),1,2,0.7733978771277478,60
+in-app,meet,2,"guaranteed, labelled",1,2,inf,60
+in-app,meet,2,"guaranteed, label-free",1,2,0.8586656451225281,60
+in-app,meet,2,current (R1 rule),1,3,0.7797708434493953,59
+in-app,meet,2,"guaranteed, labelled",1,3,inf,59
+in-app,meet,2,"guaranteed, label-free",1,3,0.7819977402687073,59
+in-app,meet,2,current (R1 rule),1,4,inf,60
+in-app,meet,2,"guaranteed, labelled",1,4,inf,60
+in-app,meet,2,"guaranteed, label-free",1,4,0.8511136770248413,60
+in-app,meet,2,current (R1 rule),2,0,0.7239419127013909,60
+in-app,meet,2,"guaranteed, labelled",2,0,inf,60
+in-app,meet,2,"guaranteed, label-free",2,0,0.795453667640686,60
+in-app,meet,2,current (R1 rule),2,1,0.8169460588778606,60
+in-app,meet,2,"guaranteed, labelled",2,1,inf,60
+in-app,meet,2,"guaranteed, label-free",2,1,0.8434993624687195,60
+in-app,meet,2,current (R1 rule),2,2,inf,60
+in-app,meet,2,"guaranteed, labelled",2,2,inf,60
+in-app,meet,2,"guaranteed, label-free",2,2,0.882972240447998,60
+in-app,meet,2,current (R1 rule),2,3,inf,59
+in-app,meet,2,"guaranteed, labelled",2,3,inf,59
+in-app,meet,2,"guaranteed, label-free",2,3,0.891436755657196,59
+in-app,meet,2,current (R1 rule),2,4,inf,60
+in-app,meet,2,"guaranteed, labelled",2,4,inf,60
+in-app,meet,2,"guaranteed, label-free",2,4,0.8454602360725403,60
+in-app,meet,2,current (R1 rule),3,0,0.7082117417463318,60
+in-app,meet,2,"guaranteed, labelled",3,0,inf,60
+in-app,meet,2,"guaranteed, label-free",3,0,0.8497172594070435,60
+in-app,meet,2,current (R1 rule),3,1,0.8588863882177381,60
+in-app,meet,2,"guaranteed, labelled",3,1,inf,60
+in-app,meet,2,"guaranteed, label-free",3,1,0.8596371412277222,60
+in-app,meet,2,current (R1 rule),3,2,0.8517857991413551,60
+in-app,meet,2,"guaranteed, labelled",3,2,inf,60
+in-app,meet,2,"guaranteed, label-free",3,2,0.865818202495575,60
+in-app,meet,2,current (R1 rule),3,3,0.810159399984504,59
+in-app,meet,2,"guaranteed, labelled",3,3,inf,59
+in-app,meet,2,"guaranteed, label-free",3,3,0.8711199760437012,59
+in-app,meet,2,current (R1 rule),3,4,inf,60
+in-app,meet,2,"guaranteed, labelled",3,4,inf,60
+in-app,meet,2,"guaranteed, label-free",3,4,0.8010671734809875,60
+in-app,meet,2,current (R1 rule),4,0,0.8097891992530009,60
+in-app,meet,2,"guaranteed, labelled",4,0,inf,60
+in-app,meet,2,"guaranteed, label-free",4,0,0.8193492293357849,60
+in-app,meet,2,current (R1 rule),4,1,0.7219427370476785,60
+in-app,meet,2,"guaranteed, labelled",4,1,inf,60
+in-app,meet,2,"guaranteed, label-free",4,1,0.8215965032577515,60
+in-app,meet,2,current (R1 rule),4,2,inf,60
+in-app,meet,2,"guaranteed, labelled",4,2,inf,60
+in-app,meet,2,"guaranteed, label-free",4,2,0.8704912066459656,60
+in-app,meet,2,current (R1 rule),4,3,0.7257487041875242,59
+in-app,meet,2,"guaranteed, labelled",4,3,inf,59
+in-app,meet,2,"guaranteed, label-free",4,3,0.8568515181541443,59
+in-app,meet,2,current (R1 rule),4,4,inf,60
+in-app,meet,2,"guaranteed, labelled",4,4,inf,60
+in-app,meet,2,"guaranteed, label-free",4,4,0.8349345326423645,60
+in-app,meet,5,current (R1 rule),0,0,0.7403792299892934,60
+in-app,meet,5,"guaranteed, labelled",0,0,0.8813086748123169,60
+in-app,meet,5,"guaranteed, label-free",0,0,0.7180522084236145,60
+in-app,meet,5,current (R1 rule),0,1,0.7694274082153755,60
+in-app,meet,5,"guaranteed, labelled",0,1,0.8366506695747375,60
+in-app,meet,5,"guaranteed, label-free",0,1,0.8280733227729797,60
+in-app,meet,5,current (R1 rule),0,2,0.6991622528139251,60
+in-app,meet,5,"guaranteed, labelled",0,2,0.7676460146903992,60
+in-app,meet,5,"guaranteed, label-free",0,2,0.7147986888885498,60
+in-app,meet,5,current (R1 rule),0,3,0.7498202699279114,59
+in-app,meet,5,"guaranteed, labelled",0,3,0.74234539270401,59
+in-app,meet,5,"guaranteed, label-free",0,3,0.7205641865730286,59
+in-app,meet,5,current (R1 rule),0,4,0.8134473991550335,60
+in-app,meet,5,"guaranteed, labelled",0,4,0.9155482649803162,60
+in-app,meet,5,"guaranteed, label-free",0,4,0.7591403722763062,60
+in-app,meet,5,current (R1 rule),1,0,0.6685152378170562,60
+in-app,meet,5,"guaranteed, labelled",1,0,0.6804820895195007,60
+in-app,meet,5,"guaranteed, label-free",1,0,0.7789602875709534,60
+in-app,meet,5,current (R1 rule),1,1,0.8392552229820641,60
+in-app,meet,5,"guaranteed, labelled",1,1,0.8370674252510071,60
+in-app,meet,5,"guaranteed, label-free",1,1,0.7693620920181274,60
+in-app,meet,5,current (R1 rule),1,2,0.7164573027988284,60
+in-app,meet,5,"guaranteed, labelled",1,2,0.7312882542610168,60
+in-app,meet,5,"guaranteed, label-free",1,2,0.7373900413513184,60
+in-app,meet,5,current (R1 rule),1,3,0.7300138071170975,59
+in-app,meet,5,"guaranteed, labelled",1,3,0.7336385846138,59
+in-app,meet,5,"guaranteed, label-free",1,3,0.7336385846138,59
+in-app,meet,5,current (R1 rule),1,4,0.8027689305583879,60
+in-app,meet,5,"guaranteed, labelled",1,4,0.8511136770248413,60
+in-app,meet,5,"guaranteed, label-free",1,4,0.7978338599205017,60
+in-app,meet,5,current (R1 rule),2,0,0.7239419127013909,60
+in-app,meet,5,"guaranteed, labelled",2,0,0.7223954796791077,60
+in-app,meet,5,"guaranteed, label-free",2,0,0.7090085744857788,60
+in-app,meet,5,current (R1 rule),2,1,0.7282873786537781,60
+in-app,meet,5,"guaranteed, labelled",2,1,0.7383379936218262,60
+in-app,meet,5,"guaranteed, label-free",2,1,0.7546528577804565,60
+in-app,meet,5,current (R1 rule),2,2,0.7964046650029842,60
+in-app,meet,5,"guaranteed, labelled",2,2,0.8641871213912964,60
+in-app,meet,5,"guaranteed, label-free",2,2,0.7991434335708618,60
+in-app,meet,5,current (R1 rule),2,3,0.8443258131882804,59
+in-app,meet,5,"guaranteed, labelled",2,3,0.830942690372467,59
+in-app,meet,5,"guaranteed, label-free",2,3,0.830942690372467,59
+in-app,meet,5,current (R1 rule),2,4,0.6990515293288093,60
+in-app,meet,5,"guaranteed, labelled",2,4,0.7544215321540833,60
+in-app,meet,5,"guaranteed, label-free",2,4,0.7544215321540833,60
+in-app,meet,5,current (R1 rule),3,0,0.6452798795973735,60
+in-app,meet,5,"guaranteed, labelled",3,0,0.7012417316436768,60
+in-app,meet,5,"guaranteed, label-free",3,0,0.7012417316436768,60
+in-app,meet,5,current (R1 rule),3,1,0.7627403833555486,60
+in-app,meet,5,"guaranteed, labelled",3,1,0.8044055700302124,60
+in-app,meet,5,"guaranteed, label-free",3,1,0.7674815654754639,60
+in-app,meet,5,current (R1 rule),3,2,0.7614112712918791,60
+in-app,meet,5,"guaranteed, labelled",3,2,0.7580106258392334,60
+in-app,meet,5,"guaranteed, label-free",3,2,0.7867728471755981,60
+in-app,meet,5,current (R1 rule),3,3,0.7265803489021979,59
+in-app,meet,5,"guaranteed, labelled",3,3,0.7252843976020813,59
+in-app,meet,5,"guaranteed, label-free",3,3,0.7829076051712036,59
+in-app,meet,5,current (R1 rule),3,4,0.7883584507501175,60
+in-app,meet,5,"guaranteed, labelled",3,4,0.8010671734809875,60
+in-app,meet,5,"guaranteed, label-free",3,4,0.6684392690658569,60
+in-app,meet,5,current (R1 rule),4,0,0.7777352781776603,60
+in-app,meet,5,"guaranteed, labelled",4,0,0.806226372718811,60
+in-app,meet,5,"guaranteed, label-free",4,0,0.7995285391807556,60
+in-app,meet,5,current (R1 rule),4,1,0.6661559986395721,60
+in-app,meet,5,"guaranteed, labelled",4,1,0.72040855884552,60
+in-app,meet,5,"guaranteed, label-free",4,1,0.7301393747329712,60
+in-app,meet,5,current (R1 rule),4,2,0.6777541262355185,60
+in-app,meet,5,"guaranteed, labelled",4,2,0.7740427255630493,60
+in-app,meet,5,"guaranteed, label-free",4,2,0.7271181344985962,60
+in-app,meet,5,current (R1 rule),4,3,0.7257487041875242,59
+in-app,meet,5,"guaranteed, labelled",4,3,0.6905797719955444,59
+in-app,meet,5,"guaranteed, label-free",4,3,0.7255159020423889,59
+in-app,meet,5,current (R1 rule),4,4,0.6347386252605394,60
+in-app,meet,5,"guaranteed, labelled",4,4,0.6911176443099976,60
+in-app,meet,5,"guaranteed, label-free",4,4,0.7210777997970581,60
+in-app,meet,10,current (R1 rule),0,0,0.6079567622331692,60
+in-app,meet,10,"guaranteed, labelled",0,0,0.6704215407371521,60
+in-app,meet,10,"guaranteed, label-free",0,0,0.5519755482673645,60
+in-app,meet,10,current (R1 rule),0,1,0.6674035899658052,60
+in-app,meet,10,"guaranteed, labelled",0,1,0.5442294478416443,60
+in-app,meet,10,"guaranteed, label-free",0,1,0.6694187521934509,60
+in-app,meet,10,current (R1 rule),0,2,0.6528782648814566,60
+in-app,meet,10,"guaranteed, labelled",0,2,0.6546595692634583,60
+in-app,meet,10,"guaranteed, label-free",0,2,0.6317648887634277,60
+in-app,meet,10,current (R1 rule),0,3,0.7498202699279114,59
+in-app,meet,10,"guaranteed, labelled",0,3,0.68819260597229,59
+in-app,meet,10,"guaranteed, label-free",0,3,0.6435156464576721,59
+in-app,meet,10,current (R1 rule),0,4,0.8134473991550335,60
+in-app,meet,10,"guaranteed, labelled",0,4,0.7591403722763062,60
+in-app,meet,10,"guaranteed, label-free",0,4,0.6965527534484863,60
+in-app,meet,10,current (R1 rule),1,0,0.6025454822596669,60
+in-app,meet,10,"guaranteed, labelled",1,0,0.5602613091468811,60
+in-app,meet,10,"guaranteed, label-free",1,0,0.6230541467666626,60
+in-app,meet,10,current (R1 rule),1,1,0.6390002410470943,60
+in-app,meet,10,"guaranteed, labelled",1,1,0.6422858834266663,60
+in-app,meet,10,"guaranteed, label-free",1,1,0.5936186909675598,60
+in-app,meet,10,current (R1 rule),1,2,0.7164573027988284,60
+in-app,meet,10,"guaranteed, labelled",1,2,0.6276264190673828,60
+in-app,meet,10,"guaranteed, label-free",1,2,0.6208474040031433,60
+in-app,meet,10,current (R1 rule),1,3,0.7027969429258178,59
+in-app,meet,10,"guaranteed, labelled",1,3,0.6457585692405701,59
+in-app,meet,10,"guaranteed, label-free",1,3,0.6576328277587891,59
+in-app,meet,10,current (R1 rule),1,4,0.8027689305583879,60
+in-app,meet,10,"guaranteed, labelled",1,4,0.7776527404785156,60
+in-app,meet,10,"guaranteed, label-free",1,4,0.6856362223625183,60
+in-app,meet,10,current (R1 rule),2,0,0.7239419127013909,60
+in-app,meet,10,"guaranteed, labelled",2,0,0.6437689661979675,60
+in-app,meet,10,"guaranteed, label-free",2,0,0.6000462174415588,60
+in-app,meet,10,current (R1 rule),2,1,0.6062268500923024,60
+in-app,meet,10,"guaranteed, labelled",2,1,0.5901806950569153,60
+in-app,meet,10,"guaranteed, label-free",2,1,0.5901806950569153,60
+in-app,meet,10,current (R1 rule),2,2,0.7964046650029842,60
+in-app,meet,10,"guaranteed, labelled",2,2,0.7501406073570251,60
+in-app,meet,10,"guaranteed, label-free",2,2,0.6096525192260742,60
+in-app,meet,10,current (R1 rule),2,3,0.6978889074525882,59
+in-app,meet,10,"guaranteed, labelled",2,3,0.7514696717262268,59
+in-app,meet,10,"guaranteed, label-free",2,3,0.7020651698112488,59
+in-app,meet,10,current (R1 rule),2,4,0.6838675820807296,60
+in-app,meet,10,"guaranteed, labelled",2,4,0.6607439517974854,60
+in-app,meet,10,"guaranteed, label-free",2,4,0.658569872379303,60
+in-app,meet,10,current (R1 rule),3,0,0.6452798795973735,60
+in-app,meet,10,"guaranteed, labelled",3,0,0.5778804421424866,60
+in-app,meet,10,"guaranteed, label-free",3,0,0.532323956489563,60
+in-app,meet,10,current (R1 rule),3,1,0.7483661186940673,60
+in-app,meet,10,"guaranteed, labelled",3,1,0.7451282143592834,60
+in-app,meet,10,"guaranteed, label-free",3,1,0.7069131731987,60
+in-app,meet,10,current (R1 rule),3,2,0.7614112712918791,60
+in-app,meet,10,"guaranteed, labelled",3,2,0.6937680244445801,60
+in-app,meet,10,"guaranteed, label-free",3,2,0.6937680244445801,60
+in-app,meet,10,current (R1 rule),3,3,0.7027748148344014,59
+in-app,meet,10,"guaranteed, labelled",3,3,0.7012033462524414,59
+in-app,meet,10,"guaranteed, label-free",3,3,0.7033111453056335,59
+in-app,meet,10,current (R1 rule),3,4,0.7883584507501175,60
+in-app,meet,10,"guaranteed, labelled",3,4,0.6659561395645142,60
+in-app,meet,10,"guaranteed, label-free",3,4,0.6179081797599792,60
+in-app,meet,10,current (R1 rule),4,0,0.6875558251471127,60
+in-app,meet,10,"guaranteed, labelled",4,0,0.7066769599914551,60
+in-app,meet,10,"guaranteed, label-free",4,0,0.672990083694458,60
+in-app,meet,10,current (R1 rule),4,1,0.6661559986395721,60
+in-app,meet,10,"guaranteed, labelled",4,1,0.6598332524299622,60
+in-app,meet,10,"guaranteed, label-free",4,1,0.662760853767395,60
+in-app,meet,10,current (R1 rule),4,2,0.5891043732206515,60
+in-app,meet,10,"guaranteed, labelled",4,2,0.5329598784446716,60
+in-app,meet,10,"guaranteed, label-free",4,2,0.6716871857643127,60
+in-app,meet,10,current (R1 rule),4,3,0.7257487041875242,59
+in-app,meet,10,"guaranteed, labelled",4,3,0.652965784072876,59
+in-app,meet,10,"guaranteed, label-free",4,3,0.6189601421356201,59
+in-app,meet,10,current (R1 rule),4,4,0.5287476205540117,60
+in-app,meet,10,"guaranteed, labelled",4,4,0.5261733531951904,60
+in-app,meet,10,"guaranteed, label-free",4,4,0.5273324847221375,60
+in-app,teams,2,current (R1 rule),0,0,0.8033863209451625,58
+in-app,teams,2,"guaranteed, labelled",0,0,inf,58
+in-app,teams,2,"guaranteed, label-free",0,0,inf,58
+in-app,teams,2,current (R1 rule),0,1,0.8162268690916636,58
+in-app,teams,2,"guaranteed, labelled",0,1,inf,58
+in-app,teams,2,"guaranteed, label-free",0,1,inf,58
+in-app,teams,2,current (R1 rule),0,2,0.7505671683556807,58
+in-app,teams,2,"guaranteed, labelled",0,2,inf,58
+in-app,teams,2,"guaranteed, label-free",0,2,inf,58
+in-app,teams,2,current (R1 rule),0,3,0.785787901101346,57
+in-app,teams,2,"guaranteed, labelled",0,3,inf,57
+in-app,teams,2,"guaranteed, label-free",0,3,inf,57
+in-app,teams,2,current (R1 rule),0,4,0.844663303359985,58
+in-app,teams,2,"guaranteed, labelled",0,4,inf,58
+in-app,teams,2,"guaranteed, label-free",0,4,inf,58
+in-app,teams,2,current (R1 rule),1,0,0.8279053664362334,58
+in-app,teams,2,"guaranteed, labelled",1,0,inf,58
+in-app,teams,2,"guaranteed, label-free",1,0,inf,58
+in-app,teams,2,current (R1 rule),1,1,0.7713096770746977,58
+in-app,teams,2,"guaranteed, labelled",1,1,inf,58
+in-app,teams,2,"guaranteed, label-free",1,1,inf,58
+in-app,teams,2,current (R1 rule),1,2,0.8185327649116516,58
+in-app,teams,2,"guaranteed, labelled",1,2,inf,58
+in-app,teams,2,"guaranteed, label-free",1,2,inf,58
+in-app,teams,2,current (R1 rule),1,3,0.8146468787519778,57
+in-app,teams,2,"guaranteed, labelled",1,3,inf,57
+in-app,teams,2,"guaranteed, label-free",1,3,inf,57
+in-app,teams,2,current (R1 rule),1,4,0.815401775445368,58
+in-app,teams,2,"guaranteed, labelled",1,4,inf,58
+in-app,teams,2,"guaranteed, label-free",1,4,inf,58
+in-app,teams,2,current (R1 rule),2,0,0.8000274557670108,58
+in-app,teams,2,"guaranteed, labelled",2,0,inf,58
+in-app,teams,2,"guaranteed, label-free",2,0,inf,58
+in-app,teams,2,current (R1 rule),2,1,0.8270488187980966,58
+in-app,teams,2,"guaranteed, labelled",2,1,inf,58
+in-app,teams,2,"guaranteed, label-free",2,1,inf,58
+in-app,teams,2,current (R1 rule),2,2,0.8487562545623216,58
+in-app,teams,2,"guaranteed, labelled",2,2,inf,58
+in-app,teams,2,"guaranteed, label-free",2,2,inf,58
+in-app,teams,2,current (R1 rule),2,3,0.8116231322710357,57
+in-app,teams,2,"guaranteed, labelled",2,3,inf,57
+in-app,teams,2,"guaranteed, label-free",2,3,inf,57
+in-app,teams,2,current (R1 rule),2,4,0.7805381135275439,58
+in-app,teams,2,"guaranteed, labelled",2,4,inf,58
+in-app,teams,2,"guaranteed, label-free",2,4,inf,58
+in-app,teams,2,current (R1 rule),3,0,0.8248986739582722,58
+in-app,teams,2,"guaranteed, labelled",3,0,inf,58
+in-app,teams,2,"guaranteed, label-free",3,0,inf,58
+in-app,teams,2,current (R1 rule),3,1,0.8070391181958299,58
+in-app,teams,2,"guaranteed, labelled",3,1,inf,58
+in-app,teams,2,"guaranteed, label-free",3,1,inf,58
+in-app,teams,2,current (R1 rule),3,2,0.7583712555936613,58
+in-app,teams,2,"guaranteed, labelled",3,2,inf,58
+in-app,teams,2,"guaranteed, label-free",3,2,inf,58
+in-app,teams,2,current (R1 rule),3,3,0.7551537784715621,57
+in-app,teams,2,"guaranteed, labelled",3,3,inf,57
+in-app,teams,2,"guaranteed, label-free",3,3,inf,57
+in-app,teams,2,current (R1 rule),3,4,0.8506984924150545,58
+in-app,teams,2,"guaranteed, labelled",3,4,inf,58
+in-app,teams,2,"guaranteed, label-free",3,4,inf,58
+in-app,teams,2,current (R1 rule),4,0,0.7816530245300389,58
+in-app,teams,2,"guaranteed, labelled",4,0,inf,58
+in-app,teams,2,"guaranteed, label-free",4,0,inf,58
+in-app,teams,2,current (R1 rule),4,1,0.7235105073166657,58
+in-app,teams,2,"guaranteed, labelled",4,1,inf,58
+in-app,teams,2,"guaranteed, label-free",4,1,inf,58
+in-app,teams,2,current (R1 rule),4,2,0.8352505615982138,58
+in-app,teams,2,"guaranteed, labelled",4,2,inf,58
+in-app,teams,2,"guaranteed, label-free",4,2,inf,58
+in-app,teams,2,current (R1 rule),4,3,0.8315232608655029,57
+in-app,teams,2,"guaranteed, labelled",4,3,inf,57
+in-app,teams,2,"guaranteed, label-free",4,3,inf,57
+in-app,teams,2,current (R1 rule),4,4,0.839819055763848,58
+in-app,teams,2,"guaranteed, labelled",4,4,inf,58
+in-app,teams,2,"guaranteed, label-free",4,4,inf,58
+in-app,teams,5,current (R1 rule),0,0,0.7740734269665894,58
+in-app,teams,5,"guaranteed, labelled",0,0,0.8008404970169067,58
+in-app,teams,5,"guaranteed, label-free",0,0,0.8196990489959717,58
+in-app,teams,5,current (R1 rule),0,1,0.7629087682156053,58
+in-app,teams,5,"guaranteed, labelled",0,1,0.8100638389587402,58
+in-app,teams,5,"guaranteed, label-free",0,1,0.8179153800010681,58
+in-app,teams,5,current (R1 rule),0,2,0.7000634968737253,58
+in-app,teams,5,"guaranteed, labelled",0,2,0.7521904110908508,58
+in-app,teams,5,"guaranteed, label-free",0,2,0.8036742806434631,58
+in-app,teams,5,current (R1 rule),0,3,0.785787901101346,57
+in-app,teams,5,"guaranteed, labelled",0,3,0.7911670207977295,57
+in-app,teams,5,"guaranteed, label-free",0,3,0.7911670207977295,57
+in-app,teams,5,current (R1 rule),0,4,0.844663303359985,58
+in-app,teams,5,"guaranteed, labelled",0,4,0.84051114320755,58
+in-app,teams,5,"guaranteed, label-free",0,4,0.8365355134010315,58
+in-app,teams,5,current (R1 rule),1,0,0.8279053664362334,58
+in-app,teams,5,"guaranteed, labelled",1,0,0.8311923742294312,58
+in-app,teams,5,"guaranteed, label-free",1,0,0.8384977579116821,58
+in-app,teams,5,current (R1 rule),1,1,0.7713096770746977,58
+in-app,teams,5,"guaranteed, labelled",1,1,0.7717303037643433,58
+in-app,teams,5,"guaranteed, label-free",1,1,0.8271227478981018,58
+in-app,teams,5,current (R1 rule),1,2,0.7622565202099034,58
+in-app,teams,5,"guaranteed, labelled",1,2,0.8185327649116516,58
+in-app,teams,5,"guaranteed, label-free",1,2,0.7942219376564026,58
+in-app,teams,5,current (R1 rule),1,3,0.7681716412124737,57
+in-app,teams,5,"guaranteed, labelled",1,3,0.8152146935462952,57
+in-app,teams,5,"guaranteed, label-free",1,3,0.8112853169441223,57
+in-app,teams,5,current (R1 rule),1,4,0.815401775445368,58
+in-app,teams,5,"guaranteed, labelled",1,4,0.815696656703949,58
+in-app,teams,5,"guaranteed, label-free",1,4,0.815696656703949,58
+in-app,teams,5,current (R1 rule),2,0,0.7572276499874484,58
+in-app,teams,5,"guaranteed, labelled",2,0,0.800619900226593,58
+in-app,teams,5,"guaranteed, label-free",2,0,0.7981273531913757,58
+in-app,teams,5,current (R1 rule),2,1,0.8270488187980966,58
+in-app,teams,5,"guaranteed, labelled",2,1,0.81330406665802,58
+in-app,teams,5,"guaranteed, label-free",2,1,0.8551218509674072,58
+in-app,teams,5,current (R1 rule),2,2,0.8487562545623216,58
+in-app,teams,5,"guaranteed, labelled",2,2,0.8190159797668457,58
+in-app,teams,5,"guaranteed, label-free",2,2,0.8308358192443848,58
+in-app,teams,5,current (R1 rule),2,3,0.7623496673278797,57
+in-app,teams,5,"guaranteed, labelled",2,3,0.8148453235626221,57
+in-app,teams,5,"guaranteed, label-free",2,3,0.7736461162567139,57
+in-app,teams,5,current (R1 rule),2,4,0.7480191813502349,58
+in-app,teams,5,"guaranteed, labelled",2,4,0.7659135460853577,58
+in-app,teams,5,"guaranteed, label-free",2,4,0.8187807202339172,58
+in-app,teams,5,current (R1 rule),3,0,0.8248986739582722,58
+in-app,teams,5,"guaranteed, labelled",3,0,0.8079126477241516,58
+in-app,teams,5,"guaranteed, label-free",3,0,0.8079126477241516,58
+in-app,teams,5,current (R1 rule),3,1,0.747957639559518,58
+in-app,teams,5,"guaranteed, labelled",3,1,0.7971937656402588,58
+in-app,teams,5,"guaranteed, label-free",3,1,0.8075512647628784,58
+in-app,teams,5,current (R1 rule),3,2,0.6989432623098638,58
+in-app,teams,5,"guaranteed, labelled",3,2,0.7613785862922668,58
+in-app,teams,5,"guaranteed, label-free",3,2,0.7897431254386902,58
+in-app,teams,5,current (R1 rule),3,3,0.7392574560020756,57
+in-app,teams,5,"guaranteed, labelled",3,3,0.7572786808013916,57
+in-app,teams,5,"guaranteed, label-free",3,3,0.747260570526123,57
+in-app,teams,5,current (R1 rule),3,4,0.8334918138986138,58
+in-app,teams,5,"guaranteed, labelled",3,4,0.8508315682411194,58
+in-app,teams,5,"guaranteed, label-free",3,4,0.8508315682411194,58
+in-app,teams,5,current (R1 rule),4,0,0.7816530245300389,58
+in-app,teams,5,"guaranteed, labelled",4,0,0.7818285822868347,58
+in-app,teams,5,"guaranteed, label-free",4,0,0.825218141078949,58
+in-app,teams,5,current (R1 rule),4,1,0.7157074075299755,58
+in-app,teams,5,"guaranteed, labelled",4,1,0.7213813066482544,58
+in-app,teams,5,"guaranteed, label-free",4,1,0.7601568102836609,58
+in-app,teams,5,current (R1 rule),4,2,0.8352505615982138,58
+in-app,teams,5,"guaranteed, labelled",4,2,0.8359033465385437,58
+in-app,teams,5,"guaranteed, label-free",4,2,0.7884536981582642,58
+in-app,teams,5,current (R1 rule),4,3,0.7087839033499375,57
+in-app,teams,5,"guaranteed, labelled",4,3,0.774425208568573,57
+in-app,teams,5,"guaranteed, label-free",4,3,0.8194241523742676,57
+in-app,teams,5,current (R1 rule),4,4,0.839819055763848,58
+in-app,teams,5,"guaranteed, labelled",4,4,0.8366950750350952,58
+in-app,teams,5,"guaranteed, label-free",4,4,0.8366950750350952,58
+in-app,teams,10,current (R1 rule),0,0,0.7740734269665894,58
+in-app,teams,10,"guaranteed, labelled",0,0,0.773467481136322,58
+in-app,teams,10,"guaranteed, label-free",0,0,0.7552228569984436,58
+in-app,teams,10,current (R1 rule),0,1,0.7254842328309697,58
+in-app,teams,10,"guaranteed, labelled",0,1,0.6972741484642029,58
+in-app,teams,10,"guaranteed, label-free",0,1,0.7896652817726135,58
+in-app,teams,10,current (R1 rule),0,2,0.7000634968737253,58
+in-app,teams,10,"guaranteed, labelled",0,2,0.6822230815887451,58
+in-app,teams,10,"guaranteed, label-free",0,2,0.7237603664398193,58
+in-app,teams,10,current (R1 rule),0,3,0.7316720388244775,57
+in-app,teams,10,"guaranteed, labelled",0,3,0.751410961151123,57
+in-app,teams,10,"guaranteed, label-free",0,3,0.7432144284248352,57
+in-app,teams,10,current (R1 rule),0,4,0.7523594140574639,58
+in-app,teams,10,"guaranteed, labelled",0,4,0.7583511471748352,58
+in-app,teams,10,"guaranteed, label-free",0,4,0.7561350464820862,58
+in-app,teams,10,current (R1 rule),1,0,0.7914071446855871,58
+in-app,teams,10,"guaranteed, labelled",1,0,0.7935510277748108,58
+in-app,teams,10,"guaranteed, label-free",1,0,0.8103631138801575,58
+in-app,teams,10,current (R1 rule),1,1,0.7713096770746977,58
+in-app,teams,10,"guaranteed, labelled",1,1,0.7326939702033997,58
+in-app,teams,10,"guaranteed, label-free",1,1,0.7443779110908508,58
+in-app,teams,10,current (R1 rule),1,2,0.7033881143944729,58
+in-app,teams,10,"guaranteed, labelled",1,2,0.7325466275215149,58
+in-app,teams,10,"guaranteed, label-free",1,2,0.7447018623352051,58
+in-app,teams,10,current (R1 rule),1,3,0.7681716412124737,57
+in-app,teams,10,"guaranteed, labelled",1,3,0.7110303640365601,57
+in-app,teams,10,"guaranteed, label-free",1,3,0.6930378675460815,57
+in-app,teams,10,current (R1 rule),1,4,0.7484650440482873,58
+in-app,teams,10,"guaranteed, labelled",1,4,0.7693577408790588,58
+in-app,teams,10,"guaranteed, label-free",1,4,0.7442154884338379,58
+in-app,teams,10,current (R1 rule),2,0,0.7572276499874484,58
+in-app,teams,10,"guaranteed, labelled",2,0,0.7509768009185791,58
+in-app,teams,10,"guaranteed, label-free",2,0,0.7488512992858887,58
+in-app,teams,10,current (R1 rule),2,1,0.8270488187980966,58
+in-app,teams,10,"guaranteed, labelled",2,1,0.7815919518470764,58
+in-app,teams,10,"guaranteed, label-free",2,1,0.7699889540672302,58
+in-app,teams,10,current (R1 rule),2,2,0.7543790832139444,58
+in-app,teams,10,"guaranteed, labelled",2,2,0.766048789024353,58
+in-app,teams,10,"guaranteed, label-free",2,2,0.7641659379005432,58
+in-app,teams,10,current (R1 rule),2,3,0.7417649790395533,57
+in-app,teams,10,"guaranteed, labelled",2,3,0.7467986345291138,57
+in-app,teams,10,"guaranteed, label-free",2,3,0.7252330183982849,57
+in-app,teams,10,current (R1 rule),2,4,0.7480191813502349,58
+in-app,teams,10,"guaranteed, labelled",2,4,0.7280495762825012,58
+in-app,teams,10,"guaranteed, label-free",2,4,0.7280495762825012,58
+in-app,teams,10,current (R1 rule),3,0,0.7406038886483536,58
+in-app,teams,10,"guaranteed, labelled",3,0,0.6692346334457397,58
+in-app,teams,10,"guaranteed, label-free",3,0,0.6653081178665161,58
+in-app,teams,10,current (R1 rule),3,1,0.7201516690411935,58
+in-app,teams,10,"guaranteed, labelled",3,1,0.7379379272460938,58
+in-app,teams,10,"guaranteed, label-free",3,1,0.738933265209198,58
+in-app,teams,10,current (R1 rule),3,2,0.6989432623098638,58
+in-app,teams,10,"guaranteed, labelled",3,2,0.6965839266777039,58
+in-app,teams,10,"guaranteed, label-free",3,2,0.7027766108512878,58
+in-app,teams,10,current (R1 rule),3,3,0.7392574560020756,57
+in-app,teams,10,"guaranteed, labelled",3,3,0.7098425030708313,57
+in-app,teams,10,"guaranteed, label-free",3,3,0.695466935634613,57
+in-app,teams,10,current (R1 rule),3,4,0.7929522102500277,58
+in-app,teams,10,"guaranteed, labelled",3,4,0.8315348029136658,58
+in-app,teams,10,"guaranteed, label-free",3,4,0.8072474002838135,58
+in-app,teams,10,current (R1 rule),4,0,0.7565382201569342,58
+in-app,teams,10,"guaranteed, labelled",4,0,0.7563892006874084,58
+in-app,teams,10,"guaranteed, label-free",4,0,0.7746397256851196,58
+in-app,teams,10,current (R1 rule),4,1,0.6704729538450709,58
+in-app,teams,10,"guaranteed, labelled",4,1,0.7077448964118958,58
+in-app,teams,10,"guaranteed, label-free",4,1,0.7102841138839722,58
+in-app,teams,10,current (R1 rule),4,2,0.7437336876939182,58
+in-app,teams,10,"guaranteed, labelled",4,2,0.7334051728248596,58
+in-app,teams,10,"guaranteed, label-free",4,2,0.719557523727417,58
+in-app,teams,10,current (R1 rule),4,3,0.6903773247339703,57
+in-app,teams,10,"guaranteed, labelled",4,3,0.6633635759353638,57
+in-app,teams,10,"guaranteed, label-free",4,3,0.7164355516433716,57
+in-app,teams,10,current (R1 rule),4,4,0.7762217023021092,58
+in-app,teams,10,"guaranteed, labelled",4,4,0.8144049644470215,58
+in-app,teams,10,"guaranteed, label-free",4,4,0.7729053497314453,58
+transfer,meet,2,source threshold (R1 rule),0,0,0.762112201112163,240
+transfer,meet,2,"guaranteed, label-free",0,0,0.7125198586354512,240
+transfer,meet,2,source threshold (R1 rule),0,1,0.8391076119417537,239
+transfer,meet,2,"guaranteed, label-free",0,1,0.7294722980729825,239
+transfer,meet,2,source threshold (R1 rule),0,2,0.7216774999595492,239
+transfer,meet,2,"guaranteed, label-free",0,2,0.6572057666118039,239
+transfer,meet,2,source threshold (R1 rule),0,3,0.8447422098682003,239
+transfer,meet,2,"guaranteed, label-free",0,3,0.793674708034886,239
+transfer,meet,2,source threshold (R1 rule),0,4,0.8130313122562016,239
+transfer,meet,2,"guaranteed, label-free",0,4,0.7704052267215549,239
+transfer,meet,2,source threshold (R1 rule),1,0,0.7652946055919688,239
+transfer,meet,2,"guaranteed, label-free",1,0,0.645867934906794,239
+transfer,meet,2,source threshold (R1 rule),1,1,0.8300093044244803,239
+transfer,meet,2,"guaranteed, label-free",1,1,0.7714540607372357,239
+transfer,meet,2,source threshold (R1 rule),1,2,0.8222478614969515,239
+transfer,meet,2,"guaranteed, label-free",1,2,0.7911558806121384,239
+transfer,meet,2,source threshold (R1 rule),1,3,0.7974550961462404,239
+transfer,meet,2,"guaranteed, label-free",1,3,0.6799076737478402,239
+transfer,meet,2,source threshold (R1 rule),1,4,0.7646780980318109,240
+transfer,meet,2,"guaranteed, label-free",1,4,0.673459571452947,240
+transfer,meet,2,source threshold (R1 rule),2,0,0.8040655354581625,239
+transfer,meet,2,"guaranteed, label-free",2,0,0.7498369857995044,239
+transfer,meet,2,source threshold (R1 rule),2,1,0.8347453840421554,240
+transfer,meet,2,"guaranteed, label-free",2,1,0.7501556292373952,240
+transfer,meet,2,source threshold (R1 rule),2,2,0.814725897001399,239
+transfer,meet,2,"guaranteed, label-free",2,2,0.7952172426539093,239
+transfer,meet,2,source threshold (R1 rule),2,3,0.8223724967290021,239
+transfer,meet,2,"guaranteed, label-free",2,3,0.6814315464612224,239
+transfer,meet,2,source threshold (R1 rule),2,4,0.836899362851832,239
+transfer,meet,2,"guaranteed, label-free",2,4,0.7721851259469713,239
+transfer,meet,2,source threshold (R1 rule),3,0,0.7900834744114202,239
+transfer,meet,2,"guaranteed, label-free",3,0,0.6597681022426426,239
+transfer,meet,2,source threshold (R1 rule),3,1,0.7704609359652053,240
+transfer,meet,2,"guaranteed, label-free",3,1,0.7151383694412123,240
+transfer,meet,2,source threshold (R1 rule),3,2,0.8305292064047831,239
+transfer,meet,2,"guaranteed, label-free",3,2,0.7573709670996044,239
+transfer,meet,2,source threshold (R1 rule),3,3,0.812178438832445,239
+transfer,meet,2,"guaranteed, label-free",3,3,0.7467397197832445,239
+transfer,meet,2,source threshold (R1 rule),3,4,0.8158216903527871,239
+transfer,meet,2,"guaranteed, label-free",3,4,0.671161821154241,239
+transfer,meet,2,source threshold (R1 rule),4,0,0.8940582168341688,239
+transfer,meet,2,"guaranteed, label-free",4,0,0.7539413550296676,239
+transfer,meet,2,source threshold (R1 rule),4,1,0.8188308623113609,240
+transfer,meet,2,"guaranteed, label-free",4,1,0.6934733100185865,240
+transfer,meet,2,source threshold (R1 rule),4,2,0.740322687443665,239
+transfer,meet,2,"guaranteed, label-free",4,2,0.6449039839403874,239
+transfer,meet,2,source threshold (R1 rule),4,3,0.7713351959715292,239
+transfer,meet,2,"guaranteed, label-free",4,3,0.738222686536038,239
+transfer,meet,2,source threshold (R1 rule),4,4,0.8579757173273618,239
+transfer,meet,2,"guaranteed, label-free",4,4,0.7382452193931861,239
+transfer,meet,5,source threshold (R1 rule),0,0,0.7335795254253219,240
+transfer,meet,5,"guaranteed, label-free",0,0,0.6519537332961448,240
+transfer,meet,5,source threshold (R1 rule),0,1,0.8115984893724905,239
+transfer,meet,5,"guaranteed, label-free",0,1,0.671009447264704,239
+transfer,meet,5,source threshold (R1 rule),0,2,0.6878366827875205,239
+transfer,meet,5,"guaranteed, label-free",0,2,0.6178924971827612,239
+transfer,meet,5,source threshold (R1 rule),0,3,0.8447422098682003,239
+transfer,meet,5,"guaranteed, label-free",0,3,0.7586084608182609,239
+transfer,meet,5,source threshold (R1 rule),0,4,0.7543791809783728,239
+transfer,meet,5,"guaranteed, label-free",0,4,0.7372383550499877,239
+transfer,meet,5,source threshold (R1 rule),1,0,0.6687856710071733,239
+transfer,meet,5,"guaranteed, label-free",1,0,0.5931643854204343,239
+transfer,meet,5,source threshold (R1 rule),1,1,0.8300093044244803,239
+transfer,meet,5,"guaranteed, label-free",1,1,0.7335804879480708,239
+transfer,meet,5,source threshold (R1 rule),1,2,0.8222478614969515,239
+transfer,meet,5,"guaranteed, label-free",1,2,0.7281094655674042,239
+transfer,meet,5,source threshold (R1 rule),1,3,0.7974550961462404,239
+transfer,meet,5,"guaranteed, label-free",1,3,0.6258108844375356,239
+transfer,meet,5,source threshold (R1 rule),1,4,0.7211918823475322,240
+transfer,meet,5,"guaranteed, label-free",1,4,0.6054845306518671,240
+transfer,meet,5,source threshold (R1 rule),2,0,0.7898803883627803,239
+transfer,meet,5,"guaranteed, label-free",2,0,0.6602494167741811,239
+transfer,meet,5,source threshold (R1 rule),2,1,0.7895855423357134,240
+transfer,meet,5,"guaranteed, label-free",2,1,0.7040860111184088,240
+transfer,meet,5,source threshold (R1 rule),2,2,0.7652059921344595,239
+transfer,meet,5,"guaranteed, label-free",2,2,0.7258960818766657,239
+transfer,meet,5,source threshold (R1 rule),2,3,0.8223724967290021,239
+transfer,meet,5,"guaranteed, label-free",2,3,0.6376248677963983,239
+transfer,meet,5,source threshold (R1 rule),2,4,0.836899362851832,239
+transfer,meet,5,"guaranteed, label-free",2,4,0.6849761672520218,239
+transfer,meet,5,source threshold (R1 rule),3,0,0.7900834744114202,239
+transfer,meet,5,"guaranteed, label-free",3,0,0.6275481065541284,239
+transfer,meet,5,source threshold (R1 rule),3,1,0.7147005345008426,240
+transfer,meet,5,"guaranteed, label-free",3,1,0.6402254197394559,240
+transfer,meet,5,source threshold (R1 rule),3,2,0.7657572001490808,239
+transfer,meet,5,"guaranteed, label-free",3,2,0.719447269410494,239
+transfer,meet,5,source threshold (R1 rule),3,3,0.812178438832445,239
+transfer,meet,5,"guaranteed, label-free",3,3,0.7095938911180059,239
+transfer,meet,5,source threshold (R1 rule),3,4,0.7860580921637268,239
+transfer,meet,5,"guaranteed, label-free",3,4,0.6365515653131005,239
+transfer,meet,5,source threshold (R1 rule),4,0,0.8940582168341688,239
+transfer,meet,5,"guaranteed, label-free",4,0,0.7210891593520354,239
+transfer,meet,5,source threshold (R1 rule),4,1,0.737568131775392,240
+transfer,meet,5,"guaranteed, label-free",4,1,0.6482581778731695,240
+transfer,meet,5,source threshold (R1 rule),4,2,0.740322687443665,239
+transfer,meet,5,"guaranteed, label-free",4,2,0.6054973875674823,239
+transfer,meet,5,source threshold (R1 rule),4,3,0.725886102041948,239
+transfer,meet,5,"guaranteed, label-free",4,3,0.6597866184055633,239
+transfer,meet,5,source threshold (R1 rule),4,4,0.8441070456433121,239
+transfer,meet,5,"guaranteed, label-free",4,4,0.6926228303410227,239
+transfer,meet,10,source threshold (R1 rule),0,0,0.7124856761384406,240
+transfer,meet,10,"guaranteed, label-free",0,0,0.6041218271249701,240
+transfer,meet,10,source threshold (R1 rule),0,1,0.7240785492424786,239
+transfer,meet,10,"guaranteed, label-free",0,1,0.6012562673988564,239
+transfer,meet,10,source threshold (R1 rule),0,2,0.677285585903723,239
+transfer,meet,10,"guaranteed, label-free",0,2,0.5694359136210335,239
+transfer,meet,10,source threshold (R1 rule),0,3,0.7908317075520078,239
+transfer,meet,10,"guaranteed, label-free",0,3,0.6943894943242115,239
+transfer,meet,10,source threshold (R1 rule),0,4,0.7435221905508754,239
+transfer,meet,10,"guaranteed, label-free",0,4,0.6758997838281438,239
+transfer,meet,10,source threshold (R1 rule),1,0,0.6687856710071733,239
+transfer,meet,10,"guaranteed, label-free",1,0,0.5478189394872809,239
+transfer,meet,10,source threshold (R1 rule),1,1,0.7757933976203906,239
+transfer,meet,10,"guaranteed, label-free",1,1,0.6699932797539049,239
+transfer,meet,10,source threshold (R1 rule),1,2,0.7706293638087869,239
+transfer,meet,10,"guaranteed, label-free",1,2,0.6989183396541928,239
+transfer,meet,10,source threshold (R1 rule),1,3,0.7399476566629323,239
+transfer,meet,10,"guaranteed, label-free",1,3,0.5858338126739331,239
+transfer,meet,10,source threshold (R1 rule),1,4,0.6690014751741052,240
+transfer,meet,10,"guaranteed, label-free",1,4,0.5260989935666287,240
+transfer,meet,10,source threshold (R1 rule),2,0,0.7898803883627803,239
+transfer,meet,10,"guaranteed, label-free",2,0,0.6268731216270077,239
+transfer,meet,10,source threshold (R1 rule),2,1,0.7895855423357134,240
+transfer,meet,10,"guaranteed, label-free",2,1,0.6231821102530342,240
+transfer,meet,10,source threshold (R1 rule),2,2,0.7103837664272662,239
+transfer,meet,10,"guaranteed, label-free",2,2,0.6663189439483594,239
+transfer,meet,10,source threshold (R1 rule),2,3,0.8223724967290021,239
+transfer,meet,10,"guaranteed, label-free",2,3,0.5931392116714035,239
+transfer,meet,10,source threshold (R1 rule),2,4,0.7633156264510721,239
+transfer,meet,10,"guaranteed, label-free",2,4,0.6051990471341262,239
+transfer,meet,10,source threshold (R1 rule),3,0,0.6997844897642471,239
+transfer,meet,10,"guaranteed, label-free",3,0,0.5869666142337325,239
+transfer,meet,10,source threshold (R1 rule),3,1,0.7147005345008426,240
+transfer,meet,10,"guaranteed, label-free",3,1,0.5748443421391509,240
+transfer,meet,10,source threshold (R1 rule),3,2,0.7657572001490808,239
+transfer,meet,10,"guaranteed, label-free",3,2,0.6764777425408626,239
+transfer,meet,10,source threshold (R1 rule),3,3,0.7358117499441619,239
+transfer,meet,10,"guaranteed, label-free",3,3,0.6526658143254029,239
+transfer,meet,10,source threshold (R1 rule),3,4,0.7401840103673755,239
+transfer,meet,10,"guaranteed, label-free",3,4,0.596102183192926,239
+transfer,meet,10,source threshold (R1 rule),4,0,0.8058519828082064,239
+transfer,meet,10,"guaranteed, label-free",4,0,0.6895590661866146,239
+transfer,meet,10,source threshold (R1 rule),4,1,0.737568131775392,240
+transfer,meet,10,"guaranteed, label-free",4,1,0.6140294800296184,240
+transfer,meet,10,source threshold (R1 rule),4,2,0.6882618041019077,239
+transfer,meet,10,"guaranteed, label-free",4,2,0.5532167972257365,239
+transfer,meet,10,source threshold (R1 rule),4,3,0.725886102041948,239
+transfer,meet,10,"guaranteed, label-free",4,3,0.6157151349982897,239
+transfer,meet,10,source threshold (R1 rule),4,4,0.7882209489827895,239
+transfer,meet,10,"guaranteed, label-free",4,4,0.6603475699017034,239
+transfer,teams,2,source threshold (R1 rule),0,0,0.8169467424750495,231
+transfer,teams,2,"guaranteed, label-free",0,0,0.6937612166556925,231
+transfer,teams,2,source threshold (R1 rule),0,1,inf,231
+transfer,teams,2,"guaranteed, label-free",0,1,0.5538976968334682,231
+transfer,teams,2,source threshold (R1 rule),0,2,0.8290905761415289,231
+transfer,teams,2,"guaranteed, label-free",0,2,0.7389110118888919,231
+transfer,teams,2,source threshold (R1 rule),0,3,inf,232
+transfer,teams,2,"guaranteed, label-free",0,3,0.8473829690492743,232
+transfer,teams,2,source threshold (R1 rule),0,4,inf,231
+transfer,teams,2,"guaranteed, label-free",0,4,0.787251012720723,231
+transfer,teams,2,source threshold (R1 rule),1,0,0.8968474065606143,231
+transfer,teams,2,"guaranteed, label-free",1,0,0.626946149171723,231
+transfer,teams,2,source threshold (R1 rule),1,1,0.8240862668808456,230
+transfer,teams,2,"guaranteed, label-free",1,1,0.6849217390610299,230
+transfer,teams,2,source threshold (R1 rule),1,2,inf,232
+transfer,teams,2,"guaranteed, label-free",1,2,0.7086114093503406,232
+transfer,teams,2,source threshold (R1 rule),1,3,inf,231
+transfer,teams,2,"guaranteed, label-free",1,3,0.7968324564594067,231
+transfer,teams,2,source threshold (R1 rule),1,4,0.7591184123926861,232
+transfer,teams,2,"guaranteed, label-free",1,4,0.6570181653635676,232
+transfer,teams,2,source threshold (R1 rule),2,0,0.789103880894817,231
+transfer,teams,2,"guaranteed, label-free",2,0,0.5669786469750736,231
+transfer,teams,2,source threshold (R1 rule),2,1,0.6643686114347281,232
+transfer,teams,2,"guaranteed, label-free",2,1,0.7343343926692374,232
+transfer,teams,2,source threshold (R1 rule),2,2,inf,231
+transfer,teams,2,"guaranteed, label-free",2,2,0.8006373273874733,231
+transfer,teams,2,source threshold (R1 rule),2,3,0.8275862739494646,233
+transfer,teams,2,"guaranteed, label-free",2,3,0.8097015270373027,233
+transfer,teams,2,source threshold (R1 rule),2,4,0.8004841618113433,229
+transfer,teams,2,"guaranteed, label-free",2,4,0.547961667153125,229
+transfer,teams,2,source threshold (R1 rule),3,0,0.8163347220372834,230
+transfer,teams,2,"guaranteed, label-free",3,0,0.6966821830060468,230
+transfer,teams,2,source threshold (R1 rule),3,1,0.7639886674769601,231
+transfer,teams,2,"guaranteed, label-free",3,1,0.5853051193230442,231
+transfer,teams,2,source threshold (R1 rule),3,2,0.743028548744057,231
+transfer,teams,2,"guaranteed, label-free",3,2,0.5326231214350291,231
+transfer,teams,2,source threshold (R1 rule),3,3,inf,233
+transfer,teams,2,"guaranteed, label-free",3,3,0.8020247857740093,233
+transfer,teams,2,source threshold (R1 rule),3,4,0.6870281148775719,231
+transfer,teams,2,"guaranteed, label-free",3,4,0.7738679742543505,231
+transfer,teams,2,source threshold (R1 rule),4,0,0.766864548166597,231
+transfer,teams,2,"guaranteed, label-free",4,0,0.6424125185925198,231
+transfer,teams,2,source threshold (R1 rule),4,1,inf,231
+transfer,teams,2,"guaranteed, label-free",4,1,0.6754669726236949,231
+transfer,teams,2,source threshold (R1 rule),4,2,0.756185782212185,231
+transfer,teams,2,"guaranteed, label-free",4,2,0.7329947886565351,231
+transfer,teams,2,source threshold (R1 rule),4,3,inf,230
+transfer,teams,2,"guaranteed, label-free",4,3,0.7652534632358283,230
+transfer,teams,2,source threshold (R1 rule),4,4,0.7879634276410382,233
+transfer,teams,2,"guaranteed, label-free",4,4,0.7259031725377494,233
+transfer,teams,5,source threshold (R1 rule),0,0,0.76048750268065,231
+transfer,teams,5,"guaranteed, label-free",0,0,0.6089021712742178,231
+transfer,teams,5,source threshold (R1 rule),0,1,0.7324387111320854,231
+transfer,teams,5,"guaranteed, label-free",0,1,0.48159048978817653,231
+transfer,teams,5,source threshold (R1 rule),0,2,0.8290905761415289,231
+transfer,teams,5,"guaranteed, label-free",0,2,0.6387264739311731,231
+transfer,teams,5,source threshold (R1 rule),0,3,0.7139439454949864,232
+transfer,teams,5,"guaranteed, label-free",0,3,0.7355952138915045,232
+transfer,teams,5,source threshold (R1 rule),0,4,0.8368905894227053,231
+transfer,teams,5,"guaranteed, label-free",0,4,0.7090498528130975,231
+transfer,teams,5,source threshold (R1 rule),1,0,0.8968474065606143,231
+transfer,teams,5,"guaranteed, label-free",1,0,0.5303213767227949,231
+transfer,teams,5,source threshold (R1 rule),1,1,0.7443852840266468,230
+transfer,teams,5,"guaranteed, label-free",1,1,0.5759142227787407,230
+transfer,teams,5,source threshold (R1 rule),1,2,0.4629483998826718,232
+transfer,teams,5,"guaranteed, label-free",1,2,0.6295226186891064,232
+transfer,teams,5,source threshold (R1 rule),1,3,0.6994223285270035,231
+transfer,teams,5,"guaranteed, label-free",1,3,0.702439686691196,231
+transfer,teams,5,source threshold (R1 rule),1,4,0.7591184123926861,232
+transfer,teams,5,"guaranteed, label-free",1,4,0.5738329911350587,232
+transfer,teams,5,source threshold (R1 rule),2,0,0.7014780661550282,231
+transfer,teams,5,"guaranteed, label-free",2,0,0.45612916998974,231
+transfer,teams,5,source threshold (R1 rule),2,1,0.617897754811765,232
+transfer,teams,5,"guaranteed, label-free",2,1,0.6469119249059454,232
+transfer,teams,5,source threshold (R1 rule),2,2,0.8314534795712516,231
+transfer,teams,5,"guaranteed, label-free",2,2,0.7398176661372416,231
+transfer,teams,5,source threshold (R1 rule),2,3,0.7614962128203794,233
+transfer,teams,5,"guaranteed, label-free",2,3,0.7333141333991025,233
+transfer,teams,5,source threshold (R1 rule),2,4,0.5490666469606944,229
+transfer,teams,5,"guaranteed, label-free",2,4,0.47908975337996546,229
+transfer,teams,5,source threshold (R1 rule),3,0,0.6129667265346106,230
+transfer,teams,5,"guaranteed, label-free",3,0,0.6316696284200647,230
+transfer,teams,5,source threshold (R1 rule),3,1,0.7403663038087513,231
+transfer,teams,5,"guaranteed, label-free",3,1,0.5176910427083059,231
+transfer,teams,5,source threshold (R1 rule),3,2,0.7256101908925583,231
+transfer,teams,5,"guaranteed, label-free",3,2,0.45876385272529324,231
+transfer,teams,5,source threshold (R1 rule),3,3,0.8409292485066713,233
+transfer,teams,5,"guaranteed, label-free",3,3,0.6832758409307855,233
+transfer,teams,5,source threshold (R1 rule),3,4,0.6870281148775719,231
+transfer,teams,5,"guaranteed, label-free",3,4,0.6914409473717066,231
+transfer,teams,5,source threshold (R1 rule),4,0,0.6784229683476262,231
+transfer,teams,5,"guaranteed, label-free",4,0,0.5276306801993803,231
+transfer,teams,5,source threshold (R1 rule),4,1,0.8114074069919092,231
+transfer,teams,5,"guaranteed, label-free",4,1,0.5499811596510822,231
+transfer,teams,5,source threshold (R1 rule),4,2,0.6897297161544791,231
+transfer,teams,5,"guaranteed, label-free",4,2,0.6613849588757946,231
+transfer,teams,5,source threshold (R1 rule),4,3,0.5871146426115003,230
+transfer,teams,5,"guaranteed, label-free",4,3,0.6583299197620601,230
+transfer,teams,5,source threshold (R1 rule),4,4,0.7879634276410382,233
+transfer,teams,5,"guaranteed, label-free",4,4,0.5817780131062567,233
+transfer,teams,10,source threshold (R1 rule),0,0,0.76048750268065,231
+transfer,teams,10,"guaranteed, label-free",0,0,0.49736573587124056,231
+transfer,teams,10,source threshold (R1 rule),0,1,0.6955068366522079,231
+transfer,teams,10,"guaranteed, label-free",0,1,0.4238258077575231,231
+transfer,teams,10,source threshold (R1 rule),0,2,0.7440010298808675,231
+transfer,teams,10,"guaranteed, label-free",0,2,0.5270904488405576,231
+transfer,teams,10,source threshold (R1 rule),0,3,0.5553389708040319,232
+transfer,teams,10,"guaranteed, label-free",0,3,0.6016705017005854,232
+transfer,teams,10,source threshold (R1 rule),0,4,0.768121258021778,231
+transfer,teams,10,"guaranteed, label-free",0,4,0.5179382990115703,231
+transfer,teams,10,source threshold (R1 rule),1,0,0.8968474065606143,231
+transfer,teams,10,"guaranteed, label-free",1,0,0.4316759215997258,231
+transfer,teams,10,source threshold (R1 rule),1,1,0.7032784906916295,230
+transfer,teams,10,"guaranteed, label-free",1,1,0.49873161595217375,230
+transfer,teams,10,source threshold (R1 rule),1,2,0.4629483998826718,232
+transfer,teams,10,"guaranteed, label-free",1,2,0.5293137299716854,232
+transfer,teams,10,source threshold (R1 rule),1,3,0.6994223285270035,231
+transfer,teams,10,"guaranteed, label-free",1,3,0.6216447429722305,231
+transfer,teams,10,source threshold (R1 rule),1,4,0.7591184123926861,232
+transfer,teams,10,"guaranteed, label-free",1,4,0.49093939061623987,232
+transfer,teams,10,source threshold (R1 rule),2,0,0.7014780661550282,231
+transfer,teams,10,"guaranteed, label-free",2,0,0.3938047040107398,231
+transfer,teams,10,source threshold (R1 rule),2,1,0.617897754811765,232
+transfer,teams,10,"guaranteed, label-free",2,1,0.5752976566068662,232
+transfer,teams,10,source threshold (R1 rule),2,2,0.8314534795712516,231
+transfer,teams,10,"guaranteed, label-free",2,2,0.6073492964138356,231
+transfer,teams,10,source threshold (R1 rule),2,3,0.7614962128203794,233
+transfer,teams,10,"guaranteed, label-free",2,3,0.6433768116801872,233
+transfer,teams,10,source threshold (R1 rule),2,4,0.5490666469606944,229
+transfer,teams,10,"guaranteed, label-free",2,4,0.3847233744307421,229
+transfer,teams,10,source threshold (R1 rule),3,0,0.6129667265346106,230
+transfer,teams,10,"guaranteed, label-free",3,0,0.5827794061102809,230
+transfer,teams,10,source threshold (R1 rule),3,1,0.7403663038087513,231
+transfer,teams,10,"guaranteed, label-free",3,1,0.4586484425970507,231
+transfer,teams,10,source threshold (R1 rule),3,2,0.6261271421831599,231
+transfer,teams,10,"guaranteed, label-free",3,2,0.39184828947341754,231
+transfer,teams,10,source threshold (R1 rule),3,3,0.8409292485066713,233
+transfer,teams,10,"guaranteed, label-free",3,3,0.5640227483869744,233
+transfer,teams,10,source threshold (R1 rule),3,4,0.6870281148775719,231
+transfer,teams,10,"guaranteed, label-free",3,4,0.6050672969629894,231
+transfer,teams,10,source threshold (R1 rule),4,0,0.6784229683476262,231
+transfer,teams,10,"guaranteed, label-free",4,0,0.4037752532189096,231
+transfer,teams,10,source threshold (R1 rule),4,1,0.8114074069919092,231
+transfer,teams,10,"guaranteed, label-free",4,1,0.46941407947896885,231
+transfer,teams,10,source threshold (R1 rule),4,2,0.6897297161544791,231
+transfer,teams,10,"guaranteed, label-free",4,2,0.5969576289411634,231
+transfer,teams,10,source threshold (R1 rule),4,3,0.5871146426115003,230
+transfer,teams,10,"guaranteed, label-free",4,3,0.5667560979931224,230
+transfer,teams,10,source threshold (R1 rule),4,4,0.6331328239754468,233
+transfer,teams,10,"guaranteed, label-free",4,4,0.5137496500925757,233

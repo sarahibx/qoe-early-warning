@@ -1,0 +1,124 @@
+{
+  "created": "2026-11-18T10:24:13",
+  "git_commit": "d2a40825e65b5d9ec1a901db8f6af2ec74a4ac2c",
+  "git_dirty": true,
+  "argv": [
+    "62_labelfree_inapp.py",
+    "--draw",
+    "3"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "S3",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 124.7,
+  "draw": 3,
+  "n_unlabelled": [
+    5,
+    10,
+    20,
+    40,
+    "all"
+  ],
+  "subset_seed": "7000 + 100 x draw + 10 x repeat + fold",
+  "folds": {
+    "meet": [
+      {
+        "fold": 0,
+        "labelled_threshold": 0.6452798795973735,
+        "oob_threshold": 0.6472757447361819,
+        "train_alarm_rate": 19.486768243785082
+      },
+      {
+        "fold": 1,
+        "labelled_threshold": 0.7483661186940673,
+        "oob_threshold": 0.6774334607251775,
+        "train_alarm_rate": 20.228777844671882
+      },
+      {
+        "fold": 2,
+        "labelled_threshold": 0.7614112712918791,
+        "oob_threshold": 0.7427247725312067,
+        "train_alarm_rate": 16.64990951136135
+      },
+      {
+        "fold": 3,
+        "labelled_threshold": 0.7027748148344014,
+        "oob_threshold": 0.6831503914098531,
+        "train_alarm_rate": 19.432227109156337
+      },
+      {
+        "fold": 4,
+        "labelled_threshold": 0.7883584507501175,
+        "oob_threshold": 0.6187747744621178,
+        "train_alarm_rate": 20.84664536741214
+      }
+    ],
+    "teams": [
+      {
+        "fold": 0,
+        "labelled_threshold": 0.7406038886483536,
+        "oob_threshold": 0.7710514254066271,
+        "train_alarm_rate": 18.131453034500126
+      },
+      {
+        "fold": 1,
+        "labelled_threshold": 0.7201516690411935,
+        "oob_threshold": 0.7492481813299536,
+        "train_alarm_rate": 23.25522482583914
+      },
+      {
+        "fold": 2,
+        "labelled_threshold": 0.6989432623098638,
+        "oob_threshold": 0.7052903732352843,
+        "train_alarm_rate": 20.28428736073761
+      },
+      {
+        "fold": 3,
+        "labelled_threshold": 0.7392574560020756,
+        "oob_threshold": 0.7114339429355871,
+        "train_alarm_rate": 22.44560376638249
+      },
+      {
+        "fold": 4,
+        "labelled_threshold": 0.7929522102500277,
+        "oob_threshold": 0.7757592602054948,
+        "train_alarm_rate": 17.25094577553594
+      }
+    ]
+  }
+}

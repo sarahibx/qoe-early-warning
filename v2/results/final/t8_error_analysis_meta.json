@@ -1,0 +1,65 @@
+{
+  "created": "2026-11-17T18:50:17",
+  "git_commit": "42c9d3ff7d3be4af5dd3793ce7c769931e1bbcad",
+  "git_dirty": true,
+  "argv": [
+    "50_error_analysis.py"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "T8",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 6.7,
+  "examples": {
+    "warned": {
+      "call_id": "in_lab_teams_teams-chrome-88_21_34_3_0_48_204-1684274169",
+      "second": 55,
+      "pool": 17
+    },
+    "missed": {
+      "call_id": "in_lab_teams_teams-chrome-3655_1561_152_14_0_42_134-1684267556",
+      "second": 15,
+      "pool": 108
+    },
+    "false_alarm": {
+      "call_id": "in_lab_teams_teams-chrome-43_11_226_113_0_57_126-1684266781",
+      "second": 44,
+      "pool": 28
+    }
+  },
+  "example_seed": 7
+}

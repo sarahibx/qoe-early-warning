@@ -10,18 +10,18 @@ report (step 6).
   extremely slow — even plain `ls`/`find` calls were timing out mid-extraction — and would have
   queued a large cloud upload.
 - Raw data now lives at:
-  - `C:\Users\SarahIbrahim\Downloads\vcaml_data\in_lab_data\` (1786 files, matches zip exactly)
-  - `C:\Users\SarahIbrahim\Downloads\vcaml_data\real_world_data\` (7443 files, matches zip exactly)
-- Per-call feature cache lives at `C:\Users\SarahIbrahim\Downloads\vcaml_cache\` (also kept out
+  - `~\Downloads\vcaml_data\in_lab_data\` (1786 files, matches zip exactly)
+  - `~\Downloads\vcaml_data\real_world_data\` (7443 files, matches zip exactly)
+- Per-call feature cache lives at `~\Downloads\vcaml_cache\` (also kept out
   of OneDrive — the first `01_audit.py` attempt with the default `cache/` inside the project
   folder hung for 5+ minutes writing zero files before I killed it and moved the cache out).
 - **Every pipeline script invocation for this project must pass:**
-  `--cache "C:\Users\SarahIbrahim\Downloads\vcaml_cache"`
+  `--cache "~\Downloads\vcaml_cache"`
 
 ## 2. Manifest (Step 1)
 
 ```
-python 00_make_manifest.py --data-root "C:\Users\SarahIbrahim\Downloads\vcaml_data" --out manifest.csv
+python 00_make_manifest.py --data-root "~\Downloads\vcaml_data" --out manifest.csv
 ```
 
 - **4554 calls paired**, 118 packet CSVs left unpaired.
@@ -41,7 +41,7 @@ absolute paths correctly — only the manifest *writer* assumed co-location.
 ## 3. Audit (Step 2) — two real adapter bugs found and fixed
 
 ```
-python 01_audit.py --manifest manifest.csv --out results/ --cache "C:\Users\SarahIbrahim\Downloads\vcaml_cache"
+python 01_audit.py --manifest manifest.csv --out results/ --cache "~\Downloads\vcaml_cache"
 ```
 
 ### Bug 1 — WebRTC JSON label parser never matched anything (100% failure on first run)
@@ -135,7 +135,7 @@ meaningful for **in-lab Teams**, and even there for under a quarter of its calls
 ## 4. Threshold sweep (Step 3)
 
 ```
-python 02_threshold_sweep.py --manifest manifest.csv --out results/ --cache "C:\Users\SarahIbrahim\Downloads\vcaml_cache"
+python 02_threshold_sweep.py --manifest manifest.csv --out results/ --cache "~\Downloads\vcaml_cache"
 ```
 
 Note: this script groups by `app` only, not `(dataset, app)`, so each row below **pools in-lab

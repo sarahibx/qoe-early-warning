@@ -1,0 +1,64 @@
+  100/1500 calls (495 s)
+  200/1500 calls (924 s)
+  300/1500 calls (1356 s)
+  400/1500 calls (1793 s)
+  500/1500 calls (2281 s)
+  600/1500 calls (2692 s)
+  700/1500 calls (3141 s)
+  800/1500 calls (3578 s)
+  900/1500 calls (4061 s)
+  1000/1500 calls (4520 s)
+  1100/1500 calls (5071 s)
+  1200/1500 calls (5327 s)
+  1300/1500 calls (5474 s)
+  1400/1500 calls (5911 s)
+  1500/1500 calls (6332 s)
+Traceback (most recent call last):
+  File "~\Downloads\qoe_venv\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    return self._engine.get_loc(casted_key)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "pandas/_libs/index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7088, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas/_libs/hashtable_class_helper.pxi", line 7096, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: False
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "~\Desktop\networks\qoe-early-warning\v2\77_testbed_feasibility.py", line 190, in <module>
+    main()
+    ~~~~^^
+  File "~\Desktop\networks\qoe-early-warning\v2\77_testbed_feasibility.py", line 186, in main
+    run()
+    ~~~^^
+  File "~\Desktop\networks\qoe-early-warning\v2\77_testbed_feasibility.py", line 157, in run
+    oo = o[o.drop == drop]
+         ~^^^^^^^^^^^^^^^^
+  File "~\Downloads\qoe_venv\Lib\site-packages\pandas\core\frame.py", line 4113, in __getitem__
+    indexer = self.columns.get_loc(key)
+  File "~\Downloads\qoe_venv\Lib\site-packages\pandas\core\indexes\base.py", line 3819, in get_loc
+    raise KeyError(key) from err
+KeyError: False
+                                                 0          1                                  2          3          4          5          6
+group                       all policies (primary)  policy v0  policy v1 (secondary: most calls)  policy v2  policy v3  policy v4  policy v5
+calls                                         1500        363                                373        215        190        194        165
+seconds_median                               218.0      218.0                              218.0      218.0      218.0      218.0      218.0
+seconds_p10                                  215.0      215.0                              215.0      215.0      215.0      215.0      214.0
+seconds_p90                                  221.0      221.0                              221.0      221.0      221.0      221.7      222.0
+missing_share                                0.079      0.079                              0.078      0.078       0.08      0.078       0.08
+onsets_0.5                                     981        231                                170        156        200        125         99
+calls_with_onset_0.5                           585        142                                104         79        107         86         67
+share_missing_near_0.5                         0.0        0.0                                0.0        0.0        0.0        0.0        0.0
+share_abrupt_0.5                             0.581      0.541                              0.588      0.596       0.65      0.584      0.495
+median_s_from_baseline_0.5                     2.0        2.0                                2.0        2.0        2.0        2.0        2.0
+median_episode_s_0.5                           3.0        3.0                                3.0        3.0        3.0        2.0        3.0
+onsets_1.0                                     289         83                                 38         56         78         16         18
+calls_with_onset_1.0                           168         52                                 24         24         46         10         12
+share_missing_near_1.0                         0.0        0.0                                0.0        0.0        0.0        0.0        0.0
+share_abrupt_1.0                             0.889      0.855                              0.895      0.875       0.91        1.0      0.889
+median_s_from_baseline_1.0                     3.0        3.0                                2.0        3.0        3.0        2.0        4.0
+median_episode_s_1.0                           7.0        9.0                                5.5        6.0        7.0        3.5       60.5
+missing_near_onsets                          0.001      0.002                                0.0      0.003        0.0      0.003        0.0
+bar_met                                       True       None                               None       None       None       None       None
+blocks of 100 call numbers: 189

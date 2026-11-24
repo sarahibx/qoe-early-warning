@@ -1,0 +1,19 @@
+prediction,statistic,value,lo,hi,n,verdict,drops,calls,delay_rise_censored,quality_not_measurable,quality_drop_censored,both_observed,both_observed_calls,ratio_measured_to_predicted,within_factor_3,share_jb_first,share_jb_first_lo,share_jb_first_hi,share_fps_first,share_fps_first_lo,share_fps_first_hi,share_tie,mean_lead,onsets_without_series,warned_per_draw,missed_per_draw,mean_jb_all
+"1: larger drops, shorter leads (MMSys)","Spearman(rho, lead)",-0.09410971265405693,-0.32106429781584483,0.1903527446939083,108.0,not supported,128.0,26.0,3.0,3.0,17.0,108.0,25.0,,,,,,,,,,,,,,
+4: order of magnitude (MMSys),measured median lead (s),1.08,0.8999999999999999,1.38,108.0,,,,,,,,,,,,,,,,,,,,,,
+4: order of magnitude (MMSys),"predicted median queue term, S = 100 ms (s)",0.015544345678788731,,,108.0,,,,,,,,,69.47864016391054,False,,,,,,,,,,,,
+4: order of magnitude (MMSys),"predicted median queue term, S = 200 ms (s)",0.0466330370363662,,,108.0,,,,,,,,,23.159546721303514,False,,,,,,,,,,,,
+4: order of magnitude (MMSys),"predicted median queue term, S = 400 ms (s)",0.10881041975152111,,,108.0,,,,,,,,,9.925520023415793,False,,,,,,,,,,,,
+4: order of magnitude (MMSys),verdict,,,,,not supported,,,,,,,,,,,,,,,,,,,,,
+"4: order of magnitude (MMSys), secondary","predicted median queue term with R = pre-drop receive rate, S = 100 ms (s)",0.03497251069028712,,,103.0,,,,,,,,,30.88139737991266,,,,,,,,,,,,,
+"4: order of magnitude (MMSys), secondary","predicted median queue term with R = pre-drop receive rate, S = 200 ms (s)",0.10491753207086137,,,103.0,,,,,,,,,10.293799126637552,,,,,,,,,,,,,
+"4: order of magnitude (MMSys), secondary","predicted median queue term with R = pre-drop receive rate, S = 400 ms (s)",0.24480757483200982,,,103.0,,,,,,,,,4.41162819713038,,,,,,,,,,,,,
+"model check (MMSys), descriptive",measured median delay-rise time (s),0.18,,,125.0,,,,,,,,,,,,,,,,,,,,,,
+"model check (MMSys), descriptive",predicted median delay-rise time 0.05 rho / (1 - rho) (s),0.013373493975903615,,,125.0,,,,,,,,,,,,,,,,,,,,,,
+"model check (MMSys), descriptive",share of drops with rho <= 0.5,1.0,,,128.0,,,,,,,,,,,,,,,,,,,,,,
+2: jitter-buffer delay departs before the frame rate (meet),P(lead > 0) - P(lead < 0),0.2962962962962963,0.03122632575757576,0.6,27.0,supported,,23.0,,,,,,,,0.4444444444444444,0.2556686046511628,0.6669354838709662,0.14814814814814814,0.03225806451612903,0.3076923076923077,0.4074074074074074,1.5185185185185186,18.0,,,
+"3: more jitter-buffer delay, more often warned (meet)","warned - missed, jitter-buffer delay (ms), primary: mean over -5..-1",-2.359557863953745,-15.543107202528619,10.819039224779537,44.0,not supported,,36.0,,,,,,,,,,,,,,,,,7.2,36.8,78.73580406833233
+"3: more jitter-buffer delay, more often warned (meet)","warned - missed, jitter-buffer delay (ms), secondary: median over -15..-6",-1.3800191913303692,-13.938031785641925,11.278322026340033,45.0,secondary,,37.0,,,,,,,,,,,,,,,,,7.4,37.6,63.49805998322664
+2: jitter-buffer delay departs before the frame rate (teams),P(lead > 0) - P(lead < 0),0.1983471074380165,0.05354793233082707,0.34235521235521227,121.0,supported,,83.0,,,,,,,,0.35537190082644626,0.26414716981132075,0.4528301886792453,0.15702479338842976,0.075,0.24752710985384252,0.48760330578512395,0.8925619834710744,11.0,,,
+"3: more jitter-buffer delay, more often warned (teams)","warned - missed, jitter-buffer delay (ms), primary: mean over -5..-1",28.664199094679724,7.383554248644712,48.77527226378709,130.0,supported,,86.0,,,,,,,,,,,,,,,,,16.4,113.6,98.0694719386519
+"3: more jitter-buffer delay, more often warned (teams)","warned - missed, jitter-buffer delay (ms), secondary: median over -15..-6",51.72653087199601,26.168802862812736,78.22869625781588,127.0,secondary,,86.0,,,,,,,,,,,,,,,,,15.2,111.8,79.12609080325667

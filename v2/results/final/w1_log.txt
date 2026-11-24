@@ -1,0 +1,85 @@
+  meet in-app paths (3 s)
+  teams in-app paths (7 s)
+  transfer scores draw 0 meet done
+  transfer scores draw 0 teams done
+  transfer scores draw 1 meet done
+  transfer scores draw 1 teams done
+  transfer scores draw 2 meet done
+  transfer scores draw 2 teams done
+  transfer scores draw 3 meet done
+  transfer scores draw 3 teams done
+  transfer scores draw 4 meet done
+  transfer scores draw 4 teams done
+  transfer paths (85 s)
+  methods: {'labelled': 'LTT', 'label-free': 'CRC'}
+  meet in-app done (86 s)
+  teams in-app done (88 s)
+  meet transfer done (109 s)
+  teams transfer done (128 s)
+   version  setting   app  calibration_calls  neighbouring_pairs  increases  calls_with_increase
+  labelled   in-app  meet               1495               33029        266                  140
+  labelled   in-app teams               1445               58540        641                  284
+label-free   in-app  meet               1495               33029          0                    0
+label-free   in-app teams               1445               58540          0                    0
+label-free transfer  meet               5980              160377          0                    0
+label-free transfer teams               5780              245935          0                    0
+ setting   app  budget                            version  method  folds_no_threshold  share_ge3  fa_per_hour  recall  percall_fa_per_hour  share_folds_within_pooled  share_folds_within_percall  fold_pooled_max  share_ge3_minus_ref  fa_per_hour_minus_ref
+  in-app  meet       2                  current (R1 rule) R1 rule                  10        4.4         1.46     7.6                 0.60                       0.68                        0.92             7.38                  NaN                    NaN
+  in-app  meet       2               guaranteed, labelled     LTT                  25        0.0         0.00     0.0                 0.00                       1.00                        1.00             0.00                 -4.4                  -1.46
+  in-app  meet       2             guaranteed, label-free     CRC                   0        2.2         0.49     5.8                 0.20                       0.80                        1.00             2.46                 -2.2                  -0.97
+  in-app  meet       5                  current (R1 rule) R1 rule                   0       12.4         6.21    21.3                 2.57                       0.40                        0.92            16.94                  NaN                    NaN
+  in-app  meet       5               guaranteed, labelled     LTT                   0        8.9         3.88    16.0                 1.61                       0.68                        0.96            14.52                 -3.6                  -2.33
+  in-app  meet       5             guaranteed, label-free     CRC                   0       12.0         4.85    20.4                 2.01                       0.64                        1.00            10.01                 -0.4                  -1.36
+  in-app  meet      10                  current (R1 rule) R1 rule                   0       16.4         9.90    27.6                 3.89                       0.72                        0.96            41.13                  NaN                    NaN
+  in-app  meet      10               guaranteed, labelled     LTT                   0       21.3        12.03    35.1                 4.82                       0.56                        0.92            41.13                  4.9                   2.14
+  in-app  meet      10             guaranteed, label-free     CRC                   0       22.7        13.30    37.8                 5.26                       0.44                        0.92            41.13                  6.2                   3.40
+  in-app teams       2                  current (R1 rule) R1 rule                   0        6.4         2.37     8.3                 1.49                       0.64                        0.64             9.31                  NaN                    NaN
+  in-app teams       2               guaranteed, labelled     LTT                  25        0.0         0.00     0.0                 0.00                       1.00                        1.00             0.00                 -6.4                  -2.37
+  in-app teams       2             guaranteed, label-free     CRC                  25        0.0         0.00     0.0                 0.00                       1.00                        1.00             0.00                 -6.4                  -2.37
+  in-app teams       5                  current (R1 rule) R1 rule                   0        9.4         4.98    12.1                 2.78                       0.72                        0.84            25.26                  NaN                    NaN
+  in-app teams       5               guaranteed, labelled     LTT                   0        6.8         2.93     9.2                 1.74                       0.84                        0.96             9.31                 -2.6                  -2.06
+  in-app teams       5             guaranteed, label-free     CRC                   0        6.5         1.74     8.3                 1.16                       1.00                        1.00             4.87                 -2.9                  -3.24
+  in-app teams      10                  current (R1 rule) R1 rule                   0       12.4         8.16    16.7                 4.53                       0.64                        1.00            26.84                  NaN                    NaN
+  in-app teams      10               guaranteed, labelled     LTT                   0       12.7         9.47    16.5                 5.15                       0.60                        0.92            31.58                  0.3                   1.31
+  in-app teams      10             guaranteed, label-free     CRC                   0       12.4         8.78    16.7                 4.78                       0.72                        0.96            26.96                  0.0                   0.62
+transfer  meet       2         source threshold (R1 rule)                           0        0.4         0.49     0.4                 0.20                       0.88                        1.00             4.90                  NaN                    NaN
+transfer  meet       2             guaranteed, label-free     CRC                   0        3.6         3.40     4.4                 1.32                       0.36                        0.76            12.22                  3.1                   2.91
+transfer  meet       5         source threshold (R1 rule)                           0        2.2         1.36     3.1                 0.52                       0.96                        1.00            12.40                  NaN                    NaN
+transfer  meet       5             guaranteed, label-free     CRC                   0        8.9         8.54    14.2                 3.21                       0.28                        0.92            16.84                  6.7                   7.18
+transfer  meet      10         source threshold (R1 rule)                           0        3.1         2.91     4.9                 1.12                       0.96                        1.00            12.40                  NaN                    NaN
+transfer  meet      10             guaranteed, label-free     CRC                   0       19.1        19.80    26.2                 7.18                       0.04                        0.88            36.76                 16.0                  16.89
+transfer  meet      10        R3 rate-matched (reference)                           0       11.6        11.65    16.4                 4.37                       0.36                        0.96            31.86                  8.4                   8.73
+transfer  meet      10 in-app (transfer folds, reference)                           0       20.4         9.32    34.2                 3.81                       0.72                        1.00            19.61                 17.3                   6.41
+transfer teams       2         source threshold (R1 rule)                           9        0.3         0.25     0.8                 0.17                       0.96                        0.96             4.42                  NaN                    NaN
+transfer teams       2             guaranteed, label-free     CRC                   0        2.3         1.37     2.9                 0.87                       0.76                        0.80             7.47                  2.0                   1.12
+transfer teams       5         source threshold (R1 rule)                           0        3.2         2.06     4.4                 1.29                       0.88                        0.92            12.26                  NaN                    NaN
+transfer teams       5             guaranteed, label-free     CRC                   0        4.7         4.30     6.5                 2.70                       0.68                        0.80            16.43                  1.5                   2.24
+transfer teams      10         source threshold (R1 rule)                           0        3.8         2.49     5.0                 1.49                       0.92                        1.00            12.26                  NaN                    NaN
+transfer teams      10             guaranteed, label-free     CRC                   0        9.7         9.59    12.9                 5.61                       0.64                        0.92            23.90                  5.9                   7.10
+transfer teams      10        R3 rate-matched (reference)                           0        8.0         8.16     9.8                 4.73                       0.68                        0.96            26.89                  4.2                   5.67
+transfer teams      10 in-app (transfer folds, reference)                           0       12.4         9.84    17.7                 5.31                       0.60                        0.92            26.89                  8.6                   7.35
+  app  budget  n_unlabelled  fold_subsets  share_folds_within_budget  share_no_threshold  share_ge3_mean  fa_per_hour_mean  fa_per_hour_p90
+ meet       2             5           100                       1.00                 1.0             0.0              0.00             0.00
+ meet       2            10           100                       1.00                 1.0             0.0              0.00             0.00
+ meet       2            20           100                       1.00                 1.0             0.0              0.00             0.00
+ meet       2            40           100                       1.00                 1.0             0.0              0.00             0.00
+ meet       5             5           100                       1.00                 1.0             0.0              0.00             0.00
+ meet       5            10           100                       1.00                 1.0             0.0              0.00             0.00
+ meet       5            20           100                       1.00                 1.0             0.0              0.00             0.00
+ meet       5            40           100                       0.61                 0.0             6.3              6.04             7.76
+ meet      10             5           100                       1.00                 1.0             0.0              0.00             0.00
+ meet      10            10           100                       1.00                 1.0             0.0              0.00             0.00
+ meet      10            20           100                       0.50                 0.0            12.9             14.10            21.88
+ meet      10            40           100                       0.25                 0.0            15.8             15.41            19.02
+teams       2             5           100                       1.00                 1.0             0.0              0.00             0.00
+teams       2            10           100                       1.00                 1.0             0.0              0.00             0.00
+teams       2            20           100                       1.00                 1.0             0.0              0.00             0.00
+teams       2            40           100                       1.00                 1.0             0.0              0.00             0.00
+teams       5             5           100                       1.00                 1.0             0.0              0.00             0.00
+teams       5            10           100                       1.00                 1.0             0.0              0.00             0.00
+teams       5            20           100                       1.00                 1.0             0.0              0.00             0.00
+teams       5            40           100                       0.85                 0.0             3.4              3.04             4.70
+teams      10             5           100                       1.00                 1.0             0.0              0.00             0.00
+teams      10            10           100                       1.00                 1.0             0.0              0.00             0.00
+teams      10            20           100                       0.76                 0.0             6.9              7.10            11.27
+teams      10            40           100                       0.77                 0.0             8.3              8.28            10.37

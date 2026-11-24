@@ -1,0 +1,74 @@
+{
+  "created": "2026-11-18T11:06:02",
+  "git_commit": "58b07cced5f1187d18a14e7aa2011a4c257e2401",
+  "git_dirty": true,
+  "argv": [
+    "64_visibility.py",
+    "--draw",
+    "0"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "U1",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 79.3,
+  "draw": 0,
+  "views": [
+    "sample10",
+    "sample100",
+    "flow",
+    "ts1ms",
+    "ts10ms"
+  ],
+  "flow_features": [
+    "pkts",
+    "bytes",
+    "len_mean",
+    "silent",
+    "pkts_rel10",
+    "pkts_m3",
+    "pkts_m5",
+    "pkts_std5",
+    "pkts_slope5",
+    "bytes_rel10",
+    "bytes_m3",
+    "bytes_m5",
+    "bytes_std5",
+    "bytes_slope5"
+  ],
+  "sampling_seed": "[4000 + N, crc32(call id)]"
+}
