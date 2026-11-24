@@ -777,8 +777,8 @@ block bootstrap (B = 2000, seed 12345) of the five-draw mean, paired across meth
 All three are **post hoc**, added after every result above had been seen, because a second review of the revised draft
 asked for them. They change no registered verdict. Common settings as in Round 8 (random forest, main settings, IP/UDP,
 h = 1, fa10; five draws; profile-level bootstrap for vcaml, block bootstrap for the testbed, B = 2000, seed 12345, paired
-across methods) unless stated. Known before writing this plan: in the score store (`42_score_store.py`) no candidate
-met 10 or 20 FA/h on validation in 0 of 25 fold-draws for any stored method (random forest IP/UDP and IP/UDP + RTP,
+across methods) unless stated. Known before writing this plan: in the score store (`42_score_store.py`) the fallback
+was used at 10 and 20 FA/h in 0 of 25 fold-draws for every stored method (random forest IP/UDP and IP/UDP + RTP,
 byte-rate rule, random scores) at h = 1, 3, 5; the call-age model of Y3 met 10 FA/h in 0 of 25 lab fold-draws per
 application; the CUSUM thresholds of T6 are equal at 5, 10 and 20 FA/h in 49 of 50 fold-draws.
 
