@@ -771,3 +771,68 @@ block bootstrap (B = 2000, seed 12345) of the five-draw mean, paired across meth
 **Script.** `v2/82_review_analyses.py` (`--testbed` rebuilds the testbed scores and fits the call-age models there;
 `--vcaml` fits the call-age models on vcaml; `--summary` writes `results/final/y1_matched_rate.csv`,
 `y2_alarm_accounting.csv` and `y3_call_age.csv`, with `_meta.json`).
+
+## Round 9: analyses prompted by a second review of the revised draft (written 2026-11-24, before running)
+
+All three are **post hoc**, added after every result above had been seen, because a second review of the revised draft
+asked for them. They change no registered verdict. Common settings as in Round 8 (random forest, main settings, IP/UDP,
+h = 1, fa10; five draws; profile-level bootstrap for vcaml, block bootstrap for the testbed, B = 2000, seed 12345, paired
+across methods) unless stated. Known before writing this plan: in the score store (`42_score_store.py`) no candidate
+met 10 or 20 FA/h on validation in 0 of 25 fold-draws for any stored method (random forest IP/UDP and IP/UDP + RTP,
+byte-rate rule, random scores) at h = 1, 3, 5; the call-age model of Y3 met 10 FA/h in 0 of 25 lab fold-draws per
+application; the CUSUM thresholds of T6 are equal at 5, 10 and 20 FA/h in 49 of 50 fold-draws.
+
+### Z1. Threshold rule with a zero-alarm option
+
+- **Why.** The registered rule (`05_cv_eval.budget_thr`) uses the highest candidate when no candidate meets the budget on
+  validation, so a method can exceed its budget instead of staying silent. A method should be allowed to raise no alarm.
+- **Rule.** Zero-alarm rule: the registered rule with one more candidate, a threshold above every score, which raises no
+  alarm and always meets the budget. Where some candidate meets the budget it picks the same threshold as the registered
+  rule; otherwise it raises no alarm on that test fold. (R1 already did this at low budgets.)
+- **Audit.** For every threshold-based result in the paper at 10 FA/h, count the fold-draws in which no candidate met
+  the budget on validation:
+  - score store: every method, h and budget, from the stored flags;
+  - testbed (X1 step 2): random forest, byte-rate rule, random alarms and call age at 5, 10, 20 FA/h; the validation
+    tables are rebuilt with the code of `82_review_analyses.py --testbed` (same models), and the rebuilt thresholds must
+    equal the saved ones (asserted);
+  - CUSUM and GRU (T6): refitted with the code of `48_temporal_baselines.py` (same folds, seed 0, one thread); the
+    rebuilt test parts must equal the saved T6 parts (reported, and the audit is not reported for a method that does not
+    reproduce);
+  - logistic regression and gradient boosting (main grid, T7): thresholds were not saved; a fold-draw provably met
+    10 FA/h when its fa10 and fa5 alarms differ on some test call (the fallback picks the same highest candidate for
+    every unmet budget); the others are reported as undetermined;
+  - analyses whose flags were neither stored nor cheaply rebuilt (S1, U1, U4, R3/W1/W2 transfer, V1, R4) are listed as
+    not audited.
+- **Recomputation.** Every affected cell reported in the paper is recomputed with the zero-alarm rule (validation
+  thresholds; deployable), with paired CIs against the random forest.
+- **Verdict rule.** Worked: under the zero-alarm rule, model - call age has a 95% CI above 0 in Meet, Teams and the
+  testbed, and model - CUSUM has a 95% CI above 0 in Meet and Teams. Partly: some of these. Did not work: none.
+
+### Z2. Call age kept, network features swapped between calls
+
+- **Why.** A single-input call-age model may miss interactions between call age and the traffic; a control that keeps
+  each second's call age but breaks the link between the traffic and the call's own future is stronger.
+- **Design.** Test-time swap. Each test call (recipient) receives the random forest's per-second test scores of another
+  test call (donor) of the same test fold (same model and validation threshold), truncated to the recipient's length:
+  second s of the recipient gets the donor's score at its second s, computed from the donor's own traffic. Donors are
+  calls of a different profile (vcaml; each profile is one call within an application) or of a different block of 100
+  call numbers (testbed), at least as long as the recipient, drawn uniformly with replacement; 20 draws of the donor
+  assignment per draw (seeds `default_rng([5000 + r, j])`), whose per-call counts are averaged. The recipient's onsets,
+  mask and the fold's fa10 threshold score the alarms. Recipients without an eligible donor are dropped from both arms
+  (count reported).
+- **Comparisons.** Model (own traffic) - swapped, and swapped - random alarms, in Meet, Teams and the testbed.
+- **Verdict rule.** Worked (the warning needs the call's own traffic, beyond its age): model - swapped has a 95% CI above
+  0 in all three datasets. Partly: in one or two. Did not work: in none.
+
+### Z3. Testbed bootstrap block size
+
+- **Design.** The X1 step 2 primary results (fa10, h = 1; saved parts, no refit) with bootstrap blocks of 50, 100
+  (registered) and 200 call numbers, and calls as units. Block 100 must reproduce `x1_step2.csv` exactly (asserted). Folds
+  are unchanged (blocks of 100).
+- **Quantities.** Share of onsets warned >= 3 s for the random forest, byte-rate rule and random alarms; FA/h; model -
+  random alarms; model - byte-rate rule.
+- **Verdict rule.** Worked: model - random alarms and model - byte-rate rule have 95% CIs above 0 at every block size and
+  with calls as units. Partly: at some. Did not work: at none.
+
+**Script.** `v2/83_review2_analyses.py` (`--testbed` rebuilds the testbed validation tables, `--t6` refits CUSUM and GRU,
+`--summary` writes `results/final/z1_*.csv`, `z2_swap.csv`, `z3_block_size.csv` and `z_review2_meta.json`).
