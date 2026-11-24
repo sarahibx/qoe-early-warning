@@ -1,4 +1,10 @@
-# Response to the review of the paper draft
+# Responses to the reviews of the paper draft
+
+Three internal reviews of the draft: the first (21 November) is answered in the sections below "Review 1". The second
+and third (24 November) were answered directly in the paper; the analyses they prompted and the paper changes are in
+`docs/FINAL_EXPERIMENTS_RESULTS.md`, Round 9.
+
+# Review 1
 
 The review recommended a major revision (overall 8.2/10). It asked for few new experiments and more defensible
 evidence and interpretation. This file lists each point, what we did, where it is in the paper, and what it changed.

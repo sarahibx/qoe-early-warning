@@ -1529,3 +1529,117 @@ second after the startup.
   - The exact binomial interval for the Meet rule's zero is given.
   - Model configurations are given.
   - The cost model's equation and break-even costs are given.
+
+## Round 9: analyses prompted by further reviews of the paper draft (post hoc)
+
+Plans Z1-Z3 registered in `6bb3529` (preamble wording fixed in `16cc400`) and Z4 in `f13fb09`, all before running.
+They were prompted by reviews of the draft and added after all other results had been seen, so they are post hoc and
+change no registered verdict. Random forest on IP/UDP features, h = 1, fa10, five fold draws; lab CIs from the
+profile-level bootstrap (B = 2000), testbed CIs from the block bootstrap (blocks of 100 call numbers), paired across
+methods. Script: `v2/83_review2_analyses.py`; outputs in `v2/results/final/` (`z1_*`, `z2_swap.csv`,
+`z3_block_size.csv`, `z4_nowcast.csv`, `z_onset_ages.csv`, `z_review2_meta.json`, logs `z_*_log.txt`).
+
+### Z1. Threshold rule with a zero-alarm option: worked (by its registered rule)
+
+| Comparison (zero-alarm rule) | Meet, lab | Teams, lab | Teams, testbed |
+|---|---|---|---|
+| Model − call age, pp | +16.4 [8.8, 24.9] | +12.4 [8.0, 17.4] | +15.8 [11.8, 19.8] |
+| Model − CUSUM, pp | +16.4 [8.8, 24.9] | +11.8 [7.1, 17.0] | – |
+
+- **Why the zero-alarm rule changes only call age.** Call age fell back to its highest candidate in 25 of 25 fold-draws
+  in every dataset at 10 FA/h (lab at every budget; testbed at 5 and 10 FA/h, not at 20). Under the zero-alarm rule it
+  therefore raises no alarm and warns of 0%. CUSUM and the GRU never fell back, so both rules give the same values:
+  CUSUM 0.0% (Meet) and 0.6% (Teams), GRU 8.0% and 3.6%.
+- **How to read it.** The zero-alarm rule was written after the Y3 call-age result had been seen. The paper keeps the
+  registered rule for every comparison and reports this as a post hoc deviation that it does not count as support.
+- **Audit (`z1_fallback_audit.csv`).**
+  - Score store: no method fell back at 10 or 20 FA/h. Fallbacks are common at 1 and 2 FA/h; the Teams byte-rate rule
+    fell back once in 25 at 5 FA/h.
+  - Testbed: the random forest, byte-rate rule and random alarms never fell back at 5, 10 or 20 FA/h.
+  - CUSUM and GRU refits reproduce the saved T6 test parts exactly (0 parts differ), and neither fell back.
+  - Logistic regression and gradient boosting stored no thresholds. A fold-draw provably met the budget when its fa5
+    and fa10 alarms differ; 217 of 350 (Meet) and 152 of 350 (Teams) main-grid fold-draws remain undetermined.
+  - Not audited (budget flags not stored): S1, U1, U4, R3/W1/W2, V1, R4.
+- **Deviation.** The plan required the rebuilt testbed thresholds to equal the saved ones. They differ in the last bit
+  (64 thresholds, at most 3.3e-16). For the random forest no alarm changes. Call-age scores tie across all calls of
+  the same age, so for call age such a difference flips the alarms of many calls (6,399 test calls with a different
+  alarm in total, `z1_testbed_threshold_check.csv`). The reported testbed values therefore keep the saved Round 8
+  thresholds, and the rebuild supplies only the budget flags.
+
+### Z2. Call age kept, traffic swapped: worked
+
+| | Meet, lab | Teams, lab | Teams, testbed |
+|---|---|---|---|
+| Model (own traffic) | 16.4% at 9.9 FA/h | 12.9% at 8.2 FA/h | 15.7% at 9.5 FA/h |
+| Swapped traffic | 2.8% at 16.4 FA/h | 3.3% at 17.2 FA/h | 2.5% at 13.8 FA/h |
+| Model − swapped, pp | +13.6 [6.0, 21.9] | +9.6 [5.0, 14.8] | +13.3 [9.2, 17.3] |
+| Swapped − random, pp | +1.5 [−0.4, 3.0] | +2.0 [0.9, 3.1] | +0.8 [0.4, 1.2] |
+
+- Recipients without a donor at least as long: 0 (Meet), 9 of 289 (Teams) and 15 of 1,500 (testbed), dropped from both
+  arms, so the model row differs slightly from the primary result in Teams and on the testbed.
+- With another call's traffic, call age warns of little more than random alarms, at a higher false-alarm rate than
+  the model.
+
+### Z3. Testbed bootstrap block size: worked
+
+| Unit | Units | Model − random, pp | Model − rule, pp |
+|---|---|---|---|
+| Blocks of 50 | 374 | +14.1 [10.4, 17.6] | +10.2 [6.3, 13.8] |
+| Blocks of 100 (registered) | 189 | +14.1 [10.2, 18.1] | +10.2 [6.1, 14.4] |
+| Blocks of 200 | 95 | +14.1 [10.4, 18.1] | +10.2 [6.3, 14.1] |
+| Calls | 1,500 | +14.1 [10.9, 17.4] | +10.2 [6.8, 13.4] |
+
+Blocks of 100 reproduce `x1_step2.csv` exactly (asserted).
+
+### Z4. Detect the present, then alarm: worked
+
+| | Meet, lab | Teams, lab |
+|---|---|---|
+| Frame-rate estimate, mean absolute error | 1.0 fps | 1.7 fps |
+| Detector warned >= 3 s | 0.0% at 3.8 FA/h | 3.8% [1.3, 6.9] at 6.2 FA/h |
+| Model − detector, pp | +16.4 [8.8, 24.9] | +8.6 [3.5, 14.1] |
+| Detector − random, pp | −1.3 [−3.2, 0.0] | +2.6 [0.0, 5.7] |
+
+- The detector never fell back (0 of 25 fold-draws in each application).
+- Caveats, stated in the paper:
+  - It runs at fewer false alarms than the model, so part of the gap may be calibration.
+  - In Meet it is weak partly by construction: an alarm on a falling estimate can come 3 s ahead only when the decline
+    starts at least that early.
+
+### Paper changes made for the same reviews (no new analysis)
+
+- Call age is described as a partly controlled confounder throughout. The failed registered lab check and the testbed
+  check at unequal rates are stated in Sec. VI-A.
+- Related work:
+  - Gurses et al. are moved to QoE estimation (Google Meet, same-second classification; full text checked by the
+    authors).
+  - Encrypted-streaming work is added (Mazhar and Shafiq; Requet; Bronzino et al.; MacMillan et al.).
+- The paper:
+  - is framed as a measurement;
+  - adds a scale paragraph;
+  - replaces the registration table with a paragraph on the primary claim and multiplicity;
+  - moves sensitivity analyses to an appendix table;
+  - drops the cost-benefit appendix.
+- The analyses suggested by the reviews but not run: a call-age-stratified analysis and a curve of the warned share
+  against the drop threshold (stated as a limitation).
+
+## Registration record (moved from the paper's appendix)
+
+For each group of analyses, the commit that registered its plan and the commit that added its results (dates in
+November 2026). The paper's Appendix G points here.
+
+| Analyses | Plan | Results | Status |
+|---|---|---|---|
+| Primary endpoint and hypotheses; ablation, transfer, sensitivity runs | `45eb131` (12th) | `e5de7fd`, `161fffe`, `beaed5d`, `f7af3ea` | registered before its runs, after exploratory runs under an earlier protocol on the same IP/UDP data |
+| Event study, matched-rate curves, recalibration | `beaed5d` (12th) | `a6b6dbf`, `c8d9389`, `324a7b8` | exploratory, plan before running |
+| Cluster bootstrap, operating curve, negative controls | `98020e0` (17th) | `324a7b8` | registered; one control amended post hoc (`5ecb9ab`) |
+| Decline start, per-onset precedence | `e0d70bf` (17th) | `324a7b8` | registered |
+| Temporal baselines, model families | `c620cef` (17th) | `324a7b8` | registered; model families exploratory |
+| Error analysis, stratification, labelled target calls | `42c9d3f` (17th) | `324a7b8`, `62ef1bb` | registered |
+| Low budgets, observation limit, label-free calibration, history, baseline floor | `51dc813` (17th) | `042f089`, `570e1ce` | registered; deviation to a random 600-call sample of the emulated set logged (`5d19253`) |
+| Receiver statistics, adaptation, out-of-bag thresholds | `d2a4082` (18th) | `9962bda` | registered; adaptation description post hoc |
+| Visibility, equivalence, operator view, shift, cost, real-world captures | `58b07cc`, `db38e80` (18th) | `d030793`, `ac4eacb` | registered |
+| Conformal thresholds, queue model, unlabelled adaptation, cost-benefit | `1820fb1`, `ec54a7a` (20th) | `33a4824`, `f68e552`, `eff7707` | registered |
+| Testbed feasibility; testbed warning | `27b8020`, `3fe3b42` (20th) | `a55b62a`, `845c4d9` | registered; feasibility before any label was read, warning before any feature or model |
+| Matched rates, alarm accounting, call age (paper App. D) | `b0a5cfa` (21st) | `cb920e7` | post hoc, after all other results |
+| Zero-alarm threshold rule, call age with traffic swapped, testbed block size, detect-the-present baseline (Round 9) | `6bb3529`, `16cc400`, `f13fb09` (24th) | the commit that adds the Round 9 section above | post hoc, after all other results |

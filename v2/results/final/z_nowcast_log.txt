@@ -1,0 +1,11 @@
+  nowcast meet draw 0 (97 s)
+  nowcast meet draw 1 (81 s)
+  nowcast meet draw 2 (86 s)
+  nowcast meet draw 3 (78 s)
+  nowcast meet draw 4 (85 s)
+  nowcast teams draw 0 (133 s)
+  nowcast teams draw 1 (137 s)
+  nowcast teams draw 2 (135 s)
+  nowcast teams draw 3 (132 s)
+  nowcast teams draw 4 (133 s)
+exit 0

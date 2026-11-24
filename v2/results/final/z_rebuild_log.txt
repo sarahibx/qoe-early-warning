@@ -1,0 +1,16 @@
+  T6 refit meet draw 0 (29 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  T6 refit meet draw 1 (20 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  T6 refit meet draw 2 (18 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  T6 refit meet draw 3 (15 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  T6 refit meet draw 4 (12 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  T6 refit teams draw 0 (20 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  T6 refit teams draw 1 (19 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  T6 refit teams draw 2 (13 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  T6 refit teams draw 3 (9 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  T6 refit teams draw 4 (11 s); test parts differing from T6: {'cusum': 0, 'gru': 0}
+  testbed draw 0 (591 s); thresholds differing from Round 8: 6
+  testbed draw 1 (677 s); thresholds differing from Round 8: 17
+  testbed draw 2 (384 s); thresholds differing from Round 8: 17
+  testbed draw 3 (364 s); thresholds differing from Round 8: 11
+  testbed draw 4 (424 s); thresholds differing from Round 8: 13
+exit 0

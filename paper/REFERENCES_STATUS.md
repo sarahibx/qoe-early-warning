@@ -13,7 +13,11 @@ named, and authors, title, venue, year and pages were taken from it.
 | vcamlrepo | vcaml code and datasets (no licence stated) | github.com/noise-lab/vcaml |
 | sidorov2025sensors | Sidorov et al., Sensors 25(4), 1009, 2025 | Crossref 10.3390/s25041009 |
 | yan2018freezing | Yan et al., ADHOCNETS 2018, LNICST, 292-301 | Crossref 10.1007/978-3-030-05888-3_27 (**2018**, not 2019 as in the progress reports) |
-| gurses2026transport | Gurses et al., JNSM 34(3), art. 97, 2026 | Crossref 10.1007/s10922-026-10076-z |
+| gurses2026transport | Gurses et al., JNSM 34(3), art. 97, 2026 | Crossref 10.1007/s10922-026-10076-z. The Crossref abstract names no application or horizon; the full text (behind a sign-in) was checked by the authors on 2026-11-24: Google Meet, client statistics matched to freezes in the same second. Table I and Sec. II follow it. |
+| mazhar2018realtime | Mazhar and Shafiq, IEEE INFOCOM 2018, 1331-1339 | Crossref 10.1109/INFOCOM.2018.8486321 (checked 2026-11-24) |
+| gutterman2019requet | Gutterman et al., MMSys 2019, 48-59 (Requet) | Crossref 10.1145/3304109.3306226 (checked 2026-11-24) |
+| bronzino2019inferring | Bronzino et al., POMACS 3(3), 1-25, 2019 | Crossref 10.1145/3366704 (checked 2026-11-24) |
+| macmillan2021measuring | MacMillan et al., IMC 2021, 229-244 | Crossref 10.1145/3487552.3487842 (checked 2026-11-24) |
 | song2024concurrent | Song et al., IEEE ISM 2024, 63-70 | Crossref 10.1109/ISM63611.2024.00015 |
 | song2026one | Song et al., IEEE Trans. Netw. 34, 2589-2604, 2026 | Crossref 10.1109/TON.2025.3649980 |
 | khairy2024mmsys | Khairy et al., MMSys 2024 challenge, 339-345 | Crossref 10.1145/3625468.3653068 |

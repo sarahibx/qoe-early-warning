@@ -505,6 +505,96 @@ def review():
                 f"w5_costbenefit_inputs.csv (q = {q}, f = {f}; degraded s per alarm)")
 
 
+def review2():
+    """Round 9 (post hoc, prompted by further reviews): lab sensitivity table, operator scale, onset ages, Z1-Z4."""
+    SV = pd.read_csv(R / "sensitivity" / "sensitivity_verdicts.csv")
+    put("wmaxShort", "5", "sensitivity variant wmax5 (alarm claims an onset within 5 s)")
+    for app, A in APP.items():
+        for var, V in (("shift0", "ShiftZero"), ("shift2", "ShiftTwo"), ("decoded", "Decoded"), ("wmax5", "Wmax")):
+            r = one(SV, app=app, conclusion="primary (model level)", setting="ipudp", metric="share_ge3", variant=var)
+            assert r.verdict == "holds", (app, var)
+            share(f"sens{A}{V}", r, "value", "sensitivity/sensitivity_verdicts.csv (call-level bootstrap, B = 1000)",
+                  lo="lo", hi="hi")
+    # operator scale: alarms per hour for 1,000 concurrent calls at the primary point (Y2 rates per monitored hour)
+    n = 1000
+    put("scaleCalls", intg(n), "illustrative number of concurrent calls")
+    put("scaleFalse", intg(n * 10), "budget (10 FA/h) x concurrent calls")
+    Y2 = pd.read_csv(FN / "y2_alarm_accounting.csv")
+    for app, A in APP.items():
+        r = one(Y2, dataset=f"{app}, lab", method="rf_ipudp")
+        put(f"scaleAll{A}", intg(round(n * r.alarms_per_h, -2)), "y2_alarm_accounting.csv alarms per monitored hour x "
+            "concurrent calls (rounded to hundreds)")
+    AG = pd.read_csv(FN / "z_onset_ages.csv")
+    r = one(AG, dataset="meet, lab")
+    put("onsetFirstMeet", intg(r.first_s), "z_onset_ages.csv (earliest Meet onset second)", 15)
+    put("onsetLastMeet", intg(r.last_s), "z_onset_ages.csv (latest Meet onset second)", 34)
+    review2_z()
+
+
+def review2_z():
+    """Z1-Z4 of Round 9 (post hoc)."""
+    AU = pd.read_csv(FN / "z1_fallback_audit.csv")
+    src = "z1_fallback_audit.csv (fold-draws where no validation candidate met the budget)"
+    for ds, D in DS.items():
+        r = one(AU, dataset=ds, method="age", budget="fa10")
+        put(f"fb{D}Age", intg(r.fell_back), src)
+        put(f"fb{D}AgeOf", intg(r.fold_draws), src)
+    for app, A in APP.items():
+        for m, M in (("cusum", "Cusum"), ("gru", "Gru")):
+            r = one(AU, dataset=f"{app}, lab", analysis="T6 refit", method=m)
+            assert r.refit_parts_differing == 0
+            put(f"fb{A}{M}", intg(r.fell_back), src)
+        und = AU[(AU.dataset == f"{app}, lab") & AU.analysis.str.startswith("main grid") & (AU.budget == "fa10")]
+        put(f"und{A}MainGrid", intg(und.undetermined.sum()), src + " (main grid, fa10 = fa5 alarms: undetermined)")
+        put(f"und{A}MainGridOf", intg(und.fold_draws.sum()), src)
+    st = AU[AU.analysis.str.startswith("score store") & AU.budget.isin(["fa10", "fa20"])]
+    assert st.fell_back.sum() == 0, "the text says the stored methods never fell back at 10 and 20 FA/h"
+    tb = AU[(AU.dataset == "teams, testbed") & (AU.budget == "fa10")]
+    for m, M in (("rf_ipudp", "Model"), ("rule", "Rule"), ("random", "Random")):
+        put(f"fbTb{M}", intg(one(tb, method=m).fell_back), src)
+    ZA = pd.read_csv(FN / "z1_zero_alarm.csv")
+    src = "z1_zero_alarm.csv (zero-alarm rule, post hoc)"
+    for ds, D in DS.items():
+        r = one(ZA, dataset=ds, method="age", threshold_rule="zero-alarm", budget=10)
+        share(f"zAge{D}", r, "share_ge3", src)
+        put(f"zAge{D}FA", num(r.fa_per_hour), src, None, (r.fa_per_hour_lo, r.fa_per_hour_hi))
+        diff(f"zAgeMinus{D}", r, "rf_minus", src)
+    for app, A in APP.items():
+        for m, M in (("cusum", "Cusum"), ("gru", "Gru")):
+            for rule, R in (("registered", "Reg"), ("zero-alarm", "")):
+                r = one(ZA, dataset=f"{app}, lab", method=m, threshold_rule=rule, budget=10)
+                share(f"z{M}{A}{R}", r, "share_ge3", src)
+                put(f"z{M}{A}{R}FA", num(r.fa_per_hour), src)
+                diff(f"z{M}Minus{A}{R}", r, "rf_minus", src)
+    SW = pd.read_csv(FN / "z2_swap.csv")
+    src = "z2_swap.csv (call age kept, traffic swapped; post hoc)"
+    for ds, D in DS.items():
+        share(f"swap{D}", one(SW, dataset=ds, method="swapped"), "share_ge3", src)
+        diff(f"swapMinus{D}", one(SW, dataset=ds, method="rf_ipudp - swapped"), "share_ge3", src)
+        diff(f"swapMinusRandom{D}", one(SW, dataset=ds, method="swapped - random"), "share_ge3", src)
+        put(f"swapDropped{D}", intg(one(SW, dataset=ds, method="swapped").dropped), src)
+    BL = pd.read_csv(FN / "z3_block_size.csv")
+    src = "z3_block_size.csv (testbed bootstrap unit; post hoc)"
+    U = {"blocks of 50": "Fifty", "blocks of 100": "Hundred", "blocks of 200": "TwoHundred", "calls": "Call"}
+    for u, W_ in U.items():
+        for q, Q_ in (("share_ge3 rf_ipudp - random", "Random"), ("share_ge3 rf_ipudp - rule", "Rule"),
+                      ("share_ge3 rf_ipudp", "Model")):
+            r = one(BL, unit=u, quantity=q)
+            put(f"blk{W_}{Q_}", num(100 * r.estimate, sign=Q_ != "Model"), src, None, (100 * r.lo, 100 * r.hi))
+        put(f"blk{W_}Units", intg(one(BL, unit=u, quantity="share_ge3 rf_ipudp").resampled_units), src)
+    NC = pd.read_csv(FN / "z4_nowcast.csv")
+    src = "z4_nowcast.csv (detect the present, then alarm; post hoc)"
+    for app, A in APP.items():
+        g = NC[NC.dataset == f"{app}, lab"]
+        r = g[g.threshold_rule == ("zero-alarm" if (g.threshold_rule == "zero-alarm").any() else "registered")].iloc[0]
+        share(f"now{A}", r, "share_ge3", src)
+        put(f"now{A}FA", num(r.fa_per_hour), src, None, (r.fa_per_hour_lo, r.fa_per_hour_hi))
+        diff(f"nowMinus{A}", r, "rf_minus", src)
+        diff(f"nowMinusRandom{A}", r, "minus_random", src)
+        put(f"now{A}MAE", num(r.fps_mae), src + " (mean absolute error, fps)")
+        put(f"now{A}Fell", intg(r.fell_back), src)
+
+
 def model_settings():
     """Configurations of the secondary and temporal models, read from the code and the T7 settings file."""
     import importlib.util
@@ -634,6 +724,7 @@ def main():
     testbed()
     feature_counts()
     review()
+    review2()
     model_settings()
     OUT.mkdir(exist_ok=True)
     head = ["% Generated by v2/79_paper_numbers.py from the result CSVs. Do not edit by hand.",

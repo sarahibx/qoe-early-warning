@@ -1,0 +1,62 @@
+{
+  "created": "2026-11-24T20:09:32",
+  "git_commit": "f13fb09f7b70cf7ecae0821673a124ae9dbcbf6a",
+  "git_dirty": true,
+  "argv": [
+    "83_review2_analyses.py",
+    "--summary"
+  ],
+  "python": "3.13.17",
+  "numpy": "2.3.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.9.1",
+  "constants": {
+    "COOLDOWN_S": 5,
+    "LEAD_MAX_S": 10,
+    "BURST_GAP_S": 0.005,
+    "event_definition": {
+      "name": "primary: drop>=40%, 2s",
+      "mode": "relative",
+      "drop": 0.4,
+      "fixed_fps": 15.0,
+      "persist": 2,
+      "base_win": 10,
+      "base_min": 5,
+      "min_base_fps": 10.0,
+      "startup": 10
+    }
+  },
+  "task": "Round 9 (Z1-Z3, post hoc)",
+  "bootstrap": "profile-level (= call-level within an application), B = 2000, seed 12345",
+  "fold_draw_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "model": {
+    "random_forest": {
+      "n_estimators": 200,
+      "min_samples_leaf": 5,
+      "class_weight": "balanced_subsample",
+      "n_jobs": -1,
+      "random_state": 0
+    }
+  },
+  "wall_clock_s": 123.6,
+  "h": 1,
+  "budget": "fa10 (testbed also fa5, fa20)",
+  "zero_alarm": "registered rule plus a candidate above every score",
+  "swap": {
+    "draws": 20,
+    "seeds": "default_rng([5000 + r, j])",
+    "donor": "same test fold, different profile (lab) / block of 100 (testbed), at least as long"
+  },
+  "block_sizes": [
+    50,
+    100,
+    200,
+    "call"
+  ]
+}

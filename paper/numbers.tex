@@ -823,6 +823,173 @@
 \newcommand{\cbBreakLowTeams}{0.07}
 \newcommand{\cbBreakMidTeams}{0.37}
 \newcommand{\cbBreakHighTeams}{1.18}
+\newcommand{\wmaxShort}{5}
+\newcommand{\sensMeetShiftZero}{16.8}
+\newcommand{\sensMeetShiftZeroCI}{[8.1, 27.0]}
+\newcommand{\sensMeetShiftTwo}{17.1}
+\newcommand{\sensMeetShiftTwoCI}{[9.4, 26.7]}
+\newcommand{\sensMeetDecoded}{22.5}
+\newcommand{\sensMeetDecodedCI}{[13.5, 31.7]}
+\newcommand{\sensMeetWmax}{5.3}
+\newcommand{\sensMeetWmaxCI}{[1.0, 11.5]}
+\newcommand{\sensTeamsShiftZero}{11.1}
+\newcommand{\sensTeamsShiftZeroCI}{[6.9, 15.4]}
+\newcommand{\sensTeamsShiftTwo}{11.1}
+\newcommand{\sensTeamsShiftTwoCI}{[7.5, 15.4]}
+\newcommand{\sensTeamsDecoded}{9.6}
+\newcommand{\sensTeamsDecodedCI}{[6.2, 13.7]}
+\newcommand{\sensTeamsWmax}{3.9}
+\newcommand{\sensTeamsWmaxCI}{[1.7, 6.3]}
+\newcommand{\scaleCalls}{1{,}000}
+\newcommand{\scaleFalse}{10{,}000}
+\newcommand{\scaleAllMeet}{16{,}500}
+\newcommand{\scaleAllTeams}{14{,}900}
+\newcommand{\onsetFirstMeet}{15}
+\newcommand{\onsetLastMeet}{34}
+\newcommand{\fbMeetAge}{25}
+\newcommand{\fbMeetAgeOf}{25}
+\newcommand{\fbTeamsAge}{25}
+\newcommand{\fbTeamsAgeOf}{25}
+\newcommand{\fbTbAge}{25}
+\newcommand{\fbTbAgeOf}{25}
+\newcommand{\fbMeetCusum}{0}
+\newcommand{\fbMeetGru}{0}
+\newcommand{\undMeetMainGrid}{217}
+\newcommand{\undMeetMainGridOf}{350}
+\newcommand{\fbTeamsCusum}{0}
+\newcommand{\fbTeamsGru}{0}
+\newcommand{\undTeamsMainGrid}{152}
+\newcommand{\undTeamsMainGridOf}{350}
+\newcommand{\fbTbModel}{0}
+\newcommand{\fbTbRule}{0}
+\newcommand{\fbTbRandom}{0}
+\newcommand{\zAgeMeet}{0.0}
+\newcommand{\zAgeMeetCI}{[0.0, 0.0]}
+\newcommand{\zAgeMeetFA}{0.0}
+\newcommand{\zAgeMeetFACI}{[0.0, 0.0]}
+\newcommand{\zAgeMinusMeet}{+16.4}
+\newcommand{\zAgeMinusMeetCI}{[8.8, 24.9]}
+\newcommand{\zAgeTeams}{0.0}
+\newcommand{\zAgeTeamsCI}{[0.0, 0.0]}
+\newcommand{\zAgeTeamsFA}{0.0}
+\newcommand{\zAgeTeamsFACI}{[0.0, 0.0]}
+\newcommand{\zAgeMinusTeams}{+12.4}
+\newcommand{\zAgeMinusTeamsCI}{[8.0, 17.4]}
+\newcommand{\zAgeTb}{0.0}
+\newcommand{\zAgeTbCI}{[0.0, 0.0]}
+\newcommand{\zAgeTbFA}{0.0}
+\newcommand{\zAgeTbFACI}{[0.0, 0.0]}
+\newcommand{\zAgeMinusTb}{+15.8}
+\newcommand{\zAgeMinusTbCI}{[11.8, 19.8]}
+\newcommand{\zCusumMeetReg}{0.0}
+\newcommand{\zCusumMeetRegCI}{[0.0, 0.0]}
+\newcommand{\zCusumMeetRegFA}{9.5}
+\newcommand{\zCusumMinusMeetReg}{+16.4}
+\newcommand{\zCusumMinusMeetRegCI}{[8.8, 24.9]}
+\newcommand{\zCusumMeet}{0.0}
+\newcommand{\zCusumMeetCI}{[0.0, 0.0]}
+\newcommand{\zCusumMeetFA}{9.5}
+\newcommand{\zCusumMinusMeet}{+16.4}
+\newcommand{\zCusumMinusMeetCI}{[8.8, 24.9]}
+\newcommand{\zGruMeetReg}{8.0}
+\newcommand{\zGruMeetRegCI}{[3.9, 12.9]}
+\newcommand{\zGruMeetRegFA}{7.3}
+\newcommand{\zGruMinusMeetReg}{+8.4}
+\newcommand{\zGruMinusMeetRegCI}{[1.0, 16.4]}
+\newcommand{\zGruMeet}{8.0}
+\newcommand{\zGruMeetCI}{[3.9, 12.9]}
+\newcommand{\zGruMeetFA}{7.3}
+\newcommand{\zGruMinusMeet}{+8.4}
+\newcommand{\zGruMinusMeetCI}{[1.0, 16.4]}
+\newcommand{\zCusumTeamsReg}{0.6}
+\newcommand{\zCusumTeamsRegCI}{[0.0, 1.7]}
+\newcommand{\zCusumTeamsRegFA}{6.4}
+\newcommand{\zCusumMinusTeamsReg}{+11.8}
+\newcommand{\zCusumMinusTeamsRegCI}{[7.1, 17.0]}
+\newcommand{\zCusumTeams}{0.6}
+\newcommand{\zCusumTeamsCI}{[0.0, 1.7]}
+\newcommand{\zCusumTeamsFA}{6.4}
+\newcommand{\zCusumMinusTeams}{+11.8}
+\newcommand{\zCusumMinusTeamsCI}{[7.1, 17.0]}
+\newcommand{\zGruTeamsReg}{3.6}
+\newcommand{\zGruTeamsRegCI}{[2.0, 5.4]}
+\newcommand{\zGruTeamsRegFA}{9.0}
+\newcommand{\zGruMinusTeamsReg}{+8.8}
+\newcommand{\zGruMinusTeamsRegCI}{[4.4, 13.8]}
+\newcommand{\zGruTeams}{3.6}
+\newcommand{\zGruTeamsCI}{[2.0, 5.4]}
+\newcommand{\zGruTeamsFA}{9.0}
+\newcommand{\zGruMinusTeams}{+8.8}
+\newcommand{\zGruMinusTeamsCI}{[4.4, 13.8]}
+\newcommand{\swapMeet}{2.8}
+\newcommand{\swapMeetCI}{[2.1, 3.7]}
+\newcommand{\swapMinusMeet}{+13.6}
+\newcommand{\swapMinusMeetCI}{[6.0, 21.9]}
+\newcommand{\swapMinusRandomMeet}{+1.5}
+\newcommand{\swapMinusRandomMeetCI}{[\ensuremath{-}0.4, 3.0]}
+\newcommand{\swapDroppedMeet}{0}
+\newcommand{\swapTeams}{3.3}
+\newcommand{\swapTeamsCI}{[2.6, 4.0]}
+\newcommand{\swapMinusTeams}{+9.6}
+\newcommand{\swapMinusTeamsCI}{[5.0, 14.8]}
+\newcommand{\swapMinusRandomTeams}{+2.0}
+\newcommand{\swapMinusRandomTeamsCI}{[0.9, 3.1]}
+\newcommand{\swapDroppedTeams}{9}
+\newcommand{\swapTb}{2.5}
+\newcommand{\swapTbCI}{[2.3, 2.6]}
+\newcommand{\swapMinusTb}{+13.3}
+\newcommand{\swapMinusTbCI}{[9.2, 17.3]}
+\newcommand{\swapMinusRandomTb}{+0.8}
+\newcommand{\swapMinusRandomTbCI}{[0.4, 1.2]}
+\newcommand{\swapDroppedTb}{15}
+\newcommand{\blkFiftyRandom}{+14.1}
+\newcommand{\blkFiftyRandomCI}{[10.4, 17.6]}
+\newcommand{\blkFiftyRule}{+10.2}
+\newcommand{\blkFiftyRuleCI}{[6.3, 13.8]}
+\newcommand{\blkFiftyModel}{15.8}
+\newcommand{\blkFiftyModelCI}{[12.2, 19.3]}
+\newcommand{\blkFiftyUnits}{374}
+\newcommand{\blkHundredRandom}{+14.1}
+\newcommand{\blkHundredRandomCI}{[10.2, 18.1]}
+\newcommand{\blkHundredRule}{+10.2}
+\newcommand{\blkHundredRuleCI}{[6.0, 14.4]}
+\newcommand{\blkHundredModel}{15.8}
+\newcommand{\blkHundredModelCI}{[11.8, 19.8]}
+\newcommand{\blkHundredUnits}{189}
+\newcommand{\blkTwoHundredRandom}{+14.1}
+\newcommand{\blkTwoHundredRandomCI}{[10.4, 18.1]}
+\newcommand{\blkTwoHundredRule}{+10.2}
+\newcommand{\blkTwoHundredRuleCI}{[6.3, 14.1]}
+\newcommand{\blkTwoHundredModel}{15.8}
+\newcommand{\blkTwoHundredModelCI}{[12.1, 19.7]}
+\newcommand{\blkTwoHundredUnits}{95}
+\newcommand{\blkCallRandom}{+14.1}
+\newcommand{\blkCallRandomCI}{[10.9, 17.4]}
+\newcommand{\blkCallRule}{+10.2}
+\newcommand{\blkCallRuleCI}{[6.8, 13.4]}
+\newcommand{\blkCallModel}{15.8}
+\newcommand{\blkCallModelCI}{[12.6, 19.0]}
+\newcommand{\blkCallUnits}{1{,}500}
+\newcommand{\nowMeet}{0.0}
+\newcommand{\nowMeetCI}{[0.0, 0.0]}
+\newcommand{\nowMeetFA}{3.8}
+\newcommand{\nowMeetFACI}{[1.9, 5.9]}
+\newcommand{\nowMinusMeet}{+16.4}
+\newcommand{\nowMinusMeetCI}{[8.8, 24.9]}
+\newcommand{\nowMinusRandomMeet}{\ensuremath{-}1.3}
+\newcommand{\nowMinusRandomMeetCI}{[\ensuremath{-}3.2, 0.0]}
+\newcommand{\nowMeetMAE}{1.0}
+\newcommand{\nowMeetFell}{0}
+\newcommand{\nowTeams}{3.8}
+\newcommand{\nowTeamsCI}{[1.3, 6.9]}
+\newcommand{\nowTeamsFA}{6.2}
+\newcommand{\nowTeamsFACI}{[4.0, 8.4]}
+\newcommand{\nowMinusTeams}{+8.6}
+\newcommand{\nowMinusTeamsCI}{[3.5, 14.0]}
+\newcommand{\nowMinusRandomTeams}{+2.6}
+\newcommand{\nowMinusRandomTeamsCI}{[0.0, 5.7]}
+\newcommand{\nowTeamsMAE}{1.7}
+\newcommand{\nowTeamsFell}{0}
 \newcommand{\gruContext}{11}
 \newcommand{\gruHidden}{32}
 \newcommand{\gruLR}{0.001}

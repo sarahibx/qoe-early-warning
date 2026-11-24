@@ -1,0 +1,223 @@
+testbed thresholds differing from Round 8: 64 max |diff| 3.3306690738754696e-16 test calls with different alarms: 6399
+  Z2 meet, lab done
+  Z2 teams, lab done
+  Z2 teams, testbed done
+--- z1_fallback_audit
+       dataset               analysis          method  h budget  fold_draws  fell_back  undetermined  refit_parts_differing                                 note
+     meet, lab    score store (ipudp)          random  1    fa1        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)          random  1    fa2        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)          random  3    fa1        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)          random  3    fa2        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)          random  5    fa1        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)          random  5    fa2        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)   random_forest  1    fa1        25.0       10.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)   random_forest  1    fa2        25.0       10.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)   random_forest  3    fa1        25.0       15.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)   random_forest  3    fa2        25.0       15.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)   random_forest  5    fa1        25.0       18.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)   random_forest  5    fa2        25.0       18.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)  traffic_change  1    fa1        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)  traffic_change  1    fa2        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)  traffic_change  3    fa1        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)  traffic_change  3    fa2        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)  traffic_change  5    fa1        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab    score store (ipudp)  traffic_change  5    fa2        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)          random  1    fa1        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)          random  1    fa2        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)          random  3    fa1        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)          random  3    fa2        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)          random  5    fa1        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)          random  5    fa2        25.0       24.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)   random_forest  1    fa1        25.0       11.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)   random_forest  1    fa2        25.0       11.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)   random_forest  3    fa1        25.0       14.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)   random_forest  3    fa2        25.0       14.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)   random_forest  5    fa1        25.0       17.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)   random_forest  5    fa2        25.0       17.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)  traffic_change  1    fa1        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)  traffic_change  1    fa2        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)  traffic_change  3    fa1        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)  traffic_change  3    fa2        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)  traffic_change  5    fa1        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab      score store (rtp)  traffic_change  5    fa2        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)          random  1    fa1        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)          random  1    fa2        25.0       21.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)          random  3    fa1        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)          random  3    fa2        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)          random  5    fa1        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)          random  5    fa2        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)   random_forest  1    fa1        25.0       13.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)   random_forest  1    fa2        25.0        1.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)   random_forest  3    fa1        25.0       16.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)   random_forest  3    fa2        25.0        6.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)   random_forest  5    fa1        25.0       20.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)   random_forest  5    fa2        25.0       14.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)  traffic_change  1    fa1        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)  traffic_change  1    fa2        25.0       14.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)  traffic_change  1    fa5        25.0        1.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)  traffic_change  3    fa1        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)  traffic_change  3    fa2        25.0       14.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)  traffic_change  3    fa5        25.0        1.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)  traffic_change  5    fa1        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)  traffic_change  5    fa2        25.0       14.0           0.0                    NaN                                  NaN
+    teams, lab    score store (ipudp)  traffic_change  5    fa5        25.0        1.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)          random  1    fa1        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)          random  1    fa2        25.0       21.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)          random  3    fa1        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)          random  3    fa2        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)          random  5    fa1        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)          random  5    fa2        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)   random_forest  1    fa1        25.0       16.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)   random_forest  1    fa2        25.0        5.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)   random_forest  3    fa1        25.0       15.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)   random_forest  3    fa2        25.0        3.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)   random_forest  5    fa1        25.0       20.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)   random_forest  5    fa2        25.0        5.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)  traffic_change  1    fa1        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)  traffic_change  1    fa2        25.0       14.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)  traffic_change  1    fa5        25.0        1.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)  traffic_change  3    fa1        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)  traffic_change  3    fa2        25.0       14.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)  traffic_change  3    fa5        25.0        1.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)  traffic_change  5    fa1        25.0       22.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)  traffic_change  5    fa2        25.0       14.0           0.0                    NaN                                  NaN
+    teams, lab      score store (rtp)  traffic_change  5    fa5        25.0        1.0           0.0                    NaN                                  NaN
+     meet, lab            Y3 call age             age  1    fa1        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab            Y3 call age             age  1    fa2        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab            Y3 call age             age  1    fa5        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab            Y3 call age             age  1   fa10        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab            Y3 call age             age  1   fa20        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab            Y3 call age             age  1    fa1        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab            Y3 call age             age  1    fa2        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab            Y3 call age             age  1    fa5        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab            Y3 call age             age  1   fa10        25.0       25.0           0.0                    NaN                                  NaN
+    teams, lab            Y3 call age             age  1   fa20        25.0       25.0           0.0                    NaN                                  NaN
+     meet, lab      main grid (ipudp)          random  1   fa10        25.0        NaN          22.0                    NaN                                  NaN
+     meet, lab      main grid (ipudp)  traffic_change  1   fa10        25.0        NaN          25.0                    NaN                                  NaN
+     meet, lab      main grid (ipudp)          logreg  1   fa10        25.0        NaN          10.0                    NaN                                  NaN
+     meet, lab      main grid (ipudp)   random_forest  1   fa10        25.0        NaN          12.0                    NaN                                  NaN
+     meet, lab      main grid (ipudp)             hgb  1   fa10        25.0        NaN          13.0                    NaN                                  NaN
+     meet, lab      main grid (ipudp)    telemetry_rf  1   fa10        25.0        NaN          15.0                    NaN                                  NaN
+     meet, lab      main grid (ipudp) telemetry_rf_d0  1   fa10        25.0        NaN          13.0                    NaN                                  NaN
+     meet, lab        main grid (rtp)          random  1   fa10        25.0        NaN          22.0                    NaN                                  NaN
+     meet, lab        main grid (rtp)  traffic_change  1   fa10        25.0        NaN          25.0                    NaN                                  NaN
+     meet, lab        main grid (rtp)          logreg  1   fa10        25.0        NaN          10.0                    NaN                                  NaN
+     meet, lab        main grid (rtp)   random_forest  1   fa10        25.0        NaN          14.0                    NaN                                  NaN
+     meet, lab        main grid (rtp)             hgb  1   fa10        25.0        NaN           8.0                    NaN                                  NaN
+     meet, lab        main grid (rtp)    telemetry_rf  1   fa10        25.0        NaN          15.0                    NaN                                  NaN
+     meet, lab        main grid (rtp) telemetry_rf_d0  1   fa10        25.0        NaN          13.0                    NaN                                  NaN
+    teams, lab      main grid (ipudp)          random  1   fa10        25.0        NaN          22.0                    NaN                                  NaN
+    teams, lab      main grid (ipudp)  traffic_change  1   fa10        25.0        NaN          12.0                    NaN                                  NaN
+    teams, lab      main grid (ipudp)          logreg  1   fa10        25.0        NaN           4.0                    NaN                                  NaN
+    teams, lab      main grid (ipudp)   random_forest  1   fa10        25.0        NaN           9.0                    NaN                                  NaN
+    teams, lab      main grid (ipudp)             hgb  1   fa10        25.0        NaN           6.0                    NaN                                  NaN
+    teams, lab      main grid (ipudp)    telemetry_rf  1   fa10        25.0        NaN          10.0                    NaN                                  NaN
+    teams, lab      main grid (ipudp) telemetry_rf_d0  1   fa10        25.0        NaN          10.0                    NaN                                  NaN
+    teams, lab        main grid (rtp)          random  1   fa10        25.0        NaN          22.0                    NaN                                  NaN
+    teams, lab        main grid (rtp)  traffic_change  1   fa10        25.0        NaN          12.0                    NaN                                  NaN
+    teams, lab        main grid (rtp)          logreg  1   fa10        25.0        NaN           7.0                    NaN                                  NaN
+    teams, lab        main grid (rtp)   random_forest  1   fa10        25.0        NaN          13.0                    NaN                                  NaN
+    teams, lab        main grid (rtp)             hgb  1   fa10        25.0        NaN           5.0                    NaN                                  NaN
+    teams, lab        main grid (rtp)    telemetry_rf  1   fa10        25.0        NaN          10.0                    NaN                                  NaN
+    teams, lab        main grid (rtp) telemetry_rf_d0  1   fa10        25.0        NaN          10.0                    NaN                                  NaN
+teams, testbed X1 step 2 / Y3 rebuild             age  1    fa5        25.0       25.0           0.0                 6399.0                                  NaN
+teams, testbed X1 step 2 / Y3 rebuild             age  1   fa10        25.0       25.0           0.0                 6399.0                                  NaN
+           lab S1 receiver statistics   random forest  1   fa10         NaN        NaN           NaN                    NaN not audited: budget flags not stored
+           lab          U1 visibility   random forest  1   fa10         NaN        NaN           NaN                    NaN not audited: budget flags not stored
+           lab               U4 shift   random forest  1   fa10         NaN        NaN           NaN                    NaN not audited: budget flags not stored
+           lab      R3/W1/W2 transfer   random forest  1   fa10         NaN        NaN           NaN                    NaN not audited: budget flags not stored
+           lab   V1 relative features   random forest  1   fa10         NaN        NaN           NaN                    NaN not audited: budget flags not stored
+           lab      R4 history length   random forest  1   fa10         NaN        NaN           NaN                    NaN not audited: budget flags not stored
+--- z1_zero_alarm
+       dataset   method                 label threshold_rule  budget  share_ge3  share_ge3_lo  share_ge3_hi  fa_per_hour  fa_per_hour_lo  fa_per_hour_hi  recall  recall_lo  recall_hi  rf_minus  rf_minus_lo  rf_minus_hi
+     meet, lab      age         call age only     registered      10     0.3956        0.2452        0.5714     125.8714        122.3134        129.0580  0.6000     0.4444     0.7660   -0.2311      -0.4182      -0.0724
+     meet, lab      age         call age only     zero-alarm      10     0.0000        0.0000        0.0000       0.0000          0.0000          0.0000  0.0000     0.0000     0.0000    0.1644       0.0878       0.2487
+     meet, lab    cusum                 CUSUM     registered      10     0.0000        0.0000        0.0000       9.5107          2.7155         17.9597  0.0089     0.0000     0.0276    0.1644       0.0878       0.2487
+     meet, lab    cusum                 CUSUM     zero-alarm      10     0.0000        0.0000        0.0000       9.5107          2.7155         17.9597  0.0089     0.0000     0.0276    0.1644       0.0878       0.2487
+     meet, lab      gru                   GRU     registered      10     0.0800        0.0392        0.1286       7.2786          4.8375         10.1779  0.1156     0.0600     0.1750    0.0844       0.0098       0.1636
+     meet, lab      gru                   GRU     zero-alarm      10     0.0800        0.0392        0.1286       7.2786          4.8375         10.1779  0.1156     0.0600     0.1750    0.0844       0.0098       0.1636
+    teams, lab      age         call age only     registered      10     0.1288        0.0982        0.1586      73.4885         71.3789         75.5064  0.1894     0.1550     0.2231   -0.0045      -0.0583       0.0547
+    teams, lab      age         call age only     zero-alarm      10     0.0000        0.0000        0.0000       0.0000          0.0000          0.0000  0.0000     0.0000     0.0000    0.1242       0.0800       0.1736
+    teams, lab    cusum                 CUSUM     registered      10     0.0061        0.0000        0.0171       6.4147          2.4888         11.3842  0.0106     0.0000     0.0258    0.1182       0.0714       0.1700
+    teams, lab    cusum                 CUSUM     zero-alarm      10     0.0061        0.0000        0.0171       6.4147          2.4888         11.3842  0.0106     0.0000     0.0258    0.1182       0.0714       0.1700
+    teams, lab      gru                   GRU     registered      10     0.0364        0.0197        0.0540       8.9681          6.3135         11.9480  0.0606     0.0394     0.0829    0.0879       0.0441       0.1378
+    teams, lab      gru                   GRU     zero-alarm      10     0.0364        0.0197        0.0540       8.9681          6.3135         11.9480  0.0606     0.0394     0.0829    0.0879       0.0441       0.1378
+teams, testbed     rule        byte-rate rule     registered       5     0.0426        0.0306        0.0546       4.2141          3.7071          4.7590  0.0640     0.0491     0.0802    0.0618       0.0300       0.0944
+teams, testbed   random         random alarms     registered       5     0.0075        0.0054        0.0098       3.8999          3.6706          4.1281  0.0122     0.0093     0.0151    0.0968       0.0675       0.1269
+teams, testbed      age         call age only     registered       5     0.0561        0.0447        0.0695      17.0771         16.8781         17.2690  0.0740     0.0617     0.0881    0.0483       0.0144       0.0809
+teams, testbed rf_ipudp random forest, IP/UDP     registered       5     0.1044        0.0749        0.1346       4.8424          3.7133          5.9442  0.1645     0.1241     0.2045       NaN          NaN          NaN
+teams, testbed     rule        byte-rate rule     zero-alarm       5     0.0426        0.0306        0.0546       4.2141          3.7071          4.7590  0.0640     0.0491     0.0802    0.0618       0.0300       0.0944
+teams, testbed   random         random alarms     zero-alarm       5     0.0075        0.0054        0.0098       3.8999          3.6706          4.1281  0.0122     0.0093     0.0151    0.0968       0.0675       0.1269
+teams, testbed      age         call age only     zero-alarm       5     0.0000        0.0000        0.0000       0.0000          0.0000          0.0000  0.0000     0.0000     0.0000    0.1044       0.0749       0.1346
+teams, testbed rf_ipudp random forest, IP/UDP     zero-alarm       5     0.1044        0.0749        0.1346       4.8424          3.7133          5.9442  0.1645     0.1241     0.2045       NaN          NaN          NaN
+teams, testbed     rule        byte-rate rule     registered      10     0.0563        0.0435        0.0695       8.7275          7.9568          9.5137  0.0850     0.0675     0.1037    0.1015       0.0605       0.1441
+teams, testbed   random         random alarms     registered      10     0.0165        0.0130        0.0199       7.9176          7.5991          8.2478  0.0234     0.0195     0.0275    0.1413       0.1022       0.1806
+teams, testbed      age         call age only     registered      10     0.0561        0.0447        0.0695      17.0771         16.8781         17.2690  0.0740     0.0617     0.0881    0.1017       0.0577       0.1435
+teams, testbed rf_ipudp random forest, IP/UDP     registered      10     0.1578        0.1181        0.1977       9.6111          7.7490         11.3506  0.2300     0.1832     0.2761       NaN          NaN          NaN
+teams, testbed     rule        byte-rate rule     zero-alarm      10     0.0563        0.0435        0.0695       8.7275          7.9568          9.5137  0.0850     0.0675     0.1037    0.1015       0.0605       0.1441
+teams, testbed   random         random alarms     zero-alarm      10     0.0165        0.0130        0.0199       7.9176          7.5991          8.2478  0.0234     0.0195     0.0275    0.1413       0.1022       0.1806
+teams, testbed      age         call age only     zero-alarm      10     0.0000        0.0000        0.0000       0.0000          0.0000          0.0000  0.0000     0.0000     0.0000    0.1578       0.1181       0.1977
+teams, testbed rf_ipudp random forest, IP/UDP     zero-alarm      10     0.1578        0.1181        0.1977       9.6111          7.7490         11.3506  0.2300     0.1832     0.2761       NaN          NaN          NaN
+teams, testbed     rule        byte-rate rule     registered      20     0.0805        0.0643        0.0972      18.8958         17.6400         20.1872  0.1291     0.1087     0.1519    0.1015       0.0563       0.1476
+teams, testbed   random         random alarms     registered      20     0.0369        0.0312        0.0424      18.5399         18.1558         18.9233  0.0524     0.0459     0.0584    0.1452       0.1028       0.1883
+teams, testbed      age         call age only     registered      20     0.0561        0.0447        0.0696      17.0943         16.8983         17.2803  0.0734     0.0611     0.0873    0.1260       0.0791       0.1716
+teams, testbed rf_ipudp random forest, IP/UDP     registered      20     0.1821        0.1390        0.2254      12.6495         10.4084         14.8024  0.2601     0.2104     0.3087       NaN          NaN          NaN
+teams, testbed     rule        byte-rate rule     zero-alarm      20     0.0805        0.0643        0.0972      18.8958         17.6400         20.1872  0.1291     0.1087     0.1519    0.1015       0.0563       0.1476
+teams, testbed   random         random alarms     zero-alarm      20     0.0369        0.0312        0.0424      18.5399         18.1558         18.9233  0.0524     0.0459     0.0584    0.1452       0.1028       0.1883
+teams, testbed      age         call age only     zero-alarm      20     0.0561        0.0447        0.0696      17.0943         16.8983         17.2803  0.0734     0.0611     0.0873    0.1260       0.0791       0.1716
+teams, testbed rf_ipudp random forest, IP/UDP     zero-alarm      20     0.1821        0.1390        0.2254      12.6495         10.4084         14.8024  0.2601     0.2104     0.3087       NaN          NaN          NaN
+--- z2_swap
+       dataset             method  calls  dropped  share_ge3  share_ge3_lo  share_ge3_hi  fa_per_hour  fa_per_hour_lo  fa_per_hour_hi  recall  recall_lo  recall_hi
+     meet, lab           rf_ipudp    299        0     0.1644        0.0878        0.2487       9.8989          6.7377         13.2116  0.2756     0.1846     0.3714
+     meet, lab            swapped    299        0     0.0282        0.0206        0.0366      16.4011         15.6511         17.1425  0.0453     0.0361     0.0553
+     meet, lab             random    299        0     0.0133        0.0000        0.0316       5.1436          3.8585          6.4928  0.0133     0.0000     0.0316
+     meet, lab rf_ipudp - swapped    299        0     0.1362        0.0602        0.2186          NaN             NaN             NaN     NaN        NaN        NaN
+     meet, lab   swapped - random    299        0     0.0149       -0.0044        0.0305          NaN             NaN             NaN     NaN        NaN        NaN
+    teams, lab           rf_ipudp    280        9     0.1286        0.0839        0.1804       8.2297          5.7686         11.1780  0.1730     0.1244     0.2270
+    teams, lab            swapped    280        9     0.0329        0.0260        0.0403      17.1981         16.3390         18.0700  0.0454     0.0376     0.0535
+    teams, lab             random    280        9     0.0127        0.0054        0.0224       6.0265          4.6292          7.4445  0.0190     0.0091     0.0321
+    teams, lab rf_ipudp - swapped    280        9     0.0957        0.0496        0.1476          NaN             NaN             NaN     NaN        NaN        NaN
+    teams, lab   swapped - random    280        9     0.0202        0.0085        0.0313          NaN             NaN             NaN     NaN        NaN        NaN
+teams, testbed           rf_ipudp   1485       15     0.1573        0.1174        0.1970       9.5208          7.6964         11.3180  0.2284     0.1805     0.2753
+teams, testbed            swapped   1485       15     0.0248        0.0231        0.0265      13.8275         13.3728         14.2852  0.0324     0.0305     0.0344
+teams, testbed             random   1485       15     0.0166        0.0130        0.0199       7.9266          7.6089          8.2595  0.0236     0.0197     0.0276
+teams, testbed rf_ipudp - swapped   1485       15     0.1325        0.0923        0.1728          NaN             NaN             NaN     NaN        NaN        NaN
+teams, testbed   swapped - random   1485       15     0.0082        0.0044        0.0124          NaN             NaN             NaN     NaN        NaN        NaN
+--- z3_block_size
+         unit  resampled_units                    quantity  estimate     lo      hi
+ blocks of 50              374          share_ge3 rf_ipudp    0.1578 0.1215  0.1932
+ blocks of 50              374        fa_per_hour rf_ipudp    9.6111 7.8628 11.2810
+ blocks of 50              374              share_ge3 rule    0.0563 0.0419  0.0706
+ blocks of 50              374            fa_per_hour rule    8.7275 7.9766  9.4600
+ blocks of 50              374            share_ge3 random    0.0165 0.0131  0.0197
+ blocks of 50              374          fa_per_hour random    7.9176 7.6346  8.1994
+ blocks of 50              374 share_ge3 rf_ipudp - random    0.1413 0.1041  0.1759
+ blocks of 50              374   share_ge3 rf_ipudp - rule    0.1015 0.0627  0.1376
+blocks of 100              189          share_ge3 rf_ipudp    0.1578 0.1181  0.1977
+blocks of 100              189        fa_per_hour rf_ipudp    9.6111 7.7490 11.3506
+blocks of 100              189              share_ge3 rule    0.0563 0.0435  0.0695
+blocks of 100              189            fa_per_hour rule    8.7275 7.9568  9.5137
+blocks of 100              189            share_ge3 random    0.0165 0.0130  0.0199
+blocks of 100              189          fa_per_hour random    7.9176 7.5991  8.2478
+blocks of 100              189 share_ge3 rf_ipudp - random    0.1413 0.1022  0.1806
+blocks of 100              189   share_ge3 rf_ipudp - rule    0.1015 0.0605  0.1441
+blocks of 200               95          share_ge3 rf_ipudp    0.1578 0.1206  0.1971
+blocks of 200               95        fa_per_hour rf_ipudp    9.6111 7.6589 11.6933
+blocks of 200               95              share_ge3 rule    0.0563 0.0442  0.0691
+blocks of 200               95            fa_per_hour rule    8.7275 7.8326  9.6513
+blocks of 200               95            share_ge3 random    0.0165 0.0133  0.0198
+blocks of 200               95          fa_per_hour random    7.9176 7.6011  8.2198
+blocks of 200               95 share_ge3 rf_ipudp - random    0.1413 0.1037  0.1805
+blocks of 200               95   share_ge3 rf_ipudp - rule    0.1015 0.0632  0.1407
+        calls             1500          share_ge3 rf_ipudp    0.1578 0.1265  0.1900
+        calls             1500        fa_per_hour rf_ipudp    9.6111 8.2919 10.9963
+        calls             1500              share_ge3 rule    0.0563 0.0426  0.0711
+        calls             1500            fa_per_hour rule    8.7275 8.0433  9.4451
+        calls             1500            share_ge3 random    0.0165 0.0133  0.0199
+        calls             1500          fa_per_hour random    7.9176 7.6445  8.1933
+        calls             1500 share_ge3 rf_ipudp - random    0.1413 0.1094  0.1739
+        calls             1500   share_ge3 rf_ipudp - rule    0.1015 0.0677  0.1342
+--- z4_nowcast
+   dataset  method                          label threshold_rule  budget  share_ge3  share_ge3_lo  share_ge3_hi  fa_per_hour  fa_per_hour_lo  fa_per_hour_hi  recall  recall_lo  recall_hi  rf_minus  rf_minus_lo  rf_minus_hi  minus_random  minus_random_lo  minus_random_hi  fold_draws  fell_back  fps_mae
+ meet, lab nowcast detect the present, then alarm     registered      10     0.0000        0.0000        0.0000       3.7849          1.9466          5.8587  0.0000     0.0000     0.0000    0.1644       0.0878       0.2487       -0.0133          -0.0316           0.0000          25          0   1.0293
+teams, lab nowcast detect the present, then alarm     registered      10     0.0379        0.0133        0.0692       6.1656          4.0484          8.4296  0.0652     0.0286     0.1126    0.0864       0.0354       0.1405        0.0258           0.0000           0.0567          25          0   1.6980
