@@ -7,6 +7,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage[hyphens]{url}
 \input{numbers}
 
@@ -121,7 +122,9 @@ from IP/UDP headers under a false-alarm budget.}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
-\begin{tabular}{@{}lllll@{}}
+% fixed-width wrapping columns: 7.9 cm of text plus 20 pt of separation fit the 3.5 in column
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{1.4cm}%
+>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{1.8cm}>{\raggedright\arraybackslash}p{1.2cm}@{}}
 \toprule
 Work & Apps & Input & Target & Ahead \\
 \midrule
@@ -304,7 +307,9 @@ The methods reach different rates on test calls (Table~\ref{tab:main}). Compared
 method's threshold set on its pooled test scores (oracle thresholds; post hoc, \appref{app:review}), the model's
 advantage over random alarms at no more than \primaryBudget\fah\ is \mrMeetMinusRandomTen\pp~\mrMeetMinusRandomTenCI\
 (Meet), \mrTeamsMinusRandomTen\pp~\mrTeamsMinusRandomTenCI\ (Teams) and \mrTbMinusRandomTen\pp~\mrTbMinusRandomTenCI\
-(testbed), and it stays above zero at \matchedLow\ and \matchedMid\fah. Onsets cluster by call age, but call age
+(testbed), and it stays above zero at \matchedLow\ and \matchedMid\fah. Because these thresholds are chosen with test
+labels, the comparison measures how well each method ranks seconds and may overstate attainable shares; every
+performance figure in this paper comes from thresholds set on validation calls. Onsets cluster by call age, but call age
 cannot select calls: at equal rates a model of call age alone warns of no lab onset and of \mrTbAgeTen\% of testbed
 onsets.
 

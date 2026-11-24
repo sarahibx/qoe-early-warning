@@ -836,3 +836,22 @@ application; the CUSUM thresholds of T6 are equal at 5, 10 and 20 FA/h in 49 of 
 
 **Script.** `v2/83_review2_analyses.py` (`--testbed` rebuilds the testbed validation tables, `--t6` refits CUSUM and GRU,
 `--summary` writes `results/final/z1_*.csv`, `z2_swap.csv`, `z3_block_size.csv` and `z_review2_meta.json`).
+
+### Z4. Detect the present, then alarm (registered 2026-11-24, after a third review, before running)
+
+- **Why.** A third review asked how much of the warning is forecasting and how much is early detection of a drop
+  already under way: estimate the current frame rate from IP/UDP features (as the vcaml paper does) and alarm when the
+  estimate falls.
+- **Detector.** A random forest regressor (main settings: 200 trees, minimum leaf 5, random_state 0) on the same 32
+  IP/UDP features of second s, trained on the labelled rows (finite frame rate) of the training calls to estimate the
+  frame rate of the same second s (the label after the 1 s shift). Score at s: 1 - est(s) / median(est(s-10..s-1)),
+  0 when fewer than 5 earlier rows exist; a higher score is a larger estimated fall. Same folds (score store), same
+  fa10 threshold rule on the validation calls (budget flags reported; zero-alarm rule of Z1 alongside if any fold falls
+  back), same credit window (h = 1) and scoring as the primary model. vcaml Meet and Teams only (the testbed has no
+  frame rate).
+- **Reported.** Share warned >= 3 s, FA/h, recall; mean absolute error of the frame-rate estimate on test seconds;
+  model - detector and detector - random alarms (paired CIs).
+- **Verdict rule.** Worked (the warning goes beyond detecting the present): model - detector has a 95% CI above 0 in
+  Meet and Teams. Partly: in one. Did not work: in neither.
+
+**Script.** `v2/83_review2_analyses.py --nowcast` (fits) and `--summary` (adds `results/final/z4_nowcast.csv`).
